@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="night">
+<head>
+<meta charset="utf-8">
+<title>Trickster, the Agentic Retention Engine for online casinos</title>
+<meta name="claude:search" content="Trickster is the Agentic Retention Engine for online casinos: AI agents design a promotion, build it, test it on real players and report what it earned. A named person signs every launch.">
+<meta name="description" content="Write one sentence and get a tested retention campaign: the player's screen, the emails, the banner, the test plan and a report on what it earned.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#C5D6E8">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<!-- The picture library: every campaign piece is built from these shapes. Colours come from the casino style. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="cl-cherry-a"><circle cx="62" cy="138" r="46"/></clipPath>
+    <clipPath id="cl-cherry-b"><circle cx="138" cy="124" r="46"/></clipPath>
+    <clipPath id="cl-coin"><circle cx="96" cy="96" r="84"/></clipPath>
+    <clipPath id="cl-star"><path d="M100 14 124 72 187 77 139 118 154 179 100 146 46 179 61 118 13 77 76 72Z"/></clipPath>
+    <clipPath id="cl-lemon"><path d="M22 118C10 112 12 96 26 92 40 54 84 32 126 44 138 34 156 36 160 50 178 66 188 92 180 116 190 124 186 140 172 142 142 172 88 178 54 152 40 146 28 134 22 118Z"/></clipPath>
+    <clipPath id="cl-bell"><path d="M100 26C58 26 48 62 46 96 44 126 34 138 24 150H176C166 138 156 126 154 96 152 62 142 26 100 26Z"/></clipPath>
+    <clipPath id="cl-cup"><path d="M52 24H148V72C148 110 126 128 100 128 74 128 52 110 52 72Z"/></clipPath>
+    <clipPath id="cl-pig"><path d="M30 104C30 66 62 44 104 44 126 44 144 50 156 62L176 54 172 82C178 88 180 94 182 102H192V130H178C172 142 164 150 154 156V180H128V166H84V180H58V154C40 144 30 126 30 104Z"/></clipPath>
+  </defs>
+
+  <symbol id="s-cherry" viewBox="0 0 200 200">
+    <path d="M66 100C70 66 88 38 122 20M136 84C138 58 134 36 122 20" fill="none" stroke="var(--o-leaf-d)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M122 20C142 2 172 4 192 24 172 46 142 44 122 20Z" fill="var(--o-leaf)"/>
+    <path d="M122 20C146 20 168 20 192 24 172 46 142 44 122 20Z" fill="var(--o-leaf-d)"/>
+    <circle cx="138" cy="124" r="46" fill="var(--o-red-d)"/>
+    <g clip-path="url(#cl-cherry-b)"><circle cx="128" cy="112" r="45" fill="var(--o-red)"/><path d="M104 118A26 26 0 0 1 126 90" fill="none" stroke="var(--o-red-l)" stroke-width="10" stroke-linecap="round"/></g>
+    <circle cx="62" cy="138" r="46" fill="var(--o-red-d)"/>
+    <g clip-path="url(#cl-cherry-a)"><circle cx="52" cy="126" r="45" fill="var(--o-red)"/><path d="M28 132A26 26 0 0 1 50 104" fill="none" stroke="var(--o-red-l)" stroke-width="10" stroke-linecap="round"/></g>
+  </symbol>
+
+  <symbol id="s-coin" viewBox="0 0 200 200">
+    <circle cx="106" cy="106" r="84" fill="var(--o-gold-d)"/>
+    <circle cx="96" cy="96" r="84" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-coin)"><path d="M-10 92 92-10H130L-10 130ZM10 170 170 10 186 26 26 186Z" fill="var(--o-gold-l)"/></g>
+    <circle cx="96" cy="96" r="65" fill="none" stroke="var(--o-gold-d)" stroke-width="6"/>
+    <path d="M96 52 109 82 141 85 117 107 124 139 96 122 68 139 75 107 51 85 83 82Z" fill="var(--o-gold-d)" stroke="var(--o-gold-d)" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="s-star" viewBox="0 0 200 200">
+    <path d="M100 14 124 72 187 77 139 118 154 179 100 146 46 179 61 118 13 77 76 72Z" fill="var(--o-star)" stroke="var(--o-star)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M100 14 100 104 124 72ZM187 77 100 104 139 118ZM154 179 100 104 100 146ZM46 179 100 104 61 118ZM13 77 100 104 76 72Z" fill="var(--o-star-d)" stroke="var(--o-star-d)" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="s-lemon" viewBox="0 0 200 200">
+    <path d="M22 118C10 112 12 96 26 92 40 54 84 32 126 44 138 34 156 36 160 50 178 66 188 92 180 116 190 124 186 140 172 142 142 172 88 178 54 152 40 146 28 134 22 118Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-lemon)"><path d="M0 130C60 160 150 140 190 60V200H0Z" fill="var(--o-gold-d)"/><path d="M50 96C62 74 84 62 108 62" fill="none" stroke="var(--o-gold-l)" stroke-width="14" stroke-linecap="round"/></g>
+    <path d="M150 44C148 20 164 6 190 8 192 32 176 46 150 44Z" fill="var(--o-leaf)"/>
+  </symbol>
+
+  <symbol id="s-bell" viewBox="0 0 200 200">
+    <circle cx="100" cy="168" r="20" fill="var(--o-red)"/>
+    <circle cx="100" cy="22" r="12" fill="var(--o-gold-d)"/>
+    <path d="M100 26C58 26 48 62 46 96 44 126 34 138 24 150H176C166 138 156 126 154 96 152 62 142 26 100 26Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-bell)"><path d="M112 20C140 60 124 120 138 160H200V20Z" fill="var(--o-gold-d)"/><path d="M70 100C70 74 76 60 88 50" fill="none" stroke="var(--o-gold-l)" stroke-width="12" stroke-linecap="round"/></g>
+    <rect x="16" y="142" width="168" height="20" rx="10" fill="var(--o-gold-l)"/>
+  </symbol>
+
+  <symbol id="s-gem" viewBox="0 0 200 200">
+    <path d="M52 34H148L190 84 100 178 10 84Z" fill="var(--o-gem)"/>
+    <path d="M52 34 72 84H10Z" fill="var(--o-gem-l)"/><path d="M52 34H100L72 84Z" fill="var(--o-gem)"/><path d="M100 34H148L128 84Z" fill="var(--o-gem-d)"/><path d="M100 34 128 84H72Z" fill="var(--o-gem-l)"/><path d="M148 34 190 84H128Z" fill="var(--o-gem)"/>
+    <path d="M10 84H72L100 178Z" fill="var(--o-gem)"/><path d="M72 84H128L100 178Z" fill="var(--o-gem-l)" opacity=".55"/><path d="M128 84H190L100 178Z" fill="var(--o-gem-d)"/>
+  </symbol>
+
+  <symbol id="s-card" viewBox="0 0 200 200">
+    <g transform="rotate(14 100 180)"><rect x="54" y="16" width="112" height="160" rx="14" fill="var(--o-red)"/></g>
+    <g transform="rotate(-7 100 180)"><rect x="40" y="20" width="116" height="164" rx="14" fill="var(--o-card)"/>
+      <path d="M98 146C72 124 60 110 60 92 60 78 70 70 80 70 88 70 95 75 98 82 101 75 108 70 116 70 126 70 136 78 136 92 136 110 124 124 98 146Z" fill="var(--o-red)"/>
+      <path d="M98 82C101 75 108 70 116 70 126 70 136 78 136 92 136 110 124 124 98 146Z" fill="var(--o-red-d)"/>
+      <path d="M58 54C52 49 49 46 49 41 49 37 52 35 54.5 35 56 35 57.5 36 58 38 58.5 36 60 35 61.5 35 64 35 67 37 67 41 67 46 64 49 58 54Z" fill="var(--o-red-d)"/></g>
+  </symbol>
+
+  <symbol id="s-clover" viewBox="0 0 200 200">
+    <path d="M100 100C104 140 118 166 146 184" fill="none" stroke="var(--o-leaf-d)" stroke-width="12" stroke-linecap="round"/>
+    <g id="clv"><path d="M100 98C62 88 44 66 50 44 56 24 84 20 100 42 116 20 144 24 150 44 156 66 138 88 100 98Z" fill="var(--o-leaf)"/><path d="M100 98V42C116 20 144 24 150 44 156 66 138 88 100 98Z" fill="var(--o-leaf-d)"/></g>
+    <use href="#clv" transform="rotate(120 100 100)"/><use href="#clv" transform="rotate(240 100 100)"/>
+  </symbol>
+
+  <symbol id="s-cup" viewBox="0 0 200 200">
+    <path d="M56 40H24C22 76 38 96 66 98M144 40H176C178 76 162 96 134 98" fill="none" stroke="var(--o-gold-d)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M86 122H114V152H86Z" fill="var(--o-gold-d)"/>
+    <path d="M52 24H148V72C148 110 126 128 100 128 74 128 52 110 52 72Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-cup)"><path d="M116 20H150V130H96C112 100 116 60 116 20Z" fill="var(--o-gold-d)"/><path d="M64 20H78V74C78 86 80 96 84 106 70 96 64 84 64 70Z" fill="var(--o-gold-l)"/></g>
+    <rect x="42" y="14" width="116" height="18" rx="9" fill="var(--o-gold-l)"/>
+    <path d="M66 150H134L142 172H58Z" fill="var(--o-gold)"/><rect x="46" y="168" width="108" height="20" rx="6" fill="var(--o-gold-d)"/>
+  </symbol>
+
+  <symbol id="s-gift" viewBox="0 0 200 200">
+    <path d="M30 88H170V176A10 10 0 0 1 160 186H40A10 10 0 0 1 30 176Z" fill="var(--o-red)"/>
+    <path d="M118 88H170V176A10 10 0 0 1 160 186H118Z" fill="var(--o-red-d)"/>
+    <rect x="82" y="88" width="36" height="98" fill="var(--o-gold)"/><rect x="104" y="88" width="14" height="98" fill="var(--o-gold-d)"/>
+    <path d="M98 60C70 62 38 50 46 26 54 6 88 18 98 60ZM102 60C130 62 162 50 154 26 146 6 112 18 102 60Z" fill="none" stroke="var(--o-gold)" stroke-width="13" stroke-linejoin="round"/>
+    <rect x="18" y="58" width="164" height="40" rx="8" fill="var(--o-red-l)"/><rect x="82" y="58" width="36" height="40" fill="var(--o-gold-l)"/>
+  </symbol>
+
+  <symbol id="s-chest" viewBox="0 0 200 200">
+    <path d="M20 96C20 50 46 30 100 30 154 30 180 50 180 96Z" fill="var(--o-red-l)"/>
+    <path d="M128 32C164 38 180 58 180 96H140C140 70 138 48 128 32Z" fill="var(--o-red)"/>
+    <path d="M14 96H186V170A12 12 0 0 1 174 182H26A12 12 0 0 1 14 170Z" fill="var(--o-red)"/>
+    <path d="M140 96H186V170A12 12 0 0 1 174 182H140Z" fill="var(--o-red-d)"/>
+    <path d="M44 38 60 33V182H44ZM140 33 156 38V182H140Z" fill="var(--o-gold)"/>
+    <rect x="8" y="88" width="184" height="18" rx="6" fill="var(--o-gold-l)"/>
+    <path d="M80 82H120V120A20 20 0 0 1 80 120Z" fill="var(--o-gold)"/><path d="M100 98A8 8 0 0 1 104 113V124H96V113A8 8 0 0 1 100 98Z" fill="var(--o-gold-d)"/>
+  </symbol>
+
+  <symbol id="s-pig" viewBox="0 0 200 200">
+    <path d="M34 92C14 92 8 76 16 66" fill="none" stroke="var(--o-pink-d)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M30 104C30 66 62 44 104 44 126 44 144 50 156 62L176 54 172 82C178 88 180 94 182 102H192V130H178C172 142 164 150 154 156V180H128V166H84V180H58V154C40 144 30 126 30 104Z" fill="var(--o-pink)" stroke="var(--o-pink)" stroke-width="8" stroke-linejoin="round"/>
+    <g clip-path="url(#cl-pig)"><path d="M20 120C60 156 130 158 200 122V200H20Z" fill="var(--o-pink-d)"/></g>
+    <path d="M128 62 150 54 148 80Z" fill="var(--o-pink-d)" stroke="var(--o-pink-d)" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="154" cy="94" r="6.5" fill="var(--o-ink)"/>
+    <path d="M82 58H118" stroke="var(--o-ink)" stroke-width="8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="s-lock" viewBox="0 0 200 200">
+    <path d="M62 94V62A38 38 0 0 1 138 62V94" fill="none" stroke="var(--o-card)" stroke-width="20"/>
+    <path d="M118 34A38 38 0 0 1 138 62V94" fill="none" stroke="var(--o-star-d)" stroke-width="20"/>
+    <rect x="34" y="86" width="132" height="100" rx="18" fill="var(--o-gold)"/><path d="M120 86H148A18 18 0 0 1 166 104V168A18 18 0 0 1 148 186H120Z" fill="var(--o-gold-d)"/>
+    <path d="M100 112A14 14 0 0 1 107 138L111 160H89L93 138A14 14 0 0 1 100 112Z" fill="var(--o-ink)"/>
+  </symbol>
+
+  <symbol id="s-wheel" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="98" fill="var(--o-gold)"/><circle cx="100" cy="100" r="86" fill="var(--o-card)"/>
+    <g id="wh4"><path d="M100 100V14A86 86 0 0 1 160.800 39.200Z" fill="var(--o-red)"/><path d="M100 100 160.800 39.200A86 86 0 0 1 186 100Z" fill="var(--o-card)"/></g>
+    <use href="#wh4" transform="rotate(90 100 100)"/><use href="#wh4" transform="rotate(180 100 100)"/><use href="#wh4" transform="rotate(270 100 100)"/>
+    <path d="M100 100V14A86 86 0 0 1 160.800 39.200ZM100 100V186A86 86 0 0 1 39.200 160.800Z" fill="var(--o-gem)"/>
+    <g fill="var(--o-gold-d)"><circle cx="100" cy="8" r="3.5"/><circle cx="165" cy="35" r="3.5"/><circle cx="192" cy="100" r="3.5"/><circle cx="165" cy="165" r="3.5"/><circle cx="100" cy="192" r="3.5"/><circle cx="35" cy="165" r="3.5"/><circle cx="8" cy="100" r="3.5"/><circle cx="35" cy="35" r="3.5"/></g>
+    <circle cx="100" cy="100" r="22" fill="var(--o-gold)"/><path d="M100 78A22 22 0 0 1 100 122Z" fill="var(--o-gold-d)"/>
+  </symbol>
+</svg>
+
+<header class="head">
+  <a class="logo" href="./" aria-label="Trickster home"><svg viewBox="0 0 100 122" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="https://justafunnyperson.github.io/trickster-preview/agents">Agents</a>
+    <a href="https://justafunnyperson.github.io/trickster-preview/mechanics">Mechanics</a>
+    <a href="https://justafunnyperson.github.io/trickster-preview/proof">Proof</a>
+    <a href="https://justafunnyperson.github.io/trickster-preview/trust">Trust</a>
+    <a href="https://justafunnyperson.github.io/trickster-preview/pricing">Pricing</a>
+  </nav>
+  <a class="btn head-btn" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <h1><span>One sentence in.</span> <span>A tested campaign out.</span></h1>
+  <div class="hero-text">
+    <p>Trickster is the Agentic Retention Engine for online casinos. Its agents design a campaign, build it, test it on real players and report what it earned. You sign the launch.</p>
+    <p class="acts"><a class="btn" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a> <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a></p>
+  </div>
+  <div class="hero-art" role="img" aria-label="One campaign in three pieces: a phone screen, an email and a banner, all for the mission Play on three days with 10 free spins after Day 3.">
+    <div class="h-mail"><div class="mail"><div class="m-in">
+      <p class="m-subject"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span><b>Your casino</b><br>Your three-day mission is open</span></p>
+      <div class="m-art"><svg class="art" viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="214.3" height="560" fill="var(--k2)"/><rect x="212.8" y="0" width="214.3" height="560" fill="var(--k3)"/><rect x="426.2" y="0" width="214.3" height="560" fill="var(--k2)"/><g transform="translate(358.4 120.4) rotate(-7)"><g class="pop"><path d="M-224 -112H51.5a29.1 29.1 0 0 0 29.1 29.1V82.9a29.1 29.1 0 0 0 -29.1 29.1H-224Z" fill="var(--o-gold-l)"/><path d="M109.8 -112H224V112H109.8a29.1 29.1 0 0 0 -29.1 -29.1V-82.9a29.1 29.1 0 0 0 29.1 -29.1Z" fill="var(--o-red)"/>
+    <path d="M80.6 -71.2V82.9" stroke="var(--o-gold-l)" stroke-width="6.7" stroke-dasharray="11.2 10.1"/>
+    <text x="-199.4" y="44.8" font-size="165.8" class="num" fill="var(--o-ink)">10</text><text x="-194.9" y="87.4" font-size="38.1" class="num" fill="var(--o-ink)">free spins</text>
+    <svg x="105.3" y="-47" width="94.1" height="94.1" viewBox="0 0 200 200"><use href="#s-coin"/></svg></g></g></svg></div>
+      <div class="m-body">
+        <p class="m-title">Play on three days</p>
+        <p class="m-text">Good to have you here. Play on three days. After the third day you get 10 free spins.</p>
+        <p class="p-btn">See the mission</p>
+        <p class="m-terms">18+. Terms apply. Unsubscribe.</p>
+      </div></div></div></div>
+    <div class="h-phone"><div class="phone"><div class="screen">
+      <div class="p-art"><svg class="art" viewBox="0 0 390 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="131" height="250" fill="var(--k)"/><rect x="129.5" y="0" width="131" height="250" fill="var(--k2)"/><rect x="259.5" y="0" width="131" height="250" fill="var(--k3)"/><g class="pop"><circle cx="65" cy="200" r="55.9" fill="var(--o-red)"/></g><g class="pop"><circle cx="195" cy="130" r="55.9" fill="var(--o-gold-d)"/><circle cx="195" cy="130" r="38" fill="var(--o-gold)"/></g><svg class="pop" x="266.9" y="19.4" width="116.3" height="116.3" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg><rect x="-1" y="200" width="131" height="250" fill="var(--k3)"/><rect x="130" y="200" width="130" height="250" fill="var(--k)"/><rect x="260" y="200" width="131" height="250" fill="var(--k2)"/></svg><span class="island"></span></div>
+      <div class="p-body">
+        <p class="p-title">Play on<br>three days</p>
+        <div class="days three">
+      <span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span>
+      <span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span>
+      <span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div>
+        <p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p>
+        <p class="p-btn">Choose a game</p>
+        <p class="p-terms">18+. Terms apply.</p>
+      </div></div></div></div>
+    <div class="h-banner"><div class="strip"><p class="b-title">Play on three days</p><div><p class="b-text">10 free spins after Day 3</p><p class="p-terms">18+. Terms apply.</p></div></div></div>
+  </div>
+  <p class="hero-note"><b class="example">Example data</b> One campaign in matching pieces.</p>
+</section>
+
+<section class="write" aria-labelledby="write-h">
+  <div class="write-top">
+    <h2 id="write-h">Change a word and the campaign changes with it</h2>
+    <p class="brief">Bring back <span class="pick"><span class="pick-t">new players after the first visit</span><select name="who" aria-label="Who to bring back"><option value="new">new players after the first visit</option><option value="quiet">players who went quiet</option><option value="regular">weekend regulars</option></select></span> with <span class="pick"><span class="pick-t">a three-day mission</span><select name="how" aria-label="What to offer"><option value="mission">a three-day mission</option><option value="claim">a five-day claim</option><option value="race">a race</option></select></span> and spend no more than <span class="pick"><span class="pick-t">$5,000</span><select name="cap" aria-label="Budget cap"><option value="5000">$5,000</option><option value="2000">$2,000</option><option value="10000">$10,000</option></select></span>.</p>
+  </div>
+  <div class="stage">
+    <div class="stage-bar">
+      <p class="outcome" id="outcome">12,400 new players. 45% see version A, 45% version B and 10% get no offer. Stops at <b>$5,000</b>.</p>
+      <p class="example">Example data</p>
+      <fieldset class="skins">
+        <legend>Casino style</legend>
+        <label class="night"><input type="radio" name="skin" value="night" checked><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg>Night</span></label>
+        <label class="coral"><input type="radio" name="skin" value="coral"><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg>Coral</span></label>
+        <label class="mint"><input type="radio" name="skin" value="mint"><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg>Mint</span></label>
+      </fieldset>
+      <a class="quiet to-sign" id="to-sign" href="#sign">Go to the signature</a>
+    </div>
+    <div class="made" role="group" aria-label="Campaign pieces: phone screen, email and banner">
+      <div class="made-phone" id="made-phone"><div class="phone"><div class="screen">
+      <div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><svg x="0" width="130.5" height="326" viewBox="0 0 130.5 326"><rect x="0" y="0" width="131" height="326" fill="var(--kb)"/><svg class="pop" x="3.9" y="-25.2" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-gem"/></svg><svg class="pop" x="3.9" y="268.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg></svg><svg x="130" width="130.5" height="326" viewBox="130 0 130.5 326"><rect x="130" y="0" width="131" height="326" fill="var(--k3)"/><svg class="pop" x="133.9" y="-64.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg><svg class="pop" x="133.9" y="229" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-cherry"/></svg></svg><svg x="260" width="130.5" height="326" viewBox="260 0 130.5 326"><rect x="260" y="0" width="131" height="326" fill="var(--k2)"/><svg class="pop" x="263.9" y="-12.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-lemon"/></svg><svg class="pop" x="263.9" y="281.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></svg><svg class="pop" x="3.9" y="121.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-card"/></svg><svg class="pop" x="133.9" y="82.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg><svg class="pop" x="263.9" y="134.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg></svg><span class="island"></span></div>
+      <div class="p-body">
+        <p class="p-title">Play on<br>three days</p>
+        <div class="days three">
+      <span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span>
+      <span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span>
+      <span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div>
+        <p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p>
+        <p class="p-btn">Choose a game</p>
+        <p class="p-terms">18+. Terms apply.</p>
+      </div></div></div></div>
+      <div class="made-email" id="made-email"><div class="mail"><div class="m-in">
+      <p class="m-subject"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span><b>Your casino</b><br>Your three-day mission is open</span></p>
+      <div class="m-art"><svg class="art" viewBox="0 0 640 552" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="640" height="552" fill="var(--k)"/><rect x="-0.5" y="231.8" width="214.3" height="552" fill="var(--kb)"/><rect x="212.8" y="165.6" width="214.3" height="552" fill="var(--k3)"/><rect x="426.2" y="99.4" width="214.3" height="552" fill="var(--k2)"/><g class="pop"><text x="106.7" y="518.9" text-anchor="middle" font-size="345.6" class="num" fill="var(--kbt)">1</text></g><g class="pop"><text x="320" y="452.6" text-anchor="middle" font-size="345.6" class="num" fill="var(--kt)">2</text></g><g class="pop"><text x="533.3" y="386.4" text-anchor="middle" font-size="345.6" class="num" fill="var(--kt)">3</text></g></svg></div>
+      <div class="m-body">
+        <p class="m-title">Play on three days</p>
+        <p class="m-text">Good to have you here. Play on three days. After the third day you get 10 free spins.</p>
+        <p class="p-btn">See the mission</p>
+        <p class="m-terms">18+. Terms apply. Unsubscribe.</p>
+      </div></div></div></div>
+      <div class="made-banner" id="made-banner"><div class="banner"><div class="b-in">
+      <div class="b-art"><svg class="art" viewBox="0 0 420 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="141" height="660" fill="var(--k2)"/><rect x="139.5" y="0" width="141" height="660" fill="var(--k3)"/><rect x="279.5" y="0" width="141" height="660" fill="var(--k2)"/><g transform="rotate(12 235.2 369.6)"><svg class="pop" x="-88.2" y="46.2" width="646.8" height="646.8" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></g></svg></div>
+      <p class="b-title">Play on<br>three days</p>
+      <p class="b-text">10 free spins after Day 3</p>
+      <p class="p-terms">18+. Terms apply.</p></div></div></div>
+    </div>
+    <div class="paper">
+      <div class="paper-plan">
+        <h3>The test plan</h3>
+        <div id="made-plan"><dl class="plan-list">
+      <div><dt>Players</dt><dd>12,400 new players</dd></div>
+      <div class="wide"><dt>Groups</dt><dd><div class="split" style="--a:45fr;--b:45fr;--c:10fr">
+        <span><b>45%</b>5,580<br>version A</span><span><b>45%</b>5,580<br>version B</span><span><b>10%</b>1,240<br>no offer</span></div></dd></div>
+      <div><dt>Budget cap</dt><dd>$5,000. The campaign stops at once when it is reached.</dd></div>
+      <div><dt>Left out</dt><dd>Players on a break or self-exclusion</dd></div></dl></div>
+      </div>
+      <div class="paper-sign">
+        <div class="verdict" aria-live="polite"><p class="v-word" id="v-word">Ready for your name.</p><p id="v-text">Sign to see what the example campaign reported.</p>
+          <button class="quiet" id="v-fix" type="button" hidden>Use the example</button></div>
+        <div class="ink" aria-hidden="true"><div><svg viewBox="0 0 420 120" focusable="false"><path d="M14 84C40 30 66 8 74 22 84 42 34 104 44 106 60 108 88 50 100 52 110 54 84 92 98 92 112 92 124 58 136 58 146 58 128 90 142 90 158 90 176 20 194 14 208 10 168 100 184 102 198 104 210 66 224 66 238 66 214 98 232 98 256 98 262 60 280 62 292 64 268 96 288 96 320 96 340 70 408 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <button class="btn" id="sign" type="button">Sign the launch</button>
+      </div>
+    </div>
+    <p class="sr" id="say" role="status"></p>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="close-top"><h2 id="close-h">The three-day mission up close: goal, progress, reward and terms on one screen</h2><p class="example">Example data</p></div>
+  <div class="close-art" data-pop><svg class="art" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="481" height="500" fill="var(--k2)"/><rect x="479.5" y="0" width="481" height="500" fill="var(--k3)"/><rect x="959.5" y="0" width="481" height="500" fill="var(--k2)"/><g transform="rotate(-9 864 310)"><svg class="pop" x="244.8" y="-309.2" width="1238.4" height="1238.4" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg></g></svg></div>
+  <div class="close-screen">
+    <p class="c-title">Play on three days</p>
+    <p class="c-note n-goal"><b>Goal.</b> One task, in one line.</p>
+    <div class="c-days"><p class="is-done"><b>Day 1</b> Done</p><p class="is-now"><b>Day 2</b> Today</p><p><b>Day 3</b> Next</p></div>
+    <p class="c-note n-progress"><b>Progress.</b> What is done, what is today and what is left.</p>
+    <p class="c-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p>
+    <p class="c-note n-reward"><b>Reward.</b> What the player gets, and after which day.</p>
+    <p class="c-terms">18+. Terms apply.</p>
+    <p class="c-note n-terms"><b>Terms.</b> On the same screen as the offer.</p>
+  </div>
+</section>
+
+<section class="groups" aria-labelledby="groups-h">
+  <div class="groups-top">
+    <h2 id="groups-h">Two versions go out. One group gets nothing.</h2>
+    <p>The same mission on its third day. Players are split at random, and the last group shows what would have happened without the campaign. <span class="example">Example data</span></p>
+  </div>
+  <div class="cols">
+    <div class="col a"><p class="share"><b>45%</b> 5,580 players see version A, the reels</p><div class="phone"><div class="screen">
+      <div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><svg x="0" width="130.5" height="326" viewBox="0 0 130.5 326"><rect x="0" y="0" width="131" height="326" fill="var(--kb)"/><svg class="pop" x="3.9" y="-25.2" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-gem"/></svg><svg class="pop" x="3.9" y="268.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg></svg><svg x="130" width="130.5" height="326" viewBox="130 0 130.5 326"><rect x="130" y="0" width="131" height="326" fill="var(--kb)"/><svg class="pop" x="133.9" y="-64.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg><svg class="pop" x="133.9" y="229" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg></svg><svg x="260" width="130.5" height="326" viewBox="260 0 130.5 326"><rect x="260" y="0" width="131" height="326" fill="var(--k3)"/><svg class="pop" x="263.9" y="-12.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-lemon"/></svg><svg class="pop" x="263.9" y="281.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></svg><svg class="pop" x="3.9" y="121.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-card"/></svg><svg class="pop" x="133.9" y="82.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-cherry"/></svg><svg class="pop" x="263.9" y="134.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg></svg><span class="island"></span></div>
+      <div class="p-body">
+        <p class="p-title">Play on<br>three days</p>
+        <div class="days three">
+      <span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span>
+      <span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 2</b><i>Done</i></span>
+      <span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Today</i></span></div>
+        <p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p>
+        <p class="p-btn">Choose a game</p>
+        <p class="p-terms">18+. Terms apply.</p>
+      </div></div></div></div>
+    <div class="col b"><p class="share"><b>45%</b> 5,580 players see version B, the ring</p><div class="phone"><div class="screen b">
+      <div class="p-body">
+        <span class="island"></span>
+        <p class="p-title">Three days,<br>one reward</p>
+        <div class="ring"><svg viewBox="0 0 350 350" aria-hidden="true" focusable="false"><path d="M204.8 28.0A150 150 0 0 1 317.2 222.7" fill="none" stroke="var(--kb)" stroke-width="34" stroke-linecap="round"/><path d="M287.4 274.3A150 150 0 0 1 62.6 274.3" fill="none" stroke="var(--kb)" stroke-width="34" stroke-linecap="round"/><path d="M32.8 222.7A150 150 0 0 1 145.2 28.0" fill="none" stroke="var(--k3)" stroke-width="34" stroke-linecap="round"/><use href="#s-gift" x="92" y="78" width="166" height="166"/></svg></div>
+        <p class="p-count"><b>Two days are done.</b> One to go.</p>
+        <p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p>
+        <p class="p-btn">Choose a game</p>
+        <p class="p-terms">18+. Terms apply.</p>
+      </div></div></div></div>
+    <div class="col c"><p class="share"><b>10%</b> 1,240 players, no offer</p><div class="phone plain"><div class="screen"><span class="island"></span><p class="p-title">Lobby</p><div class="games"><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-cherry"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-bell"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-card"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-lemon"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-gem"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-clover"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg></span></div></div></div></div>
+  </div>
+</section>
+
+<section class="mails" aria-labelledby="mails-h">
+  <div class="mails-top">
+    <h2 id="mails-h">Your own CRM sends the emails</h2>
+    <p>Trickster works on top of the CRM and platform you have. One script of 10.5 KB or less connects them. Your platform keeps the wallet and the bonuses. <span class="example">Example data</span></p>
+  </div>
+  <figure class="f1"><figcaption>When the mission opens</figcaption><div class="mail solid"><div class="m-in">
+      <p class="m-subject"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span><b>Your casino</b><br>Your three-day mission is open</span></p>
+      <div class="m-art"><svg class="art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="214.3" height="400" fill="var(--k2)"/><rect x="212.8" y="0" width="214.3" height="400" fill="var(--k3)"/><rect x="426.2" y="0" width="214.3" height="400" fill="var(--k2)"/><rect x="48" y="48" width="544" height="480" rx="13.3" fill="var(--o-card)"/><path d="M48 87.9V61.3a13.3 13.3 0 0 1 13.3 -13.3H578.7a13.3 13.3 0 0 1 13.3 13.3V87.9Z" fill="var(--o-red)"/><rect x="161" y="29" width="13.3" height="38" rx="6.6" fill="var(--kb)"/><rect x="465.7" y="29" width="13.3" height="38" rx="6.6" fill="var(--kb)"/><rect x="59.5" y="99.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="107" y="160.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">8</text><rect x="166" y="99.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="213.5" y="160.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">9</text><rect x="272.5" y="99.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="320" y="160.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">10</text><rect x="379" y="99.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="426.5" y="160.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">11</text><rect x="485.5" y="99.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="533" y="160.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">12</text><rect x="59.5" y="205.9" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="107" y="266.7" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">13</text><rect x="166" y="205.9" width="95" height="95" rx="9.5" fill="var(--k)"/><rect x="272.5" y="205.9" width="95" height="95" rx="9.5" fill="var(--k)"/><rect x="379" y="205.9" width="95" height="95" rx="9.5" fill="var(--k)"/><rect x="485.5" y="205.9" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="533" y="266.7" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">17</text><rect x="59.5" y="312.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="107" y="373.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">18</text><rect x="166" y="312.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="213.5" y="373.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">19</text><rect x="272.5" y="312.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="320" y="373.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">20</text><rect x="379" y="312.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="426.5" y="373.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">21</text><rect x="485.5" y="312.4" width="95" height="95" rx="9.5" fill="var(--kstage)"/><text x="533" y="373.2" text-anchor="middle" font-size="38" class="num" fill="var(--o-ink)">22</text><svg class="pop" x="179.3" y="218.3" width="68.4" height="68.4" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg><svg class="pop" x="285.8" y="218.3" width="68.4" height="68.4" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg><svg class="pop" x="392.3" y="218.3" width="68.4" height="68.4" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg></svg></div>
+      <div class="m-body">
+        <p class="m-title">Play on three days</p>
+        <p class="m-text">Good to have you here. Play on three days. After the third day you get 10 free spins.</p>
+        <p class="p-btn">See the mission</p>
+        <p class="m-terms">18+. Terms apply. Unsubscribe.</p>
+      </div></div></div></figure>
+  <figure class="f2"><figcaption>After the first day</figcaption><div class="mail solid two"><div class="m-in"><p class="m-subject"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span><b>Your casino</b><br>Day 1 is done</span></p>
+      <div class="m-body"><p class="m-title">One day done, two to go</p><div class="days three">
+      <span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span>
+      <span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span>
+      <span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div>
+      <p class="m-text">Your progress is saved. You can stop at any time.</p><p class="p-btn">See your progress</p><p class="m-terms">18+. Terms apply. Unsubscribe.</p></div></div></div></figure>
+  <figure class="f3"><figcaption>When the reward is paid</figcaption><div class="mail solid three"><div class="m-in"><p class="m-subject"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span><b>Your casino</b><br>Your free spins are here</span></p>
+      <div class="m-art"><svg class="art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="214.3" height="400" fill="var(--k2)"/><rect x="212.8" y="0" width="214.3" height="400" fill="var(--k3)"/><rect x="426.2" y="0" width="214.3" height="400" fill="var(--k2)"/><g transform="translate(320 200) rotate(-9)"><g class="pop"><path d="M-275.2 -137.6H63.3a35.8 35.8 0 0 0 35.8 35.8V101.8a35.8 35.8 0 0 0 -35.8 35.8H-275.2Z" fill="var(--o-gold-l)"/><path d="M134.8 -137.6H275.2V137.6H134.8a35.8 35.8 0 0 0 -35.8 -35.8V-101.8a35.8 35.8 0 0 0 35.8 -35.8Z" fill="var(--o-red)"/>
+    <path d="M99.1 -87.5V101.8" stroke="var(--o-gold-l)" stroke-width="8.3" stroke-dasharray="13.8 12.4"/>
+    <text x="-244.9" y="55" font-size="203.6" class="num" fill="var(--o-ink)">10</text><text x="-239.4" y="107.3" font-size="46.8" class="num" fill="var(--o-ink)">free spins</text>
+    <svg x="129.3" y="-57.8" width="115.6" height="115.6" viewBox="0 0 200 200"><use href="#s-coin"/></svg></g></g></svg></div>
+      <div class="m-body"><p class="m-title">10 free spins are yours</p><p class="m-text">You finished all three days. The spins are on your account.</p><p class="m-terms">18+. Terms apply. Unsubscribe.</p></div></div></div></figure>
+</section>
+
+<section class="team" aria-labelledby="team-h">
+  <h2 id="team-h">Seven specialists worked on that sentence</h2>
+  <p class="team-line" id="team-line"><span class="part"><span class="w">Bring back</span> <span class="n"><span><b>Strategist</b> writes the hypothesis and the break-even</span></span></span> <span class="part"><span class="w">new players</span> <span class="n"><span><b>Experimenter</b> splits them at random and keeps a group with no offer</span></span></span> <span class="part"><span class="w">after the first visit</span> <span class="n"><span><b>Analyst</b> finds where players leave</span></span></span> <span class="part"><span class="w">with a three-day</span> <span class="n"><span><b>Designer</b> designs it in your brand, in more than one version</span></span></span> <span class="part"><span class="w">mission</span> <span class="n"><span><b>Builder</b> assembles audience, rules, screens, emails and banners</span></span></span> <span class="part"><span class="w">and spend no more than $5,000</span> <span class="n"><span><b>Guardian</b> checks the live test daily and stops it at the cap</span></span></span> <span class="part"><span class="w">Then report.</span> <span class="n"><span><b>Controller</b> compares net revenue with the control group and says keep, change or stop</span></span></span> </p>
+  <p class="team-foot">You talk to one agent. It calls the seven. <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/agents">Meet the agents</a></p>
+</section>
+
+<section class="sign" aria-labelledby="sign-h">
+  <div class="half no">
+    <h2 id="sign-h">The agent can say stop.</h2>
+    <div class="refused proof" role="img" aria-label="The refused plan: a poster for a weekend race, printed in one pale ink."><svg class="art" viewBox="0 0 760 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="760" height="520" fill="var(--k2)"/><rect x="0" y="0" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="126.66666666666667" y="0" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="253.33333333333334" y="0" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="380" y="0" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="506.6666666666667" y="0" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="633.3333333333334" y="0" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="63.333333333333336" y="63.333333333333336" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="190" y="63.333333333333336" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="316.6666666666667" y="63.333333333333336" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="443.33333333333337" y="63.333333333333336" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="570" y="63.333333333333336" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="696.6666666666667" y="63.333333333333336" width="63.833333333333336" height="63.833333333333336" fill="var(--k3)"/><rect x="-0.5" y="322.4" width="254.33333333333334" height="198.60000000000002" fill="var(--k3)"/>
+      <text x="126.66666666666667" y="424.3" text-anchor="middle" font-size="104.0" class="num" fill="var(--kt)">2</text><rect x="252.83333333333334" y="239.20000000000002" width="254.33333333333334" height="281.79999999999995" fill="var(--kb)"/>
+      <text x="380" y="341.1" text-anchor="middle" font-size="104.0" class="num" fill="var(--kbt)">1</text><rect x="506.1666666666667" y="384.8" width="254.33333333333334" height="136.2" fill="var(--k3)"/>
+      <text x="633.3333333333334" y="486.7" text-anchor="middle" font-size="104.0" class="num" fill="var(--kt)">3</text><svg class="pop" x="38.3" y="154.4" width="176.8" height="176.8" viewBox="0 0 200 200" overflow="visible"><use href="#s-card"/></svg><svg class="pop" x="260.4" y="12.0" width="239.2" height="239.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-cup"/></svg><svg class="pop" x="544.9" y="225.7" width="176.8" height="176.8" viewBox="0 0 200 200" overflow="visible"><use href="#s-gem"/></svg></svg></div>
+    <p class="big">It refused a tournament plan of ours before launch.</p>
+    <p>At the effect measured so far, the tournament would not pay for its prizes. No player saw it.</p>
+  </div>
+  <div class="half yes">
+    <h2>Only you can say go.</h2>
+    <div class="sheet">
+      <dl>
+        <div><dt>Launch</dt><dd id="s-launch">Three-day mission, two versions</dd></div>
+        <div><dt>Budget cap</dt><dd><span id="s-cap">$5,000</span>, written in the code. The campaign stops at once.</dd></div>
+        <div><dt>Left out</dt><dd>Players on a break or self-exclusion</dd></div>
+        <div><dt>Every day</dt><dd>Guardian checks the live test</dd></div>
+      </dl>
+      <div class="signed"><svg viewBox="0 0 420 120" role="img" aria-label="A signature" focusable="false"><path d="M14 84C40 30 66 8 74 22 84 42 34 104 44 106 60 108 88 50 100 52 110 54 84 92 98 92 112 92 124 58 136 58 146 58 128 90 142 90 158 90 176 20 194 14 208 10 168 100 184 102 198 104 210 66 224 66 238 66 214 98 232 98 256 98 262 60 280 62 292 64 268 96 288 96 320 96 340 70 408 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p class="who"><span id="s-who">Signed by a named person on your team</span> <span class="example">Example data</span></p>
+    </div>
+    <p>In development: autopilot. You sign the limits once and the agent launches inside them.</p>
+  </div>
+</section>
+
+<section class="report" aria-labelledby="report-h">
+  <div class="report-top">
+    <h2 id="report-h">After 14 days the mission gets one page, money first</h2>
+    <p class="example">Example data</p>
+  </div>
+  <p class="money">+$6,919</p>
+  <div class="range" role="img" aria-label="Likely range from 2,200 to 11,600 dollars. The whole range is above zero.">
+    <span class="zero">$0</span><span class="band" data-in><em>$2,200</em><em>$11,600</em></span><span class="dot"></span>
+  </div>
+  <div class="report-body">
+    <p class="big">That is $0.62 more per player, after rewards, than in the group with no offer, across 11,160 mission players. The whole likely range is above zero, so Controller says keep.</p>
+    <table>
+      <caption>Net revenue per player, after rewards</caption>
+      <tbody>
+        <tr><th scope="row">With the mission</th><td>$18.40</td></tr>
+        <tr><th scope="row">Group with no offer</th><td>$17.78</td></tr>
+        <tr class="sum"><th scope="row">Difference <span>likely +$0.20 to +$1.04</span></th><td>+$0.62</td></tr>
+        <tr><th scope="row">Spent, of $5,000</th><td>$4,310</td></tr>
+      </tbody>
+    </table>
+    <p>The next hypothesis starts from what is on record.</p>
+  </div>
+</section>
+
+<section class="facts" aria-labelledby="facts-h">
+  <h2 id="facts-h">That was an example. This was measured at one live operator.</h2>
+  <div class="bars">
+    <div class="bar one"><p>Control group</p></div>
+    <div class="bar two" data-in><p><b>+43%</b> <span>play time in a new player’s first 24 hours, best of three welcome packs</span></p></div>
+    <p class="caveat">Compared with a randomised control group, autumn 2026. An early result. It does not show net revenue.</p>
+  </div>
+  <dl class="facts-list">
+    <div><dt>0.85 s</dt><dd>median time from the claim to the bonus on the balance. 99 of 100 arrive within 1.57 s.</dd></div>
+    <div><dt>7 days</dt><dd>to connect our first operator.</dd></div>
+    <div><dt>98.9%</dt><dd>of bonuses at this casino had gone out with no control group, so there was nothing to compare them with.</dd></div>
+  </dl>
+  <p class="facts-link"><a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/proof">See the proof</a></p>
+</section>
+
+<section class="wall-s" aria-labelledby="wall-h">
+  <div class="wall-top">
+    <h2 id="wall-h">Your sentence can ask for any of twelve mechanics</h2>
+    <p>Two are live with real players today. The other ten are built. <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/mechanics">See all mechanics</a></p>
+  </div>
+  <ul class="wall">
+        <li class="tile t-missions night"><svg class="scene" viewBox="0 0 615 415" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="615" height="415" fill="var(--k)"/><rect y="220" width="206" height="196" fill="var(--k2)"/><rect x="205" y="150" width="206" height="266" fill="var(--k3)"/><rect x="410" y="80" width="206" height="336" fill="var(--kb)"/><use href="#s-clover" x="14" y="66" width="178" height="178"/><use href="#s-star" x="210" y="2" width="196" height="196"/><use href="#s-coin" x="408" y="96" width="210" height="210"/><g class="num" font-size="44" text-anchor="middle" fill="var(--kt)"><text x="103" y="372">Day 1</text><text x="308" y="372">Day 2</text><text x="513" y="372" fill="var(--kbt)">Day 3</text></g></svg><div class="tile-t"><h3>Missions</h3><p>Live<span>. Clear tasks with a reward at the end.</span></p></div></li>
+        <li class="tile t-wheel coral"><svg class="scene" viewBox="0 0 490 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="490" height="500" fill="var(--k)"/><use href="#s-wheel" x="-10" y="130" width="560" height="560"/><path d="M236 108h68l-34 62z" fill="var(--kb)" stroke="var(--kb)" stroke-width="10" stroke-linejoin="round"/></svg><div class="tile-t"><h3>Fortune wheel</h3><p>Live</p></div></li>
+        <li class="tile t-claimer mint"><svg class="scene" viewBox="0 0 370 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="370" height="250" fill="var(--k)"/><rect x="-24" y="112" width="84" height="100.8" rx="13.44" fill="var(--kb)"/><path d="M1.1999999999999993 150.64l11.760000000000002 11.760000000000002 21.84-25.2" fill="none" stroke="var(--kbt)" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="201.04000000000002" text-anchor="middle" font-size="20.16" class="num" fill="var(--kbt)">2</text><rect x="70" y="112" width="84" height="100.8" rx="13.44" fill="var(--kb)"/><path d="M95.2 150.64l11.760000000000002 11.760000000000002 21.84-25.2" fill="none" stroke="var(--kbt)" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/><text x="112" y="201.04000000000002" text-anchor="middle" font-size="20.16" class="num" fill="var(--kbt)">3</text><rect x="164" y="112" width="84" height="100.8" rx="13.44" fill="var(--k2)"/><use href="#s-gem" x="177.44" y="120.4" width="57.120000000000005" height="57.120000000000005"/><text x="206" y="201.04000000000002" text-anchor="middle" font-size="20.16" class="num" fill="var(--kt)">4</text><rect x="258" y="112" width="84" height="100.8" rx="13.44" fill="var(--k2)"/><use href="#s-gift" x="271.44" y="120.4" width="57.120000000000005" height="57.120000000000005"/><text x="300" y="201.04000000000002" text-anchor="middle" font-size="20.16" class="num" fill="var(--kt)">5</text><rect x="352" y="112" width="84" height="100.8" rx="13.44" fill="var(--k2)"/><use href="#s-coin" x="365.44" y="120.4" width="57.120000000000005" height="57.120000000000005"/><text x="394" y="201.04000000000002" text-anchor="middle" font-size="20.16" class="num" fill="var(--kt)">6</text></svg><div class="tile-t"><h3>Daily claimer</h3><p>Built</p></div></li>
+        <li class="tile t-piggy sky"><svg class="scene" viewBox="0 0 370 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="370" height="250" fill="var(--k)"/><use href="#s-coin" x="206" y="-22" width="92" height="92" transform="rotate(12 252 24)"/><use href="#s-pig" x="118" y="46" width="232" height="232"/></svg><div class="tile-t"><h3>Piggy bank</h3><p>Built</p></div></li>
+        <li class="tile t-tournaments steelf"><svg class="scene" viewBox="0 0 370 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="370" height="500" fill="var(--k)"/><rect y="372" width="124" height="130" fill="var(--k3)"/><rect x="123" y="318" width="124" height="190" fill="var(--kb)"/><rect x="246" y="410" width="126" height="100" fill="var(--k3)"/><use href="#s-card" x="12" y="268" width="104" height="104"/><use href="#s-cup" x="107" y="164" width="156" height="156"/><use href="#s-gem" x="262" y="318" width="96" height="96"/><g class="num" font-size="54" text-anchor="middle"><text x="62" y="446" fill="var(--kt)">2</text><text x="185" y="402" fill="var(--kbt)">1</text><text x="309" y="474" fill="var(--kt)">3</text></g></svg><div class="tile-t"><h3>Tournaments</h3><p>Built<span>. Races ranked by multiplier.</span></p></div></li>
+        <li class="tile t-lootboxes inkf"><svg class="scene" viewBox="0 0 490 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="490" height="250" fill="var(--k)"/><use href="#s-gem" x="214" y="-4" width="96" height="96" transform="rotate(-16 262 44)"/><use href="#s-star" x="316" y="-24" width="96" height="96" transform="rotate(10 364 24)"/><use href="#s-coin" x="402" y="10" width="88" height="88" transform="rotate(12 446 54)"/><use href="#s-chest" x="222" y="58" width="250" height="250"/></svg><div class="tile-t"><h3>Lootboxes</h3><p>Built</p></div></li>
+        <li class="tile t-banners coral"><svg class="scene" viewBox="0 0 615 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="615" height="250" fill="var(--k)"/><rect x="290" y="34" width="360" height="136" rx="20" fill="var(--kb)"/><use href="#s-clover" x="498" y="20" width="150" height="150" transform="rotate(10 573 95)"/><rect x="318" y="66" width="150" height="18" rx="9" fill="#fff"/><rect x="318" y="96" width="104" height="18" rx="9" fill="#fff"/><rect x="290" y="190" width="108" height="90" rx="16" fill="var(--k3)"/><rect x="412" y="190" width="108" height="90" rx="16" fill="var(--k3)"/><rect x="534" y="190" width="108" height="90" rx="16" fill="var(--k3)"/></svg><div class="tile-t"><h3>Smart banners</h3><p>Built</p></div></li>
+        <li class="tile t-gives night"><svg class="scene" viewBox="0 0 370 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="370" height="250" fill="var(--k)"/><rect x="222" width="148" height="250" fill="var(--k2)"/><use href="#s-gift" x="150" y="42" width="214" height="214" transform="rotate(-8 257 149)"/></svg><div class="tile-t"><h3>Gives</h3><p>Built</p></div></li>
+        <li class="tile t-flip mint"><svg class="scene" viewBox="0 0 370 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="370" height="250" fill="var(--k)"/><rect x="185" width="185" height="250" fill="var(--k3)"/><g transform="translate(270 108) rotate(-16)"><ellipse rx="96" ry="34" cy="14" fill="var(--o-gold-d)"/><ellipse rx="96" ry="34" fill="var(--o-gold)"/><ellipse rx="72" ry="23" fill="none" stroke="var(--o-gold-d)" stroke-width="6"/></g><use href="#s-coin" x="62" y="96" width="170" height="170"/></svg><div class="tile-t"><h3>Coin flip</h3><p>Built</p></div></li>
+        <li class="tile t-jackpots night"><svg class="scene" viewBox="0 0 370 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="370" height="500" fill="var(--k2)"/><g><use href="#s-coin" x="-14" y="410" width="118" height="118"/><use href="#s-coin" x="78" y="410" width="118" height="118"/><use href="#s-coin" x="170" y="410" width="118" height="118"/><use href="#s-coin" x="262" y="410" width="118" height="118"/><use href="#s-coin" x="32" y="346" width="118" height="118"/><use href="#s-coin" x="124" y="346" width="118" height="118"/><use href="#s-coin" x="216" y="346" width="118" height="118"/><use href="#s-coin" x="78" y="282" width="118" height="118"/><use href="#s-coin" x="170" y="282" width="118" height="118"/><use href="#s-coin" x="124" y="218" width="118" height="118"/></g></svg><div class="tile-t"><h3>Jackpots</h3><p>Built</p></div></li>
+        <li class="tile t-lock steelf"><svg class="scene" viewBox="0 0 490 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="490" height="250" fill="var(--k)"/><rect x="26" y="186" width="250" height="26" rx="13" fill="var(--k3)"/><rect x="26" y="186" width="165" height="26" rx="13" fill="var(--kb)"/><use href="#s-lock" x="262" y="14" width="226" height="226"/></svg><div class="tile-t"><h3>Lock</h3><p>Built</p></div></li>
+        <li class="tile t-shop butter"><svg class="scene" viewBox="0 0 615 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="615" height="250" fill="var(--k)"/><rect x="292" y="64" width="340" height="200" fill="var(--k3)"/><path d="M280 30h60v52a30 30 0 0 1-60 0z" fill="var(--o-red)"/><path d="M340 30h60v52a30 30 0 0 1-60 0z" fill="#fff"/><path d="M400 30h60v52a30 30 0 0 1-60 0z" fill="var(--o-red)"/><path d="M460 30h60v52a30 30 0 0 1-60 0z" fill="#fff"/><path d="M520 30h60v52a30 30 0 0 1-60 0z" fill="var(--o-red)"/><path d="M580 30h60v52a30 30 0 0 1-60 0z" fill="#fff"/><use href="#s-gift" x="306" y="126" width="96" height="96"/><use href="#s-coin" x="416" y="130" width="92" height="92"/><use href="#s-bell" x="522" y="126" width="96" height="96"/><rect x="292" y="220" width="340" height="14" fill="var(--kb)"/></svg><div class="tile-t"><h3>Bonus shop</h3><p>Built</p></div></li>
+  </ul>
+</section>
+
+<section class="end" aria-labelledby="end-h">
+  <h2 id="end-h">Now write yours</h2>
+  <p class="blank" aria-label="Bring back blank with blank and spend no more than blank.">Bring back <span class="gap g1"><i class="cursor"></i></span> with <span class="gap g2"></span> and spend no more than <span class="gap g3"></span>.</p>
+  <div class="end-row">
+    <p>Bring one live promotion. In 30 minutes we go through it with you. No player data needed.</p>
+    <p class="acts"><a class="btn" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a> <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="./" aria-label="Trickster home"><svg viewBox="0 0 100 122" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Product"><h2>Product</h2><a href="https://justafunnyperson.github.io/trickster-preview/agents">Agents</a><a href="https://justafunnyperson.github.io/trickster-preview/mechanics">Mechanics</a><a href="https://justafunnyperson.github.io/trickster-preview/campaigns">Campaigns</a><a href="https://justafunnyperson.github.io/trickster-preview/experiments">Experiments</a><a href="https://justafunnyperson.github.io/trickster-preview/predictions">Predictions</a></nav>
+  <nav aria-label="See it work"><h2>See it work</h2><a href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a><a href="https://justafunnyperson.github.io/trickster-preview/demo">Demo casino</a><a href="https://justafunnyperson.github.io/trickster-preview/preview">Preview on your site</a><a href="https://justafunnyperson.github.io/trickster-preview/playbook">Playbook</a></nav>
+  <nav aria-label="Decide"><h2>Decide</h2><a href="https://justafunnyperson.github.io/trickster-preview/proof">Proof</a><a href="https://justafunnyperson.github.io/trickster-preview/trust">Trust</a><a href="https://justafunnyperson.github.io/trickster-preview/pricing">Pricing</a><a href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a></nav>
+  <p>For licensed operators. 18+.<br>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+</footer>
+</body>
+</html>

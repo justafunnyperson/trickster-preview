@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trickster: keep more players and know what paid</title>
+<meta name="claude:search" content="Trickster is the Agentic Retention Engine for online casinos: AI agents find where players leave, build a tested promotion and compare it with a control group. This page shows how a test is set up, what a verdict looks like and what one live operator measured.">
+<meta name="description" content="Trickster is the Agentic Retention Engine for online casinos. AI agents find where players leave, launch a tested promotion once you sign, and count what it earned.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3DFF">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="Trickster, top of the page">
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span>
+  </a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="https://justafunnyperson.github.io/trickster-preview/agents">Agents</a>
+      <a href="https://justafunnyperson.github.io/trickster-preview/mechanics">Mechanics</a>
+      <a href="https://justafunnyperson.github.io/trickster-preview/proof">Proof</a>
+      <a href="https://justafunnyperson.github.io/trickster-preview/trust">Trust</a>
+      <a href="https://justafunnyperson.github.io/trickster-preview/pricing">Pricing</a>
+    </nav>
+    <a class="button small" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="h-hero">
+  <canvas class="dots" id="hero-dots" aria-hidden="true"></canvas>
+  <div class="hero-words">
+    <h1 id="h-hero"><span>Keep more players.</span> <span>Know what paid.</span></h1>
+    <p>Trickster is the Agentic Retention Engine for online casinos. AI agents find where players leave, launch a tested promotion once you sign, and count what it earned.</p>
+    <div class="actions">
+      <a class="button" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a>
+      <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a>
+    </div>
+  </div>
+  <div class="hero-field" id="hero-field">
+    <div class="seam" id="seam" role="slider" tabindex="0" aria-label="Size of the control group" aria-orientation="horizontal" aria-valuemin="2" aria-valuemax="50" aria-valuenow="10" aria-valuetext="10%, 1,240 players get no offer">
+      <span class="seam-tip">Drag to resize the control group</span>
+      <span class="seam-line"></span>
+      <span class="seam-grip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3.5 12 9 18M15 6l5.500 6-5.500 6"/></svg></span>
+    </div>
+  </div>
+  <div class="readout">
+    <p class="count"><b id="n-mission">11,160</b> <span>players get the mission</span></p>
+    <div class="answer">
+      <div class="mini" aria-hidden="true"><i class="mini-range" id="mini-range"></i><i class="mini-zero"></i><small>Control group</small></div>
+      <p id="answer">The mission is worth <b>+$0.20 to +$1.04</b> more per player. All of that range is above zero, so you can keep it.</p>
+      <p class="note">Example data. <span id="unit"></span> A bigger control group gives a surer answer and costs more reach.</p>
+    </div>
+    <p class="count control"><b id="n-control">1,240</b> <span>get no offer</span></p>
+  </div>
+</section>
+
+<section class="blind" aria-labelledby="h-blind">
+  <div class="giant" id="giant">
+    <p class="giant-text" aria-hidden="true">98<i>.</i>9%</p>
+    <canvas class="dots" id="giant-dots" aria-hidden="true"></canvas>
+  </div>
+  <div class="blind-end">
+    <h2 id="h-blind">A bonus with no control group cannot be judged.</h2>
+    <div class="blind-note">
+      <p><strong>98.9% of bonuses at one live casino had gone out with no control group.</strong> Without players who got no offer, there is nothing to compare with, so nobody can say what a bonus earned.</p>
+      <p class="note">The coral decimal point is the other 1.1%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="test" aria-labelledby="h-test">
+  <h2 id="h-test">Trickster turns a promotion into a fair test.</h2>
+  <div class="stage-wrap" id="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas class="dots" id="stage-dots" aria-hidden="true"></canvas>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+    </div>
+    <ol class="steps">
+      <li><div>
+        <h3>Start with the players.</h3>
+        <p>12,400 new players, and one goal that you set: more of them come back.</p>
+        <p class="note">Example data in all four steps. <span id="stage-unit"></span></p>
+      </div></li>
+      <li><div>
+        <h3>Find where they leave.</h3>
+        <p>In this example the gap is between the first visit and the second, so the promotion has to work there.</p>
+        <p class="note">The drop is drawn to show the idea. It is not a measured share.</p>
+      </div></li>
+      <li><div>
+        <h3>Split them at random.</h3>
+        <p>Two versions of a mission go to 5,580 players each. The last 1,240 players get no offer, so there is a group to compare with.</p>
+      </div></li>
+      <li><div>
+        <h3>Count the difference.</h3>
+        <p>After 14 days, net revenue is $18.40 per player with the mission and $17.78 in the control group.</p>
+        <p>The strip above the line is the extra $0.62 per player. Across 11,160 players that is $6,919 after rewards, likely $2,200 to $11,600.</p>
+        <p class="note">Column height is net revenue per player. Width is the number of players.</p>
+        <noscript><svg class="still" viewBox="0 0 400 190" role="img" aria-label="Two columns. The one for players with the mission is slightly higher than the one for the control group."><path fill="#fff" d="M0 0h352v6H0zM0 12h352v178H0z"/><path fill="#ff6b4a" d="M361 12h39v178h-39z"/><path stroke="#fff" stroke-width="3" d="M0 9h400"/></svg></noscript>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="close-up" aria-labelledby="h-close">
+  <div class="close-head">
+    <h2 id="h-close">Up close, one player gets a mission and the next gets nothing.</h2>
+    <p class="close-note">Everything else stays the same for both, so a gap between the groups can be put down to the mission. <span class="note">Example data</span></p>
+  </div>
+  <div class="pair">
+    <div class="one with">
+      <div class="in">
+        <p class="one-title">Play on three days</p>
+        <ul class="days">
+          <li class="done"><span>Day 1</span></li>
+          <li class="now"><span>Day 2</span></li>
+          <li><span>Day 3</span></li>
+        </ul>
+        <p class="one-sub">Reward: 10 free spins</p>
+      </div>
+    </div>
+    <div class="one without">
+      <div class="in">
+        <p class="one-title">No offer</p>
+        <p class="one-sub">This player sees the casino as usual.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="verdict" aria-labelledby="h-verdict">
+  <div class="zero" aria-hidden="true"></div>
+  <div class="verdict-head">
+    <h2 id="h-verdict">Every plan ends in one of three answers.</h2>
+    <p class="note">Example data in the chart: net revenue per player against the control group. Only the first goal has figures. The other two ranges are drawn to show the shape of the answer.</p>
+  </div>
+  <div class="chart">
+    <div class="axis"><p class="axis-less">Earns less</p><p class="axis-zero">Control group</p><p class="axis-more">Earns more</p></div>
+    <article>
+      <div class="v-text"><h3>Keep</h3><p>A mission so that more new players come back. The whole range is above the control group.</p></div>
+      <div class="v-plot" role="img" aria-label="Likely range from plus 20 cents to plus 1 dollar 4 cents per player, all above the control group."><svg class="bell keep" viewBox="0 0 1000 312" aria-hidden="true"><path class="wide" d="M448.5 283.5h0M461.5 283.5h0M474.5 283.5h0M487.5 283.5h0M487.5 270.5h0M500.5 283.5h0M500.5 270.5h0M513.5 283.5h0M513.5 270.5h0M513.5 257.5h0M526.5 283.5h0M526.5 270.5h0M526.5 257.5h0M526.5 244.5h0M539.5 283.5h0M539.5 270.5h0M539.5 257.5h0M539.5 244.5h0M539.5 231.5h0M539.5 218.5h0M552.5 283.5h0M552.5 270.5h0M552.5 257.5h0M552.5 244.5h0M552.5 231.5h0M552.5 218.5h0M552.5 205.5h0M565.5 283.5h0M565.5 270.5h0M565.5 257.5h0M565.5 244.5h0M565.5 231.5h0M565.5 218.5h0M565.5 205.5h0M565.5 192.5h0M565.5 179.5h0M578.5 283.5h0M578.5 270.5h0M578.5 257.5h0M578.5 244.5h0M578.5 231.5h0M578.5 218.5h0M578.5 205.5h0M578.5 192.5h0M578.5 179.5h0M578.5 166.5h0M578.5 153.5h0M591.5 283.5h0M591.5 270.5h0M591.5 257.5h0M591.5 244.5h0M591.5 231.5h0M591.5 218.5h0M591.5 205.5h0M591.5 192.5h0M591.5 179.5h0M591.5 166.5h0M591.5 153.5h0M591.5 140.5h0M604.5 283.5h0M604.5 270.5h0M604.5 257.5h0M604.5 244.5h0M604.5 231.5h0M604.5 218.5h0M604.5 205.5h0M604.5 192.5h0M604.5 179.5h0M604.5 166.5h0M604.5 153.5h0M604.5 140.5h0M604.5 127.5h0M604.5 114.5h0M617.5 283.5h0M617.5 270.5h0M617.5 257.5h0M617.5 244.5h0M617.5 231.5h0M617.5 218.5h0M617.5 205.5h0M617.5 192.5h0M617.5 179.5h0M617.5 166.5h0M617.5 153.5h0M617.5 140.5h0M617.5 127.5h0M617.5 114.5h0M617.5 101.5h0M630.5 283.5h0M630.5 270.5h0M630.5 257.5h0M630.5 244.5h0M630.5 231.5h0M630.5 218.5h0M630.5 205.5h0M630.5 192.5h0M630.5 179.5h0M630.5 166.5h0M630.5 153.5h0M630.5 140.5h0M630.5 127.5h0M630.5 114.5h0M630.5 101.5h0M630.5 88.5h0M643.5 283.5h0M643.5 270.5h0M643.5 257.5h0M643.5 244.5h0M643.5 231.5h0M643.5 218.5h0M643.5 205.5h0M643.5 192.5h0M643.5 179.5h0M643.5 166.5h0M643.5 153.5h0M643.5 140.5h0M643.5 127.5h0M643.5 114.5h0M643.5 101.5h0M643.5 88.5h0M656.5 283.5h0M656.5 270.5h0M656.5 257.5h0M656.5 244.5h0M656.5 231.5h0M656.5 218.5h0M656.5 205.5h0M656.5 192.5h0M656.5 179.5h0M656.5 166.5h0M656.5 153.5h0M656.5 140.5h0M656.5 127.5h0M656.5 114.5h0M656.5 101.5h0M656.5 88.5h0M669.5 283.5h0M669.5 270.5h0M669.5 257.5h0M669.5 244.5h0M669.5 231.5h0M669.5 218.5h0M669.5 205.5h0M669.5 192.5h0M669.5 179.5h0M669.5 166.5h0M669.5 153.5h0M669.5 140.5h0M669.5 127.5h0M669.5 114.5h0M669.5 101.5h0M669.5 88.5h0M682.5 283.5h0M682.5 270.5h0M682.5 257.5h0M682.5 244.5h0M682.5 231.5h0M682.5 218.5h0M682.5 205.5h0M682.5 192.5h0M682.5 179.5h0M682.5 166.5h0M682.5 153.5h0M682.5 140.5h0M682.5 127.5h0M682.5 114.5h0M682.5 101.5h0M695.5 283.5h0M695.5 270.5h0M695.5 257.5h0M695.5 244.5h0M695.5 231.5h0M695.5 218.5h0M695.5 205.5h0M695.5 192.5h0M695.5 179.5h0M695.5 166.5h0M695.5 153.5h0M695.5 140.5h0M695.5 127.5h0M695.5 114.5h0M708.5 283.5h0M708.5 270.5h0M708.5 257.5h0M708.5 244.5h0M708.5 231.5h0M708.5 218.5h0M708.5 205.5h0M708.5 192.5h0M708.5 179.5h0M708.5 166.5h0M708.5 153.5h0M708.5 140.5h0M721.5 283.5h0M721.5 270.5h0M721.5 257.5h0M721.5 244.5h0M721.5 231.5h0M721.5 218.5h0M721.5 205.5h0M721.5 192.5h0M721.5 179.5h0M721.5 166.5h0M721.5 153.5h0M734.5 283.5h0M734.5 270.5h0M734.5 257.5h0M734.5 244.5h0M734.5 231.5h0M734.5 218.5h0M734.5 205.5h0M734.5 192.5h0M734.5 179.5h0M747.5 283.5h0M747.5 270.5h0M747.5 257.5h0M747.5 244.5h0M747.5 231.5h0M747.5 218.5h0M747.5 205.5h0M760.5 283.5h0M760.5 270.5h0M760.5 257.5h0M760.5 244.5h0M760.5 231.5h0M760.5 218.5h0M773.5 283.5h0M773.5 270.5h0M773.5 257.5h0M773.5 244.5h0M786.5 283.5h0M786.5 270.5h0M786.5 257.5h0M799.5 283.5h0M799.5 270.5h0M812.5 283.5h0M812.5 270.5h0M825.5 283.5h0M838.5 283.5h0M851.5 283.5h0"/><path class="narrow" d="M470 280h0M490 280h0M510 280h0M510 260h0M530 280h0M530 260h0M530 240h0M550 280h0M550 260h0M550 240h0M550 220h0M570 280h0M570 260h0M570 240h0M570 220h0M570 200h0M590 280h0M590 260h0M590 240h0M590 220h0M590 200h0M590 180h0M590 160h0M610 280h0M610 260h0M610 240h0M610 220h0M610 200h0M610 180h0M610 160h0M610 140h0M630 280h0M630 260h0M630 240h0M630 220h0M630 200h0M630 180h0M630 160h0M630 140h0M630 120h0M650 280h0M650 260h0M650 240h0M650 220h0M650 200h0M650 180h0M650 160h0M650 140h0M650 120h0M670 280h0M670 260h0M670 240h0M670 220h0M670 200h0M670 180h0M670 160h0M670 140h0M670 120h0M690 280h0M690 260h0M690 240h0M690 220h0M690 200h0M690 180h0M690 160h0M690 140h0M710 280h0M710 260h0M710 240h0M710 220h0M710 200h0M710 180h0M710 160h0M730 280h0M730 260h0M730 240h0M730 220h0M730 200h0M750 280h0M750 260h0M750 240h0M750 220h0M770 280h0M770 260h0M770 240h0M790 280h0M790 260h0M810 280h0M830 280h0"/><path class="span" d="M500.0 304H800.0"/></svg>
+        <span class="tick" style="left:50%">+$0.20</span><span class="tick" style="left:80%">+$1.04</span></div>
+    </article>
+    <article>
+      <div class="v-text"><h3>Not proven yet</h3><p>A five-day claim to bring back players who went quiet. The range still includes zero, so the Controller agent can say: change it.</p></div>
+      <div class="v-plot" role="img" aria-label="A wide range that crosses the control group line."><svg class="bell open" viewBox="0 0 1000 312" aria-hidden="true"><path class="wide" d="M188.5 283.5h0M201.5 283.5h0M214.5 283.5h0M227.5 283.5h0M240.5 283.5h0M240.5 270.5h0M253.5 283.5h0M253.5 270.5h0M266.5 283.5h0M266.5 270.5h0M279.5 283.5h0M279.5 270.5h0M279.5 257.5h0M292.5 283.5h0M292.5 270.5h0M292.5 257.5h0M305.5 283.5h0M305.5 270.5h0M305.5 257.5h0M305.5 244.5h0M318.5 283.5h0M318.5 270.5h0M318.5 257.5h0M318.5 244.5h0M331.5 283.5h0M331.5 270.5h0M331.5 257.5h0M331.5 244.5h0M331.5 231.5h0M344.5 283.5h0M344.5 270.5h0M344.5 257.5h0M344.5 244.5h0M344.5 231.5h0M344.5 218.5h0M357.5 283.5h0M357.5 270.5h0M357.5 257.5h0M357.5 244.5h0M357.5 231.5h0M357.5 218.5h0M370.5 283.5h0M370.5 270.5h0M370.5 257.5h0M370.5 244.5h0M370.5 231.5h0M370.5 218.5h0M370.5 205.5h0M383.5 283.5h0M383.5 270.5h0M383.5 257.5h0M383.5 244.5h0M383.5 231.5h0M383.5 218.5h0M383.5 205.5h0M383.5 192.5h0M396.5 283.5h0M396.5 270.5h0M396.5 257.5h0M396.5 244.5h0M396.5 231.5h0M396.5 218.5h0M396.5 205.5h0M396.5 192.5h0M409.5 283.5h0M409.5 270.5h0M409.5 257.5h0M409.5 244.5h0M409.5 231.5h0M409.5 218.5h0M409.5 205.5h0M409.5 192.5h0M409.5 179.5h0M422.5 283.5h0M422.5 270.5h0M422.5 257.5h0M422.5 244.5h0M422.5 231.5h0M422.5 218.5h0M422.5 205.5h0M422.5 192.5h0M422.5 179.5h0M435.5 283.5h0M435.5 270.5h0M435.5 257.5h0M435.5 244.5h0M435.5 231.5h0M435.5 218.5h0M435.5 205.5h0M435.5 192.5h0M435.5 179.5h0M435.5 166.5h0M448.5 283.5h0M448.5 270.5h0M448.5 257.5h0M448.5 244.5h0M448.5 231.5h0M448.5 218.5h0M448.5 205.5h0M448.5 192.5h0M448.5 179.5h0M448.5 166.5h0M461.5 283.5h0M461.5 270.5h0M461.5 257.5h0M461.5 244.5h0M461.5 231.5h0M461.5 218.5h0M461.5 205.5h0M461.5 192.5h0M461.5 179.5h0M461.5 166.5h0M474.5 283.5h0M474.5 270.5h0M474.5 257.5h0M474.5 244.5h0M474.5 231.5h0M474.5 218.5h0M474.5 205.5h0M474.5 192.5h0M474.5 179.5h0M474.5 166.5h0M487.5 283.5h0M487.5 270.5h0M487.5 257.5h0M487.5 244.5h0M487.5 231.5h0M487.5 218.5h0M487.5 205.5h0M487.5 192.5h0M487.5 179.5h0M487.5 166.5h0M500.5 283.5h0M500.5 270.5h0M500.5 257.5h0M500.5 244.5h0M500.5 231.5h0M500.5 218.5h0M500.5 205.5h0M500.5 192.5h0M500.5 179.5h0M500.5 166.5h0M513.5 283.5h0M513.5 270.5h0M513.5 257.5h0M513.5 244.5h0M513.5 231.5h0M513.5 218.5h0M513.5 205.5h0M513.5 192.5h0M513.5 179.5h0M513.5 166.5h0M526.5 283.5h0M526.5 270.5h0M526.5 257.5h0M526.5 244.5h0M526.5 231.5h0M526.5 218.5h0M526.5 205.5h0M526.5 192.5h0M526.5 179.5h0M539.5 283.5h0M539.5 270.5h0M539.5 257.5h0M539.5 244.5h0M539.5 231.5h0M539.5 218.5h0M539.5 205.5h0M539.5 192.5h0M539.5 179.5h0M552.5 283.5h0M552.5 270.5h0M552.5 257.5h0M552.5 244.5h0M552.5 231.5h0M552.5 218.5h0M552.5 205.5h0M552.5 192.5h0M552.5 179.5h0M565.5 283.5h0M565.5 270.5h0M565.5 257.5h0M565.5 244.5h0M565.5 231.5h0M565.5 218.5h0M565.5 205.5h0M565.5 192.5h0M578.5 283.5h0M578.5 270.5h0M578.5 257.5h0M578.5 244.5h0M578.5 231.5h0M578.5 218.5h0M578.5 205.5h0M591.5 283.5h0M591.5 270.5h0M591.5 257.5h0M591.5 244.5h0M591.5 231.5h0M591.5 218.5h0M591.5 205.5h0M604.5 283.5h0M604.5 270.5h0M604.5 257.5h0M604.5 244.5h0M604.5 231.5h0M604.5 218.5h0M617.5 283.5h0M617.5 270.5h0M617.5 257.5h0M617.5 244.5h0M617.5 231.5h0M630.5 283.5h0M630.5 270.5h0M630.5 257.5h0M630.5 244.5h0M630.5 231.5h0M643.5 283.5h0M643.5 270.5h0M643.5 257.5h0M643.5 244.5h0M656.5 283.5h0M656.5 270.5h0M656.5 257.5h0M656.5 244.5h0M669.5 283.5h0M669.5 270.5h0M669.5 257.5h0M682.5 283.5h0M682.5 270.5h0M682.5 257.5h0M695.5 283.5h0M695.5 270.5h0M708.5 283.5h0M708.5 270.5h0M721.5 283.5h0M734.5 283.5h0M747.5 283.5h0M760.5 283.5h0M773.5 283.5h0"/><path class="narrow" d="M210 280h0M230 280h0M250 280h0M270 280h0M290 280h0M290 260h0M310 280h0M310 260h0M330 280h0M330 260h0M330 240h0M350 280h0M350 260h0M350 240h0M370 280h0M370 260h0M370 240h0M370 220h0M390 280h0M390 260h0M390 240h0M390 220h0M390 200h0M410 280h0M410 260h0M410 240h0M410 220h0M410 200h0M430 280h0M430 260h0M430 240h0M430 220h0M430 200h0M450 280h0M450 260h0M450 240h0M450 220h0M450 200h0M450 180h0M470 280h0M470 260h0M470 240h0M470 220h0M470 200h0M470 180h0M490 280h0M490 260h0M490 240h0M490 220h0M490 200h0M490 180h0M510 280h0M510 260h0M510 240h0M510 220h0M510 200h0M510 180h0M530 280h0M530 260h0M530 240h0M530 220h0M530 200h0M550 280h0M550 260h0M550 240h0M550 220h0M550 200h0M570 280h0M570 260h0M570 240h0M570 220h0M590 280h0M590 260h0M590 240h0M590 220h0M610 280h0M610 260h0M610 240h0M630 280h0M630 260h0M630 240h0M650 280h0M650 260h0M670 280h0M670 260h0M690 280h0M710 280h0M730 280h0"/><path class="span" d="M240.6 304H716.6"/></svg></div>
+    </article>
+    <article>
+      <div class="v-text"><h3>Stop <small>before launch</small></h3><p>A weekend race for regular players. The forecast says it would not earn back its prizes, so it does not launch.</p></div>
+      <div class="v-plot" role="img" aria-label="A forecast range that lies fully below the control group line."><svg class="bell stop" viewBox="0 0 1000 312" aria-hidden="true"><path class="wide" d="M45.5 283.5h0M58.5 283.5h0M71.5 283.5h0M71.5 270.5h0M84.5 283.5h0M84.5 270.5h0M84.5 257.5h0M97.5 283.5h0M97.5 270.5h0M97.5 257.5h0M97.5 244.5h0M110.5 283.5h0M110.5 270.5h0M110.5 257.5h0M110.5 244.5h0M110.5 231.5h0M110.5 218.5h0M123.5 283.5h0M123.5 270.5h0M123.5 257.5h0M123.5 244.5h0M123.5 231.5h0M123.5 218.5h0M123.5 205.5h0M123.5 192.5h0M136.5 283.5h0M136.5 270.5h0M136.5 257.5h0M136.5 244.5h0M136.5 231.5h0M136.5 218.5h0M136.5 205.5h0M136.5 192.5h0M136.5 179.5h0M136.5 166.5h0M149.5 283.5h0M149.5 270.5h0M149.5 257.5h0M149.5 244.5h0M149.5 231.5h0M149.5 218.5h0M149.5 205.5h0M149.5 192.5h0M149.5 179.5h0M149.5 166.5h0M149.5 153.5h0M149.5 140.5h0M149.5 127.5h0M162.5 283.5h0M162.5 270.5h0M162.5 257.5h0M162.5 244.5h0M162.5 231.5h0M162.5 218.5h0M162.5 205.5h0M162.5 192.5h0M162.5 179.5h0M162.5 166.5h0M162.5 153.5h0M162.5 140.5h0M162.5 127.5h0M162.5 114.5h0M162.5 101.5h0M162.5 88.5h0M175.5 283.5h0M175.5 270.5h0M175.5 257.5h0M175.5 244.5h0M175.5 231.5h0M175.5 218.5h0M175.5 205.5h0M175.5 192.5h0M175.5 179.5h0M175.5 166.5h0M175.5 153.5h0M175.5 140.5h0M175.5 127.5h0M175.5 114.5h0M175.5 101.5h0M175.5 88.5h0M175.5 75.5h0M175.5 62.5h0M188.5 283.5h0M188.5 270.5h0M188.5 257.5h0M188.5 244.5h0M188.5 231.5h0M188.5 218.5h0M188.5 205.5h0M188.5 192.5h0M188.5 179.5h0M188.5 166.5h0M188.5 153.5h0M188.5 140.5h0M188.5 127.5h0M188.5 114.5h0M188.5 101.5h0M188.5 88.5h0M188.5 75.5h0M188.5 62.5h0M188.5 49.5h0M188.5 36.5h0M201.5 283.5h0M201.5 270.5h0M201.5 257.5h0M201.5 244.5h0M201.5 231.5h0M201.5 218.5h0M201.5 205.5h0M201.5 192.5h0M201.5 179.5h0M201.5 166.5h0M201.5 153.5h0M201.5 140.5h0M201.5 127.5h0M201.5 114.5h0M201.5 101.5h0M201.5 88.5h0M201.5 75.5h0M201.5 62.5h0M201.5 49.5h0M201.5 36.5h0M214.5 283.5h0M214.5 270.5h0M214.5 257.5h0M214.5 244.5h0M214.5 231.5h0M214.5 218.5h0M214.5 205.5h0M214.5 192.5h0M214.5 179.5h0M214.5 166.5h0M214.5 153.5h0M214.5 140.5h0M214.5 127.5h0M214.5 114.5h0M214.5 101.5h0M214.5 88.5h0M214.5 75.5h0M214.5 62.5h0M214.5 49.5h0M214.5 36.5h0M227.5 283.5h0M227.5 270.5h0M227.5 257.5h0M227.5 244.5h0M227.5 231.5h0M227.5 218.5h0M227.5 205.5h0M227.5 192.5h0M227.5 179.5h0M227.5 166.5h0M227.5 153.5h0M227.5 140.5h0M227.5 127.5h0M227.5 114.5h0M227.5 101.5h0M227.5 88.5h0M227.5 75.5h0M227.5 62.5h0M227.5 49.5h0M240.5 283.5h0M240.5 270.5h0M240.5 257.5h0M240.5 244.5h0M240.5 231.5h0M240.5 218.5h0M240.5 205.5h0M240.5 192.5h0M240.5 179.5h0M240.5 166.5h0M240.5 153.5h0M240.5 140.5h0M240.5 127.5h0M240.5 114.5h0M240.5 101.5h0M240.5 88.5h0M240.5 75.5h0M240.5 62.5h0M253.5 283.5h0M253.5 270.5h0M253.5 257.5h0M253.5 244.5h0M253.5 231.5h0M253.5 218.5h0M253.5 205.5h0M253.5 192.5h0M253.5 179.5h0M253.5 166.5h0M253.5 153.5h0M253.5 140.5h0M253.5 127.5h0M253.5 114.5h0M253.5 101.5h0M266.5 283.5h0M266.5 270.5h0M266.5 257.5h0M266.5 244.5h0M266.5 231.5h0M266.5 218.5h0M266.5 205.5h0M266.5 192.5h0M266.5 179.5h0M266.5 166.5h0M266.5 153.5h0M266.5 140.5h0M266.5 127.5h0M279.5 283.5h0M279.5 270.5h0M279.5 257.5h0M279.5 244.5h0M279.5 231.5h0M279.5 218.5h0M279.5 205.5h0M279.5 192.5h0M279.5 179.5h0M279.5 166.5h0M292.5 283.5h0M292.5 270.5h0M292.5 257.5h0M292.5 244.5h0M292.5 231.5h0M292.5 218.5h0M292.5 205.5h0M292.5 192.5h0M305.5 283.5h0M305.5 270.5h0M305.5 257.5h0M305.5 244.5h0M305.5 231.5h0M305.5 218.5h0M318.5 283.5h0M318.5 270.5h0M318.5 257.5h0M318.5 244.5h0M331.5 283.5h0M331.5 270.5h0M331.5 257.5h0M344.5 283.5h0M344.5 270.5h0M357.5 283.5h0M370.5 283.5h0"/><path class="narrow" d="M70 280h0M90 280h0M90 260h0M110 280h0M110 260h0M110 240h0M130 280h0M130 260h0M130 240h0M130 220h0M130 200h0M150 280h0M150 260h0M150 240h0M150 220h0M150 200h0M150 180h0M150 160h0M150 140h0M170 280h0M170 260h0M170 240h0M170 220h0M170 200h0M170 180h0M170 160h0M170 140h0M170 120h0M170 100h0M190 280h0M190 260h0M190 240h0M190 220h0M190 200h0M190 180h0M190 160h0M190 140h0M190 120h0M190 100h0M190 80h0M210 280h0M210 260h0M210 240h0M210 220h0M210 200h0M210 180h0M210 160h0M210 140h0M210 120h0M210 100h0M210 80h0M210 60h0M230 280h0M230 260h0M230 240h0M230 220h0M230 200h0M230 180h0M230 160h0M230 140h0M230 120h0M230 100h0M230 80h0M250 280h0M250 260h0M250 240h0M250 220h0M250 200h0M250 180h0M250 160h0M250 140h0M250 120h0M270 280h0M270 260h0M270 240h0M270 220h0M270 200h0M270 180h0M270 160h0M290 280h0M290 260h0M290 240h0M290 220h0M290 200h0M310 280h0M310 260h0M310 240h0M330 280h0M330 260h0M350 280h0"/><path class="wide core" d="M45.5 283.5h0M58.5 283.5h0M71.5 283.5h0M71.5 270.5h0M84.5 283.5h0M84.5 270.5h0M84.5 257.5h0M97.5 283.5h0M97.5 270.5h0M97.5 257.5h0M97.5 244.5h0M110.5 283.5h0M110.5 270.5h0M110.5 257.5h0M110.5 244.5h0M110.5 231.5h0M110.5 218.5h0M123.5 283.5h0M123.5 270.5h0M123.5 257.5h0M123.5 244.5h0M123.5 231.5h0M123.5 218.5h0M123.5 205.5h0M123.5 192.5h0M136.5 283.5h0M136.5 270.5h0M136.5 257.5h0M136.5 244.5h0M136.5 231.5h0M136.5 218.5h0M136.5 205.5h0M136.5 192.5h0M136.5 179.5h0M136.5 166.5h0M149.5 283.5h0M149.5 270.5h0M149.5 257.5h0M149.5 244.5h0M149.5 231.5h0M149.5 218.5h0M149.5 205.5h0M149.5 192.5h0M149.5 179.5h0M149.5 166.5h0M149.5 153.5h0M149.5 140.5h0M149.5 127.5h0M162.5 283.5h0M162.5 270.5h0M162.5 257.5h0M162.5 244.5h0M162.5 231.5h0M162.5 218.5h0M162.5 205.5h0M162.5 192.5h0M162.5 179.5h0M162.5 166.5h0M162.5 153.5h0M162.5 140.5h0M162.5 127.5h0M162.5 114.5h0M162.5 101.5h0M162.5 88.5h0M175.5 283.5h0M175.5 270.5h0M175.5 257.5h0M175.5 244.5h0M175.5 231.5h0M175.5 218.5h0M175.5 205.5h0M175.5 192.5h0M175.5 179.5h0M175.5 166.5h0M175.5 153.5h0M175.5 140.5h0M175.5 127.5h0M175.5 114.5h0M175.5 101.5h0M175.5 88.5h0M175.5 75.5h0M175.5 62.5h0M188.5 283.5h0M188.5 270.5h0M188.5 257.5h0M188.5 244.5h0M188.5 231.5h0M188.5 218.5h0M188.5 205.5h0M188.5 192.5h0M188.5 179.5h0M188.5 166.5h0M188.5 153.5h0M188.5 140.5h0M188.5 127.5h0M188.5 114.5h0M188.5 101.5h0M188.5 88.5h0M188.5 75.5h0M188.5 62.5h0M188.5 49.5h0M188.5 36.5h0M201.5 283.5h0M201.5 270.5h0M201.5 257.5h0M201.5 244.5h0M201.5 231.5h0M201.5 218.5h0M201.5 205.5h0M201.5 192.5h0M201.5 179.5h0M201.5 166.5h0M201.5 153.5h0M201.5 140.5h0M201.5 127.5h0M201.5 114.5h0M201.5 101.5h0M201.5 88.5h0M201.5 75.5h0M201.5 62.5h0M201.5 49.5h0M201.5 36.5h0M214.5 283.5h0M214.5 270.5h0M214.5 257.5h0M214.5 244.5h0M214.5 231.5h0M214.5 218.5h0M214.5 205.5h0M214.5 192.5h0M214.5 179.5h0M214.5 166.5h0M214.5 153.5h0M214.5 140.5h0M214.5 127.5h0M214.5 114.5h0M214.5 101.5h0M214.5 88.5h0M214.5 75.5h0M214.5 62.5h0M214.5 49.5h0M214.5 36.5h0M227.5 283.5h0M227.5 270.5h0M227.5 257.5h0M227.5 244.5h0M227.5 231.5h0M227.5 218.5h0M227.5 205.5h0M227.5 192.5h0M227.5 179.5h0M227.5 166.5h0M227.5 153.5h0M227.5 140.5h0M227.5 127.5h0M227.5 114.5h0M227.5 101.5h0M227.5 88.5h0M227.5 75.5h0M227.5 62.5h0M227.5 49.5h0M240.5 283.5h0M240.5 270.5h0M240.5 257.5h0M240.5 244.5h0M240.5 231.5h0M240.5 218.5h0M240.5 205.5h0M240.5 192.5h0M240.5 179.5h0M240.5 166.5h0M240.5 153.5h0M240.5 140.5h0M240.5 127.5h0M240.5 114.5h0M240.5 101.5h0M240.5 88.5h0M240.5 75.5h0M240.5 62.5h0M253.5 283.5h0M253.5 270.5h0M253.5 257.5h0M253.5 244.5h0M253.5 231.5h0M253.5 218.5h0M253.5 205.5h0M253.5 192.5h0M253.5 179.5h0M253.5 166.5h0M253.5 153.5h0M253.5 140.5h0M253.5 127.5h0M253.5 114.5h0M253.5 101.5h0M266.5 283.5h0M266.5 270.5h0M266.5 257.5h0M266.5 244.5h0M266.5 231.5h0M266.5 218.5h0M266.5 205.5h0M266.5 192.5h0M266.5 179.5h0M266.5 166.5h0M266.5 153.5h0M266.5 140.5h0M266.5 127.5h0M279.5 283.5h0M279.5 270.5h0M279.5 257.5h0M279.5 244.5h0M279.5 231.5h0M279.5 218.5h0M279.5 205.5h0M279.5 192.5h0M279.5 179.5h0M279.5 166.5h0M292.5 283.5h0M292.5 270.5h0M292.5 257.5h0M292.5 244.5h0M292.5 231.5h0M292.5 218.5h0M292.5 205.5h0M292.5 192.5h0M305.5 283.5h0M305.5 270.5h0M305.5 257.5h0M305.5 244.5h0M305.5 231.5h0M305.5 218.5h0M318.5 283.5h0M318.5 270.5h0M318.5 257.5h0M318.5 244.5h0M331.5 283.5h0M331.5 270.5h0M331.5 257.5h0M344.5 283.5h0M344.5 270.5h0M357.5 283.5h0M370.5 283.5h0"/><path class="narrow core" d="M70 280h0M90 280h0M90 260h0M110 280h0M110 260h0M110 240h0M130 280h0M130 260h0M130 240h0M130 220h0M130 200h0M150 280h0M150 260h0M150 240h0M150 220h0M150 200h0M150 180h0M150 160h0M150 140h0M170 280h0M170 260h0M170 240h0M170 220h0M170 200h0M170 180h0M170 160h0M170 140h0M170 120h0M170 100h0M190 280h0M190 260h0M190 240h0M190 220h0M190 200h0M190 180h0M190 160h0M190 140h0M190 120h0M190 100h0M190 80h0M210 280h0M210 260h0M210 240h0M210 220h0M210 200h0M210 180h0M210 160h0M210 140h0M210 120h0M210 100h0M210 80h0M210 60h0M230 280h0M230 260h0M230 240h0M230 220h0M230 200h0M230 180h0M230 160h0M230 140h0M230 120h0M230 100h0M230 80h0M250 280h0M250 260h0M250 240h0M250 220h0M250 200h0M250 180h0M250 160h0M250 140h0M250 120h0M270 280h0M270 260h0M270 240h0M270 220h0M270 200h0M270 180h0M270 160h0M290 280h0M290 260h0M290 240h0M290 220h0M290 200h0M310 280h0M310 260h0M310 240h0M330 280h0M330 260h0M350 280h0"/><path class="span" d="M88.1 304H326.1"/></svg></div>
+    </article>
+  </div>
+  <p class="verdict-foot">We got a stop ourselves. The agent turned down a tournament plan of ours before launch: at the effect measured so far, it would not pay for its prizes.</p>
+</section>
+
+<section class="work" aria-labelledby="h-work">
+  <div class="work-head">
+    <h2 id="h-work"><span>Seven specialists do the work.</span> <span>You talk to one agent.</span></h2>
+    <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a>
+  </div>
+  <div class="stream" id="stream">
+    <canvas class="dots" id="stream-dots" aria-hidden="true"></canvas>
+    <ol>
+      <li><h3>Analyst</h3><p>finds where players leave.</p></li>
+      <li><h3>Strategist</h3><p>writes the hypothesis and the break-even.</p></li>
+      <li><h3>Designer</h3><p>designs the promotion in your brand, in more than one version.</p></li>
+      <li><h3>Builder</h3><p>assembles audience, rules, screens, emails and banners.</p></li>
+      <li><h3>Experimenter</h3><p>splits players at random and keeps a group with no offer.</p></li>
+      <li><h3>Guardian</h3><p>checks every live test daily against your limits.</p></li>
+      <li><h3>Controller</h3><p>compares net revenue after rewards and says keep, change or stop.</p></li>
+    </ol>
+  </div>
+  <p class="work-foot">The next hypothesis starts from what is on record.</p>
+</section>
+
+<section class="mechanics" aria-labelledby="h-mech">
+  <h2 id="h-mech">They build with twelve mechanics.</h2>
+  <ul class="mech-list">
+    <li class="live">Missions, <small>live</small></li>
+    <li class="live">Fortune wheel, <small>live</small></li>
+    <li>Daily claimer</li>
+    <li>Piggy bank</li>
+    <li>Tournaments</li>
+    <li>Lootboxes</li>
+    <li>Smart banners</li>
+    <li>Gives</li>
+    <li>Coin flip</li>
+    <li>Jackpots</li>
+    <li>Lock</li>
+    <li>Bonus shop</li>
+  </ul>
+  <p class="mech-foot">Missions and the fortune wheel are live with players. The other ten are built. <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/mechanics">See the mechanics</a></p>
+</section>
+
+<section class="limits" aria-labelledby="h-limits">
+  <h2 id="h-limits"><span>Nothing launches until</span> <span>a named person signs.</span></h2>
+  <div class="sign" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="xMinYMid slice"><path d="M-20 232C120 226 190 190 262 96C290 58 322 30 330 52C340 84 268 206 262 236C258 262 296 226 330 176C352 144 378 132 372 160C364 196 338 226 356 232C384 240 420 170 446 158C470 150 452 190 444 212C436 236 462 236 486 210C520 172 560 84 600 40C622 16 640 26 626 62C604 118 560 190 556 226C554 252 590 226 616 196C642 166 668 150 676 164C684 180 640 194 642 214C644 240 700 226 736 194C764 168 780 150 790 158C800 168 772 210 790 218C812 226 838 166 862 162C882 160 860 214 884 218C930 224 1010 150 1130 150C1240 150 1330 196 1460 176"/></svg></div>
+  <div class="limits-text">
+    <p>You set the goal, the budget and the rules. Player-safety rules and the budget cap are in the code. If a test reaches a limit, the campaign stops at once.</p>
+    <p>Players on a break or self-exclusion are left out of every offer.</p>
+    <p class="dev">In development: Autopilot. You sign limits once and the agent launches inside them.</p>
+  </div>
+  <div class="sheet-side">
+  <dl class="sheet">
+    <div><dt>Goal</dt><dd>More new players come back</dd></div>
+    <div><dt>Budget cap</dt><dd>$5,000</dd></div>
+    <div><dt>Length</dt><dd>14 days</dd></div>
+    <div><dt>Control group</dt><dd>1,240 of 12,400 players</dd></div>
+  </dl>
+  <p class="sheet-note note">Example data</p>
+  </div>
+</section>
+
+<section class="fit" aria-labelledby="h-fit">
+  <div class="stack">
+    <div class="slab top">
+      <h2 id="h-fit">It works on top of the systems you have.</h2>
+      <p class="does">Trickster finds the gap, builds the test and counts the result.</p>
+      <p class="size"><b>10.5 KB</b> or less, in one script. It connects Trickster to both systems.</p>
+    </div>
+    <svg class="split wide" viewBox="0 0 1376 188" aria-hidden="true"><path d="M497 0V24A34 34 0 0 1 463 58H356A104 104 0 0 0 252 162V188M511 0V24A48 48 0 0 1 463 72H356A90 90 0 0 0 266 162V188M525 0V24A62 62 0 0 1 463 86H356A76 76 0 0 0 280 162V188M539 0V24A76 76 0 0 1 463 100H356A62 62 0 0 0 294 162V188M553 0V24A90 90 0 0 1 463 114H356A48 48 0 0 0 308 162V188M567 0V24A104 104 0 0 1 463 128H356A34 34 0 0 0 322 162V188M651 0V24A34 34 0 0 0 685 58H906A104 104 0 0 1 1010 162V188M637 0V24A48 48 0 0 0 685 72H906A90 90 0 0 1 996 162V188M623 0V24A62 62 0 0 0 685 86H906A76 76 0 0 1 982 162V188M609 0V24A76 76 0 0 0 685 100H906A62 62 0 0 1 968 162V188M595 0V24A90 90 0 0 0 685 114H906A48 48 0 0 1 954 162V188M581 0V24A104 104 0 0 0 685 128H906A34 34 0 0 1 940 162V188"/></svg>
+    <svg class="split tall" viewBox="0 0 370 84.5" aria-hidden="true"><path d="M151.75 0V12A15 15 0 0 1 136.75 27H120.25A43.5 43.5 0 0 0 76.75 70.5V84.5M161.25 0V12A24.5 24.5 0 0 1 136.75 36.5H120.25A34 34 0 0 0 86.25 70.5V84.5M170.75 0V12A34 34 0 0 1 136.75 46H120.25A24.5 24.5 0 0 0 95.75 70.5V84.5M180.25 0V12A43.5 43.5 0 0 1 136.75 55.5H120.25A15 15 0 0 0 105.25 70.5V84.5M218.25 0V12A15 15 0 0 0 233.25 27H249.75A43.5 43.5 0 0 1 293.25 70.5V84.5M208.75 0V12A24.5 24.5 0 0 0 233.25 36.5H249.75A34 34 0 0 1 283.75 70.5V84.5M199.25 0V12A34 34 0 0 0 233.25 46H249.75A24.5 24.5 0 0 1 274.25 70.5V84.5M189.75 0V12A43.5 43.5 0 0 0 233.25 55.5H249.75A15 15 0 0 1 264.75 70.5V84.5"/></svg>
+    <div class="slab crm"><h3>Your CRM</h3><p>sends the emails, as it does now.</p></div>
+    <div class="slab plat"><h3>Your platform</h3><p>keeps the wallet and the bonuses.</p></div>
+  </div>
+  <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/preview">See a promotion on your own site</a>
+</section>
+
+<section class="measured" aria-labelledby="h-measured">
+  <h2 id="h-measured">Measured so far, at one live operator.</h2>
+  <dl class="figures">
+    <div class="f1"><dt>more play time in a new player’s first 24 hours. This is the best of three welcome packs, against a randomised control group. It is an early result and does not show net revenue.</dt><dd>+43%</dd></div>
+    <div class="f2"><dt>median time from claim to bonus on the balance. 99 of 100 arrive within 1.57 s.</dt><dd>0.85 s</dd></div>
+    <div class="f3"><dt>to connect our first operator.</dt><dd>7 days</dd></div>
+  </dl>
+  <p class="measured-foot"><span>All figures come from one live operator, autumn 2026.</span> <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/proof">Read the proof</a></p>
+</section>
+
+<section class="end" id="end" aria-labelledby="h-end">
+  <canvas class="dots" id="end-dots" aria-hidden="true"></canvas>
+  <div class="end-words">
+    <h2 id="h-end">Start with one promotion you already run.</h2>
+    <p>In a 30 minute review we look at one live promotion with you. No player data needed.</p>
+    <div class="actions">
+      <a class="button" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a>
+      <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a>
+    </div>
+  </div>
+  <p class="note end-note" id="end-note">Example data. The same 12,400 players, with 1,240 in the control group.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="logo" href="#top" aria-label="Trickster, top of the page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/agents">Agents</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/mechanics">Mechanics</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/playbook">Playbook</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/pricing">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/proof">Proof</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/experiments">Experiments</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/trust">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/demo">Demo casino</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/preview">See it on your site</a></li>
+      <li><a href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
