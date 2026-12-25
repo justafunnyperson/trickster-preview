@@ -15,11 +15,12 @@ TK.c.Ask={t:[["section",{"aria-label":"Ask Trickster","style":"font-family:Inter
     const c = dark ? (on ? ['#35205A', '#FFFFFF', '#C9A7FF'] : ['transparent', '#D0C4E0', '#3A2A52']) : (on ? ['#EDE4F6', '#1B0E2E', '#7A2BD0'] : ['#FFFFFF', '#1B0E2E', '#DCD2E6']);
     return 'display:block; width:100%; box-sizing:border-box; min-height:3.25rem; padding:0.8125rem 1rem; border-radius:0.625rem; cursor:pointer; text-align:left; font:600 1rem/1.35 Rubik,sans-serif; background:' + c[0] + '; color:' + c[1] + '; border:1px solid ' + c[2];
   }
-  state = { q: 'replace' };
+  state = { q: 'what' };
   renderVals() {
     const list = [
-      { id: 'replace', label: 'Does it replace our CRM?', a: 'No. Trickster is a layer on top. Your CRM still sends the messages, and your platform still holds bonuses, wallets and wagering rules.', t: 'See how it connects', h: 'Campaigns.dc.html' },
-      { id: 'auto', label: 'Can the AI launch on its own?', a: 'No. It prepares the audience, the rules and the screens. Nothing changes for your players until a named person on your team approves it.', t: 'See what needs approval', h: 'Trust.dc.html' },
+      { id: 'what', label: 'What does “agentic” mean here?', a: 'The software does the work instead of giving your team tools to do it. Agents find the problem, write the hypothesis, design and build the promotion, run the test and report what it earned.', t: 'Meet the agents', h: 'Agents.dc.html' },
+      { id: 'replace', label: 'Does it replace our CRM?', a: 'No. The agent works on top of it. Your CRM still sends the messages, and your platform still holds bonuses, wallets and wagering rules.', t: 'See how it connects', h: 'Campaigns.dc.html' },
+      { id: 'auto', label: 'Does it run without people?', a: 'The agent does the work before and after the launch. The launch itself needs one signature from a named person on your team. An autopilot that works inside limits you sign once is in development.', t: 'See the levels of autonomy', h: 'Agents.dc.html#autonomy' },
       { id: 'proof', label: 'How do you prove a result?', a: 'Every promotion can run against a control group that gets nothing. We compare net revenue per player and show the margin of error, including when the answer is “not proven”.', t: 'Read the method', h: 'Proof.dc.html' },
       { id: 'cost', label: 'What does it cost?', a: 'The price depends on active players and brands. The pricing page shows what drives it and what is included.', t: 'See pricing', h: 'Pricing.dc.html' }
     ];
