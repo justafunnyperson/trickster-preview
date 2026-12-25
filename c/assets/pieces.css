@@ -1,0 +1,211 @@
+/* Trickster site C: the finished pieces. HTML comes from pieces.js ({{phone}} in a page). Every piece takes its
+   scale from its own width (--u), so put it in a box of 140 to 900px and set nothing else. */
+
+/* ---------- Casino styles: data-skin on the page, on a box or on one piece ---------- */
+:root,.night,[data-skin="night"]{
+  --k:#10276B;--k2:#1C3C96;--k3:#2C56C2;--kt:#fff;--kb:#FFE08A;--kbt:#10276B;--kstage:#E6EEF6;--kline:#7FA2EA;
+  --o-red:#FF4A2E;--o-red-d:#C62612;--o-red-l:#FF9A80;--o-gold:#FFD25C;--o-gold-d:#E89A1C;--o-gold-l:#FFEDB0;
+  --o-star:#FFFFFF;--o-star-d:#BCD3EC;--o-leaf:#3CC48D;--o-leaf-d:#1C8F66;--o-gem:#5FB8FF;--o-gem-d:#2B84DB;--o-gem-l:#BFE4FF;
+  --o-card:#fff;--o-pink:#FFFFFF;--o-pink-d:#BCD3EC;--o-ink:#0F2036}
+.coral,[data-skin="coral"]{
+  --k:#FF6F52;--k2:#FF8D73;--k3:#FFAC97;--kt:#0F2036;--kb:#0F2036;--kbt:#fff;--kstage:#FFD9CE;--kline:#C23E25;
+  --o-red:#B3123A;--o-red-d:#7D0828;--o-red-l:#E85C7F;--o-gold:#FFE08A;--o-gold-d:#F2A92E;--o-gold-l:#FFF4CF;
+  --o-star:#fff;--o-star-d:#BCD3EC;--o-leaf:#1F8A6B;--o-leaf-d:#0E5C48;--o-gem:#FFFFFF;--o-gem-d:#BCD3EC;--o-gem-l:#FFFFFF;
+  --o-card:#fff;--o-pink:#FFFFFF;--o-pink-d:#BCD3EC;--o-ink:#0F2036}
+.mint,[data-skin="mint"]{
+  --k:#9FE8CB;--k2:#BDF2DD;--k3:#7FD9B6;--kt:#073B30;--kb:#073B30;--kbt:#fff;--kstage:#D6F7EA;--kline:#2F9A78;
+  --o-red:#FF4A2E;--o-red-d:#C62612;--o-red-l:#FF9A80;--o-gold:#FFD25C;--o-gold-d:#E89A1C;--o-gold-l:#FFEDB0;
+  --o-star:#fff;--o-star-d:#A9DCC8;--o-leaf:#128A67;--o-leaf-d:#07593F;--o-gem:#FFFFFF;--o-gem-d:#BCD3EC;--o-gem-l:#FFFFFF;
+  --o-card:#fff;--o-pink:#FFFFFF;--o-pink-d:#BCD3EC;--o-ink:#073B30}
+/* Extra poster grounds for the wall of mechanics and the refused plan */
+.sky,.steelf,.inkf,.butter,.proof{
+  --o-red:#FF4A2E;--o-red-d:#C62612;--o-red-l:#FF9A80;--o-gold:#FFD25C;--o-gold-d:#E89A1C;--o-gold-l:#FFEDB0;
+  --o-star:#fff;--o-star-d:#BCD3EC;--o-leaf:#1FA377;--o-leaf-d:#0E6B4E;--o-gem:#5FB8FF;--o-gem-d:#2B84DB;--o-gem-l:#BFE4FF;
+  --o-card:#fff;--o-pink:#FF9A80;--o-pink-d:#E05A40;--o-ink:#0F2036;--kb:#0F2036;--kbt:#fff;--kt:#0F2036}
+.sky{--k:#A9C4E0;--k2:#C5D6E8;--k3:#86A9CD}
+.steelf{--k:#C5D6E8;--k2:#E6EEF6;--k3:#9DB9D6}
+.inkf{--k:#0F2036;--k2:#1B3352;--k3:#284769;--kt:#fff;--kb:#FFE08A;--kbt:#0F2036}
+.butter{--k:#FFE08A;--k2:#FFEDB8;--k3:#FFF6DA}
+/* A printed proof in one ink: the plan that was refused */
+.proof{--k:#DCE7F1;--k2:#DCE7F1;--k3:#B4C8DB;--kb:#8FA9C3;--kbt:#DCE7F1;--kt:#43617F;
+  --o-red:#6785A3;--o-red-d:#43617F;--o-red-l:#8FA9C3;--o-gold:#B4C8DB;--o-gold-d:#6785A3;--o-gold-l:#DCE7F1;
+  --o-gem:#B4C8DB;--o-gem-d:#6785A3;--o-gem-l:#DCE7F1;--o-card:#EFF4F9}
+
+/* ---------- Phone, email, banner. One unit = 1/390 of a phone, 1/640 of an email, 1/420 of a banner ---------- */
+.phone{container:phone/inline-size;width:100%;color:var(--kt);font-family:var(--text)}
+.phone *{--u:calc(100cqi/390)}
+.phone p,.mail p,.banner p{text-wrap:pretty}
+.screen{position:relative;border:calc(9*var(--u)) solid #07111F;border-radius:calc(58*var(--u));background:var(--k);overflow:hidden;aspect-ratio:390/846}
+.p-art{position:relative;height:calc(326*var(--u))}
+.art{width:100%;height:100%}
+.island{position:absolute;left:50%;top:calc(12*var(--u));width:calc(104*var(--u));height:calc(29*var(--u));margin-left:calc(-52*var(--u));border-radius:99px;background:#07111F}
+.p-body{padding:calc(24*var(--u)) calc(20*var(--u))}
+.p-title{font:700 calc(57*var(--u))/.95 var(--display);letter-spacing:-.012em}
+.days{display:grid;gap:calc(9*var(--u));margin-top:calc(20*var(--u))}
+.three{grid-template-columns:repeat(3,1fr)}.five{grid-template-columns:repeat(5,1fr)}
+.day{display:grid;justify-items:center;align-content:center;gap:calc(1*var(--u));height:calc(124*var(--u));border-radius:calc(18*var(--u));background:var(--k2);font-size:max(14px,calc(17*var(--u)));line-height:1.2}
+.day b{font-weight:700}.day i{font-style:normal;font-size:max(14px,calc(16*var(--u)))}
+.day .ico{width:calc(56*var(--u));height:calc(56*var(--u));margin-bottom:calc(4*var(--u))}
+.day.done{background:var(--kb);color:var(--kbt)}
+.day.now{box-shadow:inset 0 0 0 calc(4*var(--u)) var(--kb)}
+.five .day{height:calc(104*var(--u))}.five .ico{width:calc(46*var(--u));height:calc(46*var(--u))}
+.race{display:grid;gap:calc(8*var(--u));margin-top:calc(20*var(--u))}
+.race span{position:relative;display:flex;align-items:center;gap:calc(10*var(--u));height:calc(36*var(--u));font-size:max(14px,calc(18*var(--u)))}
+.race b{width:calc(18*var(--u))}
+.race em{display:flex;align-items:center;height:100%;width:calc((100% - 40*var(--u))*var(--n,1));background:var(--k3);border-radius:calc(9*var(--u));font-style:normal;font-weight:700;padding-left:calc(12*var(--u));flex:0 0 auto}
+.race span em{width:calc(var(--w) - 28*var(--u))}
+.race .me em{background:var(--kb);color:var(--kbt)}
+.p-reward{display:flex;align-items:center;gap:calc(12*var(--u));margin-top:calc(18*var(--u));font-size:max(14px,calc(20*var(--u)));line-height:1.2}
+.p-reward .ico{width:calc(44*var(--u));height:calc(44*var(--u));flex:none}
+.p-btn{display:flex;align-items:center;justify-content:center;height:calc(62*var(--u));margin-top:calc(18*var(--u));border-radius:calc(18*var(--u));background:var(--kb);color:var(--kbt);font-weight:700;font-size:max(15px,calc(21*var(--u)))}
+.p-terms{margin-top:calc(14*var(--u));font-size:max(14px,calc(15.5*var(--u)));text-align:center}
+.screen.b .p-body{padding-top:calc(64*var(--u))}
+.screen.b .p-title{text-align:center;font-size:calc(54*var(--u))}
+.ring{width:calc(318*var(--u));margin:calc(20*var(--u)) auto 0}
+.ring svg{width:100%;height:auto}
+.p-count{text-align:center;margin-top:calc(10*var(--u));font-size:max(14px,calc(20*var(--u)))}
+.screen.b .p-reward{justify-content:center;margin-top:calc(8*var(--u))}
+
+.mail{container:mail/inline-size;width:100%;background:#fff;color:var(--ink);font-family:var(--text);border-radius:14px;overflow:hidden}
+.mail *{--u:calc(100cqi/640)}
+.m-subject{display:flex;align-items:center;gap:calc(16*var(--u));padding:calc(20*var(--u)) calc(32*var(--u));font-size:max(14px,calc(20*var(--u)));line-height:1.3}
+.m-subject .ico{width:calc(54*var(--u));height:calc(54*var(--u));flex:none;border-radius:50%;background:var(--k);padding:calc(9*var(--u))}
+.m-in{display:flex;flex-direction:column;height:100%}
+.m-art{flex:1 0 auto;height:calc(540*var(--u))}
+.m-body{padding:calc(36*var(--u)) calc(32*var(--u)) calc(30*var(--u))}
+.m-title{text-wrap:balance!important;font:700 calc(62*var(--u))/.97 var(--display);letter-spacing:-.02em}
+.m-text{margin-top:calc(16*var(--u));font-size:max(14px,calc(24*var(--u)));line-height:1.4;max-width:24em}
+.mail .p-btn{width:max-content;padding:0 calc(34*var(--u));height:calc(72*var(--u));font-size:max(14px,calc(24*var(--u)));margin-top:calc(26*var(--u));background:var(--k);color:var(--kt)}
+.m-terms{margin-top:calc(26*var(--u));font-size:max(14px,calc(18*var(--u)))}
+@container phone (max-width:270px){.day i{display:none}.day{height:calc(112*var(--u))}}
+@container mail (max-width:370px){.day i{display:none}.day{height:calc(150*var(--u))}}
+.mail.solid{background:var(--k);color:var(--kt)}
+.mail.solid .m-subject .ico{background:var(--k3)}
+.mail.solid .p-btn{background:var(--kb);color:var(--kbt)}
+.mail .day{height:calc(170*var(--u));font-size:max(14px,calc(24*var(--u)))}
+.mail .day i{font-size:max(14px,calc(22*var(--u)))}
+.mail .day .ico{width:calc(80*var(--u));height:calc(80*var(--u))}
+.mail .days{margin-top:calc(30*var(--u));gap:calc(12*var(--u))}
+
+.banner{container-type:inline-size;background:var(--kb);color:var(--kbt);overflow:hidden}
+.banner *{--u:calc(100cqi/420)}
+.b-in{display:flex;flex-direction:column;height:100%;padding-bottom:calc(20*var(--u))}
+.b-art{flex:1;min-height:0}
+.b-title{font:700 calc(67*var(--u))/.94 var(--display);letter-spacing:-.022em;padding:calc(24*var(--u)) calc(26*var(--u)) 0}
+.b-text{padding:calc(14*var(--u)) calc(26*var(--u)) 0;font-weight:600;font-size:max(15px,calc(22*var(--u)))}
+.banner .p-terms{text-align:left;padding:0 calc(26*var(--u));margin-top:calc(10*var(--u))}
+.ico{flex:none}
+.banner{aspect-ratio:420/900}
+.solid .m-art{height:calc(400*var(--u))}
+.plain .screen{background:#E6EEF6;color:#0F2036;padding:calc(74*var(--u)) calc(18*var(--u))}
+.plain .p-title{font-size:calc(40*var(--u))}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:calc(12*var(--u));margin-top:calc(18*var(--u))}
+.games span{background:#9DB9D6;border-radius:calc(18*var(--u));aspect-ratio:1;display:grid;place-items:center;filter:grayscale(1)}
+.games .ico{width:58%}
+.ring svg text{display:none}
+
+/* small: drop second words before anything gets under 14px */
+@container phone (max-width:230px){
+  .p-art{height:calc(262*var(--u))}
+  .p-reward{font-size:14px;margin-top:calc(14*var(--u))}
+  .p-btn{margin-top:calc(14*var(--u));height:calc(72*var(--u));font-size:14px}
+  .p-terms{margin-top:calc(9*var(--u))}
+  .screen.b .p-body{padding-top:calc(54*var(--u))}
+  .ring{width:calc(230*var(--u));margin-top:calc(14*var(--u))}
+}
+@container phone (max-width:170px){.day b{display:none}.day{height:calc(100*var(--u))}.p-reward .ico{display:none}.p-body{padding-inline:calc(16*var(--u))}.p-count{line-height:1.15}}
+@container mail (max-width:235px){
+  .m-title{font-size:max(19px,calc(62*var(--u)))}
+  .m-text,.m-subject b,.m-subject br{display:none}
+  .mail .p-btn,.m-body .p-btn{width:auto;height:36px;padding:0 6px}
+  .m-body .day{height:auto;padding:6px 0}
+}
+@container mail (max-width:200px){.m-subject .ico{display:none}.m-subject{padding:10px 12px}.m-body{padding:12px}}
+
+/* The lying banner: 900 x 300. One unit = 1/900 */
+.strip{container:strip/inline-size;background:var(--kb);color:var(--kbt);overflow:hidden;font-family:var(--text)}
+.strip *{--u:calc(100cqi/900)}
+.s-in{display:grid;grid-template-columns:1fr 34%;min-height:calc(300*var(--u))}
+.s-words{align-self:center;padding:calc(24*var(--u)) calc(24*var(--u)) calc(24*var(--u)) calc(40*var(--u))}
+.strip .b-title{padding:0;font-size:max(17px,calc(76*var(--u)));text-wrap:balance}
+.strip .b-text{padding:0;margin-top:calc(16*var(--u));font-size:max(14px,calc(28*var(--u)))}
+.strip .p-terms{margin-top:calc(8*var(--u));padding:0;text-align:left;font-size:max(14px,calc(18*var(--u)))}
+.strip .b-art{position:relative;min-height:100%}.strip .art{position:absolute;inset:0}
+@container strip (max-width:330px){.s-in{grid-template-columns:1fr}.strip .b-art,.b-art{min-height:calc(260*var(--u))}.s-words{padding:12px}.b-art{order:-1}}
+
+.ticket svg{width:100%;height:auto}
+.ticket text,svg .num{font-family:var(--display);font-weight:700}
+
+/* The progress row alone: 350 units wide */
+.days-box{container:days/inline-size;color:var(--kt);font-family:var(--text)}
+.days-box *{--u:calc(100cqi/350)}
+.days-box .days{margin-top:0}
+@container days (max-width:250px){.day i{display:none}.five .day b{font-size:14px}}
+
+/* ---------- Documents: test plan and report. One unit = 1/600 of a sheet ---------- */
+.sheet{container:sheet/inline-size;background:var(--sheet,#fff);color:#0F2036;border-radius:14px;overflow:hidden;text-align:left}
+.sheet *{--u:calc(100cqi/600)}
+.sh-in{padding:max(16px,calc(38*var(--u))) max(14px,calc(40*var(--u))) max(18px,calc(42*var(--u)))}
+.sh-title{font:700 max(17px,calc(30*var(--u)))/1.12 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.sh-note{margin-top:.45em}
+.sheet .plan-list{display:grid;gap:max(12px,calc(20*var(--u)));margin-top:max(14px,calc(24*var(--u)))}
+.sheet dt{font-weight:600;font-size:max(14px,calc(17*var(--u)))}
+.sheet dd{font-size:max(15px,calc(21*var(--u)));line-height:1.35;margin-top:.1em}
+.split{display:grid;grid-template-columns:var(--a) var(--b) var(--c,0fr);margin-top:.4em;font-size:max(14px,calc(17*var(--u)));line-height:1.3}
+.split span{padding:.8em .9em 1em;background:var(--k);color:var(--kt);white-space:nowrap}
+.split span+span{background:var(--k3);color:var(--kt)}
+.split span.none,.split span:last-child{background:none;color:#0F2036;box-shadow:inset 0 0 0 2px #0F2036;min-width:7em}
+.split b{display:block;font:700 1.9em/1.1 var(--display);letter-spacing:-.02em}
+@container sheet (max-width:420px){.split{grid-template-columns:1fr}.split span{padding:.5em .7em;white-space:normal}.split b{font-size:1.5em}}
+.r-money{font:700 calc(140*var(--u))/1 var(--display);letter-spacing:-.022em;margin:.06em 0 0 -.03em;white-space:nowrap;font-variant-numeric:lining-nums}
+.r-range{position:relative;height:max(22px,calc(40*var(--u)));margin-top:calc(14*var(--u))}
+.r-range::before{content:"";position:absolute;inset:auto 0 calc(50% - 1px);height:2px;background:#0F2036}
+.r-range i{position:absolute;top:0;bottom:0}
+.r-band{top:16%!important;bottom:16%!important;background:var(--steel)}
+.r-zero{width:3px;margin-left:-1px;background:#0F2036}
+.r-dot{width:max(6px,calc(12*var(--u)));transform:translateX(-50%);background:#0F2036}
+.r-ends{font-size:max(14px,calc(17*var(--u)));margin-top:.4em}
+.r-body{display:grid;grid-template-columns:1fr 1.1fr;gap:calc(22*var(--u)) calc(40*var(--u));margin-top:calc(28*var(--u))}
+.r-body.one{grid-template-columns:1fr}.r-body.one .r-text{max-width:30em}
+.r-word{font:700 max(26px,calc(56*var(--u)))/1 var(--display);letter-spacing:-.03em}
+.r-text{margin-top:.6em;font-size:max(15px,calc(19*var(--u)));line-height:1.4}
+.r-table{border-collapse:collapse;width:100%;font-size:max(15px,calc(18*var(--u)));line-height:1.3;font-variant-numeric:tabular-nums}
+.r-table caption{text-align:left;font-weight:600;padding-bottom:.5em}
+.r-table th{font-weight:400;text-align:left}.r-table td{text-align:right;font:700 max(17px,calc(24*var(--u)))/1 var(--display);white-space:nowrap}
+.r-table tr{border-top:1px solid #7C97B4}.r-table th,.r-table td{padding:.6em 0;vertical-align:baseline}
+.r-table .sum{border-top:2px solid #0F2036}.r-table .sum th{font-weight:700}
+@container sheet (max-width:480px){.r-body{grid-template-columns:1fr;gap:18px}}
+
+/* ---------- Signature ---------- */
+.signature{max-width:460px;color:inherit}
+.signature .ink{border-bottom:2px solid currentColor;overflow:hidden}
+.signature .ink div{overflow:hidden;transform:translateX(-101%)}
+.signature .ink svg{width:100%;transform:translateX(101%)}
+.signature.is-signed .ink div,.signature.is-signed .ink svg{transform:none;transition:transform .6s cubic-bezier(.4,0,.3,1)}
+.sig-by{margin-top:.6em;font-weight:600;font-size:var(--small);line-height:1.35;overflow-wrap:anywhere}
+
+/* ---------- Words you can change, inside a sentence ---------- */
+.pick{position:relative;display:inline-block;vertical-align:baseline;max-width:100%}
+.js .pick{background:var(--mark);border-radius:.16em;padding:0 .74em .03em .2em;line-height:1.16;transition:background-color .18s}
+.js .pick:hover{background:color-mix(in srgb,var(--mark) 84%,var(--fg))}
+.js .pick::after{content:"";position:absolute;right:.26em;bottom:.42em;width:.27em;height:.17em;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%)}
+.pick select{display:none}
+.js .pick select{display:block;position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);opacity:0;cursor:pointer;font-size:20px;appearance:none}
+.pick select option{color:#0F2036;background:#fff}
+.pick:focus-within{outline:4px solid var(--fg);outline-offset:3px}
+.pick:has(select:focus:not(:focus-visible)){outline:0}
+
+/* ---------- Casino style switch ---------- */
+.skins{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.skins legend{float:left;font-weight:600;margin-right:16px}
+.skins label{position:relative;background:var(--k);color:var(--kt);border-radius:12px;cursor:pointer}
+.skins label span{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 10px;font-weight:700;border-radius:12px}
+.skins .ico{width:30px;height:30px}
+.skins input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.skins input:checked+span{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)}
+.skins input:focus-visible+span{outline:3px solid var(--fg);outline-offset:9px}
+@media (max-width:800px){.skins{gap:12px}.skins legend{float:none;margin-bottom:10px}.skins label span{padding-right:14px}}
+
+/* The smallest documents and emails */
+@container sheet (max-width:210px){.r-table tr{display:grid}.r-table th{padding-bottom:.15em}.r-table td{text-align:left;padding-top:0}}
+@container mail (max-width:170px){.day b{display:none}}

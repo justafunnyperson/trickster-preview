@@ -1,0 +1,171 @@
+/* What you can do. The h1 is a sentence with one choosable word; its plan and its player's screen lie below it. */
+
+/* ---------- Opening ---------- */
+.wc-open { padding: clamp(92px, 7.4vw, 200px) var(--pad) var(--gap); }
+.wc-head { display: grid; grid-template-columns: 1fr minmax(0, 37em); column-gap: var(--gutter); }
+.wc-head h1 { grid-area: 1 / 1 / 2 / 3; line-height: 1.06; text-wrap: wrap; }
+.wc-help, .wc-line { display: block; }
+.wc-line { font-size: .92em; white-space: nowrap; }
+.wc-line .pick { white-space: normal; }
+.js .wc-line .pick { line-height: 1.12; }
+.wc-lede { grid-area: 1 / 2; position: relative; align-self: start; display: flex; align-items: flex-end; gap: 6px 30px; }
+.wc-lede .lede { color: var(--soft); max-width: 26em; }
+.wc-lede .quiet { flex: none; white-space: nowrap; margin-bottom: -8px; }
+
+.wc-out { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 24.6vw, 660px); gap: clamp(24px, 2.8vw, 80px); margin-top: clamp(24px, 2.4vw, 64px); align-items: start; }
+.wc-sheet { display: flex; flex-direction: column; padding: clamp(20px, 2.7vw, 76px); container: none; }
+.wc-sheet .wc-if { font: 700 clamp(24px, 2.75vw, 74px)/1.1 var(--display); letter-spacing: -.022em; text-wrap: balance; min-height: 2.2em; }
+.wc-groups { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: clamp(16px, 1.7vw, 48px); }
+.wc-groups h2 { font-size: clamp(19px, 1.45vw, 38px); letter-spacing: -.01em; line-height: 1.2; }
+.wc-groups p { margin-top: .35em; }
+.wc-groups p { font-size: clamp(17px, 1.28vw, 32px); }
+.wc-get { padding: clamp(16px, 1.5vw, 40px); background: var(--k); color: var(--kt); }
+.wc-none { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 34%; gap: 1rem; padding: clamp(16px, 1.5vw, 40px); padding-bottom: 0; box-shadow: inset 0 0 0 2px var(--ink); }
+.wc-none > div:first-child { padding-bottom: clamp(16px, 1.5vw, 40px); }
+.wc-peek { position: relative; min-height: clamp(110px, 10.5vw, 290px); overflow: hidden; margin: 0 calc(2px - clamp(16px, 1.5vw, 40px)) 2px 0; }
+.no-peek .wc-none { grid-template-columns: 1fr; } .no-peek .wc-peek { display: none; }
+.wc-peek .phone { position: absolute; left: 0; top: 0; width: clamp(150px, 12vw, 300px); }
+.wc-terms { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: clamp(20px, 2.2vw, 60px); padding-top: clamp(18px, 1.6vw, 46px); }
+.wc-terms dt, .wc-plan dt { font-weight: 600; font-size: var(--small); color: var(--ink-soft); }
+.sheet .wc-terms dt { font-size: var(--small); } .sheet .wc-terms dd { margin-top: .35em; font-size: clamp(17px, 1.28vw, 32px); line-height: 1.42; }
+.wc-terms dd b { display: block; font: 700 1.25em/1.18 var(--display); letter-spacing: -.01em; }
+.wc-terms dd span { display: block; margin-top: .4em; }
+.wc-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding-top: clamp(20px, 1.6vw, 46px); }
+.wc-ink { flex: 1; max-width: 24em; }
+.wc-ink i { display: block; height: 34px; border-bottom: 2px solid var(--ink); }
+.wc-ink p { margin-top: .4em; font-size: var(--small); color: var(--ink-soft); }
+.wc-sheet .button { color: #fff; background: var(--ink); }
+.wc-sheet .button:hover { background: #2f4d6e; }
+.wc-seen figcaption { margin-top: 14px; font-size: var(--small); color: var(--soft); text-align: center; }
+
+/* ---------- Inside a player's screen ---------- */
+.wc-rules { margin-top: calc(18 * var(--u)); font-size: max(14px, calc(19 * var(--u))); line-height: 1.25; }
+.wc-rules li { display: flex; justify-content: space-between; gap: 6px; padding: calc(12 * var(--u)) 0; border-top: max(1px, calc(2 * var(--u))) solid var(--kline); }
+.wc-lob { padding: calc(62 * var(--u)) calc(18 * var(--u)) 0; }
+.wc-lob .p-title { font-size: calc(46 * var(--u)); }
+.wc-step { display: flex; align-items: center; justify-content: space-between; margin-top: calc(16 * var(--u)); padding: calc(12 * var(--u)) calc(16 * var(--u)); border-radius: calc(18 * var(--u)); background: var(--kb); color: var(--kbt); font-size: max(14px, calc(17 * var(--u))); line-height: 1.25; }
+.wc-step b { display: block; font: 700 calc(30 * var(--u))/1.1 var(--display); }
+.wc-step .ico { width: calc(72 * var(--u)); height: calc(72 * var(--u)); }
+.wc-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: calc(14 * var(--u)) calc(12 * var(--u)); margin-top: calc(18 * var(--u)); }
+.wc-tiles span { font-weight: 600; font-size: max(14px, calc(16 * var(--u))); line-height: 1.2; }
+.wc-tiles i { display: block; aspect-ratio: 300 / 220; font-style: normal; margin-bottom: calc(5 * var(--u)); border-radius: calc(16 * var(--u)); overflow: hidden; }
+
+/* The budget of the affiliate plan: a sheet as tall as the phone it replaces */
+.wc-budget { display: flex; flex-direction: column; min-height: clamp(560px, 52vw, 1400px); }
+.wc-budget .strip { background: var(--k); color: var(--kt); }
+.wc-budget .sh-in { flex: 1; display: flex; flex-direction: column; padding: clamp(18px, 1.6vw, 44px); }
+.wc-budget .sh-title { font-size: clamp(24px, 2.1vw, 54px); }
+.wc-budget .r-table { flex: 1; margin-top: .8em; font-size: max(16px, var(--small)); }
+.wc-budget thead th { font-weight: 600; padding: .4em 0; } .wc-budget thead th + th { text-align: right; }
+.wc-budget tbody th b { display: block; font: 700 1.25em/1.2 var(--display); }
+.wc-budget .r-table td { font-size: clamp(22px, 1.9vw, 48px); }
+
+/* ---------- Six plans along a life: a name, the problem, the comparison ---------- */
+.wc-life-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px var(--gutter); align-items: end; padding: var(--gap) var(--pad) calc(var(--gap) * .8); }
+.wc-stage { display: grid; column-gap: var(--gutter); padding: 0 var(--pad); }
+.wc-stage h3 { font-size: clamp(44px, 5.6vw, 150px); line-height: .98; letter-spacing: -.032em; margin-left: -.04em; }
+.wc-plan h4 { font-size: var(--big); line-height: 1.12; letter-spacing: -.015em; }
+.wc-plan h4 + p { margin-top: .6em; max-width: 34em; }
+.wc-then { margin-top: 1em; font-weight: 700; max-width: 32em; }
+.wc-cmp { margin-top: .8em; max-width: 34em; }
+.wc-plan > .quiet, .wc-plan .actions { margin-top: .5em; }
+.wc-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(28px, 3.4vw, 96px); }
+.wc-crop { overflow: hidden; }
+.wc-before, .wc-quiet { grid-template-columns: 27vw 1fr; }
+.wc-before { padding-bottom: var(--gap); }
+.wc-before h3, .wc-quiet h3 { font-size: clamp(44px, 4.6vw, 122px); }
+.wc-first { grid-template-columns: 1fr 35vw; }
+.wc-first > div:first-child, .wc-regular > div:last-child { padding: var(--gap) 0; }
+.wc-first .wc-plan, .wc-regular .wc-plans { margin-top: clamp(26px, 2.8vw, 76px); }
+.wc-first .wc-crop, .wc-regular .wc-crop { position: relative; min-height: 37vw; margin-top: calc(var(--gap) * .7); }
+.wc-first .wc-crop .phone, .wc-regular .wc-crop .phone { position: absolute; inset: 0 0 auto; }
+.wc-regular { grid-template-columns: 27vw 1fr; }
+.wc-quiet { padding-block: var(--gap); }
+
+/* ---------- One part of the work: four sheets like stairs ---------- */
+.wc-jobs { padding-top: var(--gap); }
+.wc-jobs-head { display: flex; justify-content: space-between; align-items: end; gap: 20px var(--gutter); padding: 0 var(--pad) clamp(34px, 4vw, 110px); }
+.wc-jobs-head .lede { max-width: 21em; }
+.wc-stairs li { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) var(--w); gap: var(--gutter); margin-left: calc(var(--n) * 7vw); padding: clamp(28px, 3vw, 80px) var(--pad); min-height: clamp(210px, 17.5vw, 460px); align-items: center; }
+.wc-stairs li:nth-child(1) { --n: 0; --w: 40%; } .wc-stairs li:nth-child(2) { --n: 1; --w: 36%; } .wc-stairs li:nth-child(3) { --n: 2; --w: 38%; } .wc-stairs li:nth-child(4) { --n: 3; --w: 42%; }
+.wc-stairs h3 { font-size: clamp(27px, 3vw, 80px); letter-spacing: -.022em; line-height: 1.04; }
+.wc-stairs h3 a { text-decoration-thickness: 3px; text-underline-offset: .14em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.wc-stairs h3 a:hover { text-decoration-color: currentColor; }
+.wc-stairs h3 + p { margin-top: .7em; max-width: 31em; }
+.wc-blue { background: var(--blue); color: var(--ink); }
+.wc-coral { background: var(--k); color: var(--kt); }
+.wc-b1 { position: absolute; right: var(--pad); top: 24px; width: 36%; }
+.wc-b1 .mail { border-radius: 14px 14px 0 0; }
+.wc-b3 { font: 700 clamp(90px, 14vw, 380px)/.8 var(--display); letter-spacing: -.04em; text-align: right; }
+.wc-b4 { position: absolute; right: 0; top: 0; bottom: 0; width: 42%; }
+.wc-b2 .r-table { font-size: var(--t); } .wc-b2 .r-table td { font-size: var(--big); } .wc-b2 .r-table caption { font-size: var(--small); }
+
+/* ---------- What it does not do: a request, then the answer ---------- */
+.wc-not h2 { max-width: 13em; }
+.wc-not dl { margin-top: clamp(32px, 4vw, 110px); }
+.wc-not dl > div { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px var(--gutter); padding: clamp(20px, 2vw, 56px) 0; border-top: 1px solid var(--line); align-items: baseline; }
+.wc-not dt { font: 700 clamp(27px, 3.3vw, 88px)/1.06 var(--display); letter-spacing: -.024em; text-indent: -.4em; }
+.wc-not dd b { display: block; font: 700 var(--big)/1.2 var(--display); letter-spacing: -.012em; margin-bottom: .3em; }
+
+/* ---------- Closing: an empty plan, ready to be filled ---------- */
+.wc-end { display: grid; grid-template-columns: 1fr clamp(320px, 41vw, 1100px); gap: 0 var(--gutter); align-items: center; padding-block: 0; overflow: hidden; }
+.wc-end > div:first-child { padding-block: var(--gap); }
+.wc-end > div > p { margin-top: clamp(22px, 2.2vw, 60px); font-size: clamp(18px, 1.5vw, 36px); max-width: 25em; }
+.wc-end .actions { margin-top: clamp(22px, 2vw, 54px); }
+.closing.wc-end h2.blank { font-size: clamp(40px, 6vw, 164px); }
+.wc-end .gap { width: 2.7em; }
+.wc-empty { container: none; align-self: end; margin-top: var(--gap); padding: clamp(20px, 2.7vw, 76px) clamp(20px, 2.7vw, 76px) 0; border-radius: 14px 14px 0 0; }
+.wc-empty .wc-if { display: grid; grid-template-columns: auto 1fr; gap: .1em .4em; font: 700 clamp(26px, 2.75vw, 74px)/1.25 var(--display); letter-spacing: -.022em; }
+.wc-empty .wc-if br { display: none; }
+.wc-empty i { display: block; height: 1.6em; border-bottom: 2px solid #8fa6bf; }
+.wc-empty .wc-if i { height: 1em; border-color: var(--ink); }
+.wc-empty dl { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 1.7vw, 46px) clamp(20px, 2.4vw, 66px); margin-top: clamp(20px, 2.2vw, 60px); padding-bottom: clamp(24px, 2.4vw, 66px); }
+.wc-empty .wide { grid-column: 1 / -1; }
+.wc-empty dt { font-size: var(--small); }
+.wc-empty dd b { display: block; margin-top: .3em; font: 700 var(--big)/1.2 var(--display); letter-spacing: -.012em; }
+
+@media (max-width: 1100px) {
+  .wc-head { display: block; }
+  .wc-lede { margin-top: 18px; }
+  .wc-terms { grid-template-columns: 1fr 1fr; } .wc-terms > div:first-child { grid-column: 1 / -1; }
+  .wc-foot { flex-wrap: wrap; }
+  .wc-plans { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  /* the sentence, then the top of the finished piece, then the words and the plan */
+  .wc-open { display: flex; flex-direction: column; padding-top: 84px; padding-bottom: 48px; }
+  .wc-head, .wc-out { display: contents; }
+  .wc-head h1 { min-height: 2.95em; }
+  .wc-line { font-size: .92em; white-space: normal; }
+  .wc-dot { display: none; }
+  .wc-seen { order: 1; width: 100%; margin-top: 14px; }
+  .wc-phone { width: min(78vw, 320px); height: min(94vw, 384px); margin: 0 auto; overflow: hidden; }
+  .wc-lede { order: 2; display: block; margin-top: 22px; } .wc-lede .quiet { margin: 2px 0 0; }
+  .wc-sheet { order: 3; margin-top: 16px; }
+  .wc-sheet .wc-if { min-height: 0; }
+  .wc-budget { min-height: 100%; } .wc-budget .sh-in { padding: 14px 18px; } .wc-budget .strip .b-text { display: none; } .wc-budget .sh-title { display: none; } .wc-budget .r-table { margin: 0; } .wc-budget .r-table th, .wc-budget .r-table td { padding: .32em 0; }
+  .wc-groups, .wc-terms { grid-template-columns: 1fr; }
+  .wc-none { grid-template-columns: 1fr 92px; }
+  .wc-foot { display: block; } .wc-sheet .button { width: 100%; margin-top: 22px; }
+  .wc-life-head { grid-template-columns: 1fr; padding-bottom: 40px; }
+  .wc-stage, .wc-stage .wc-plans { display: block; }
+  .wc-stage h3 { margin-bottom: 22px; }
+  .wc-plan + .wc-plan { margin-top: 36px; }
+  .wc-before { padding-bottom: 52px; }
+  .wc-first > div:first-child { padding: 52px 0 28px; }
+  .wc-regular { display: flex; flex-direction: column-reverse; } .wc-regular > div:last-child { padding: 52px 0 28px; }
+  .wc-first .wc-plan, .wc-regular .wc-plans { margin-top: 0; }
+  .wc-first .wc-crop, .wc-regular .wc-crop { width: min(74vw, 300px); height: 340px; min-height: 0; margin: 0 auto; }
+  .wc-first .wc-crop .phone, .wc-regular .wc-crop .phone { position: static; }
+  .wc-quiet { padding-block: 52px; }
+  .wc-jobs-head { display: block; } .wc-jobs-head .lede { margin-top: 14px; }
+  .wc-stairs li { display: block; margin-left: calc(var(--n) * 18px); padding-block: 30px; }
+  .wc-stairs .wc-bit { position: static; width: auto; margin-top: 24px; }
+  .wc-b1 { height: 260px; margin-bottom: -30px; overflow: hidden; } .wc-b1 .mail { max-width: 300px; }
+  .wc-b4 { height: 230px; margin: 20px calc(var(--pad) * -1) -30px; }
+  .wc-b3 { text-align: left; }
+  .wc-not dl > div { grid-template-columns: 1fr; }
+  .wc-not dt { text-indent: 0; }
+  .wc-end { display: block; } .wc-end > div:first-child { padding-bottom: 34px; } .wc-empty { margin-top: 0; }
+}
+@media (max-width: 360px) { .wc-none { grid-template-columns: 1fr 64px; } .wc-empty dl { grid-template-columns: 1fr; } }

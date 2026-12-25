@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome pack guide: test it before you pay for everyone</title>
+<meta name="claude:search" content="How to test a casino welcome pack against a control group: hypothesis, audience, limits, break-even formula and calculator, how to read 28% against 25% second deposits, what to check before launch and when to keep, change or stop.">
+<meta name="description" content="A complete worked example: the problem, the hypothesis, who gets the welcome pack, the limits, a break-even calculator and how to read the result.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F2036">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/funneldisplay/v3/B50WF7FGv37QNVWgE0ga--4Pbb6dDYs0gnHA.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2">
+<link rel="stylesheet" href="assets/base.css?v=fbf3dc8b">
+<link rel="stylesheet" href="assets/pieces.css?v=69a4699b">
+<link rel="stylesheet" href="assets/guide-welcome-pack.css?v=00aa4b3a">
+</head>
+<body class="page-guide-welcome-pack">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="objects" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="cl-cherry-a"><circle cx="62" cy="138" r="46"/></clipPath>
+    <clipPath id="cl-cherry-b"><circle cx="138" cy="124" r="46"/></clipPath>
+    <clipPath id="cl-coin"><circle cx="96" cy="96" r="84"/></clipPath>
+    <clipPath id="cl-star"><path d="M100 14 124 72 187 77 139 118 154 179 100 146 46 179 61 118 13 77 76 72Z"/></clipPath>
+    <clipPath id="cl-lemon"><path d="M22 118C10 112 12 96 26 92 40 54 84 32 126 44 138 34 156 36 160 50 178 66 188 92 180 116 190 124 186 140 172 142 142 172 88 178 54 152 40 146 28 134 22 118Z"/></clipPath>
+    <clipPath id="cl-bell"><path d="M100 26C58 26 48 62 46 96 44 126 34 138 24 150H176C166 138 156 126 154 96 152 62 142 26 100 26Z"/></clipPath>
+    <clipPath id="cl-cup"><path d="M52 24H148V72C148 110 126 128 100 128 74 128 52 110 52 72Z"/></clipPath>
+    <clipPath id="cl-pig"><path d="M30 104C30 66 62 44 104 44 126 44 144 50 156 62L176 54 172 82C178 88 180 94 182 102H192V130H178C172 142 164 150 154 156V180H128V166H84V180H58V154C40 144 30 126 30 104Z"/></clipPath>
+  </defs>
+
+  <symbol id="s-cherry" viewBox="0 0 200 200">
+    <path d="M66 100C70 66 88 38 122 20M136 84C138 58 134 36 122 20" fill="none" stroke="var(--o-leaf-d)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M122 20C142 2 172 4 192 24 172 46 142 44 122 20Z" fill="var(--o-leaf)"/>
+    <path d="M122 20C146 20 168 20 192 24 172 46 142 44 122 20Z" fill="var(--o-leaf-d)"/>
+    <circle cx="138" cy="124" r="46" fill="var(--o-red-d)"/>
+    <g clip-path="url(#cl-cherry-b)"><circle cx="128" cy="112" r="45" fill="var(--o-red)"/><path d="M104 118A26 26 0 0 1 126 90" fill="none" stroke="var(--o-red-l)" stroke-width="10" stroke-linecap="round"/></g>
+    <circle cx="62" cy="138" r="46" fill="var(--o-red-d)"/>
+    <g clip-path="url(#cl-cherry-a)"><circle cx="52" cy="126" r="45" fill="var(--o-red)"/><path d="M28 132A26 26 0 0 1 50 104" fill="none" stroke="var(--o-red-l)" stroke-width="10" stroke-linecap="round"/></g>
+  </symbol>
+
+  <symbol id="s-coin" viewBox="0 0 200 200">
+    <circle cx="106" cy="106" r="84" fill="var(--o-gold-d)"/>
+    <circle cx="96" cy="96" r="84" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-coin)"><path d="M-10 92 92-10H130L-10 130ZM10 170 170 10 186 26 26 186Z" fill="var(--o-gold-l)"/></g>
+    <circle cx="96" cy="96" r="65" fill="none" stroke="var(--o-gold-d)" stroke-width="6"/>
+    <path d="M96 52 109 82 141 85 117 107 124 139 96 122 68 139 75 107 51 85 83 82Z" fill="var(--o-gold-d)" stroke="var(--o-gold-d)" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="s-star" viewBox="0 0 200 200">
+    <path d="M100 14 124 72 187 77 139 118 154 179 100 146 46 179 61 118 13 77 76 72Z" fill="var(--o-star)" stroke="var(--o-star)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M100 14 100 104 124 72ZM187 77 100 104 139 118ZM154 179 100 104 100 146ZM46 179 100 104 61 118ZM13 77 100 104 76 72Z" fill="var(--o-star-d)" stroke="var(--o-star-d)" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="s-lemon" viewBox="0 0 200 200">
+    <path d="M22 118C10 112 12 96 26 92 40 54 84 32 126 44 138 34 156 36 160 50 178 66 188 92 180 116 190 124 186 140 172 142 142 172 88 178 54 152 40 146 28 134 22 118Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-lemon)"><path d="M0 130C60 160 150 140 190 60V200H0Z" fill="var(--o-gold-d)"/><path d="M50 96C62 74 84 62 108 62" fill="none" stroke="var(--o-gold-l)" stroke-width="14" stroke-linecap="round"/></g>
+    <path d="M150 44C148 20 164 6 190 8 192 32 176 46 150 44Z" fill="var(--o-leaf)"/>
+  </symbol>
+
+  <symbol id="s-bell" viewBox="0 0 200 200">
+    <circle cx="100" cy="168" r="20" fill="var(--o-red)"/>
+    <circle cx="100" cy="22" r="12" fill="var(--o-gold-d)"/>
+    <path d="M100 26C58 26 48 62 46 96 44 126 34 138 24 150H176C166 138 156 126 154 96 152 62 142 26 100 26Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-bell)"><path d="M112 20C140 60 124 120 138 160H200V20Z" fill="var(--o-gold-d)"/><path d="M70 100C70 74 76 60 88 50" fill="none" stroke="var(--o-gold-l)" stroke-width="12" stroke-linecap="round"/></g>
+    <rect x="16" y="142" width="168" height="20" rx="10" fill="var(--o-gold-l)"/>
+  </symbol>
+
+  <symbol id="s-gem" viewBox="0 0 200 200">
+    <path d="M52 34H148L190 84 100 178 10 84Z" fill="var(--o-gem)"/>
+    <path d="M52 34 72 84H10Z" fill="var(--o-gem-l)"/><path d="M52 34H100L72 84Z" fill="var(--o-gem)"/><path d="M100 34H148L128 84Z" fill="var(--o-gem-d)"/><path d="M100 34 128 84H72Z" fill="var(--o-gem-l)"/><path d="M148 34 190 84H128Z" fill="var(--o-gem)"/>
+    <path d="M10 84H72L100 178Z" fill="var(--o-gem)"/><path d="M72 84H128L100 178Z" fill="var(--o-gem-l)" opacity=".55"/><path d="M128 84H190L100 178Z" fill="var(--o-gem-d)"/>
+  </symbol>
+
+  <symbol id="s-card" viewBox="0 0 200 200">
+    <g transform="rotate(14 100 180)"><rect x="54" y="16" width="112" height="160" rx="14" fill="var(--o-red)"/></g>
+    <g transform="rotate(-7 100 180)"><rect x="40" y="20" width="116" height="164" rx="14" fill="var(--o-card)"/>
+      <path d="M98 146C72 124 60 110 60 92 60 78 70 70 80 70 88 70 95 75 98 82 101 75 108 70 116 70 126 70 136 78 136 92 136 110 124 124 98 146Z" fill="var(--o-red)"/>
+      <path d="M98 82C101 75 108 70 116 70 126 70 136 78 136 92 136 110 124 124 98 146Z" fill="var(--o-red-d)"/>
+      <path d="M58 54C52 49 49 46 49 41 49 37 52 35 54.5 35 56 35 57.5 36 58 38 58.5 36 60 35 61.5 35 64 35 67 37 67 41 67 46 64 49 58 54Z" fill="var(--o-red-d)"/></g>
+  </symbol>
+
+  <symbol id="s-clover" viewBox="0 0 200 200">
+    <path d="M100 100C104 140 118 166 146 184" fill="none" stroke="var(--o-leaf-d)" stroke-width="12" stroke-linecap="round"/>
+    <g id="clv"><path d="M100 98C62 88 44 66 50 44 56 24 84 20 100 42 116 20 144 24 150 44 156 66 138 88 100 98Z" fill="var(--o-leaf)"/><path d="M100 98V42C116 20 144 24 150 44 156 66 138 88 100 98Z" fill="var(--o-leaf-d)"/></g>
+    <use href="#clv" transform="rotate(120 100 100)"/><use href="#clv" transform="rotate(240 100 100)"/>
+  </symbol>
+
+  <symbol id="s-cup" viewBox="0 0 200 200">
+    <path d="M56 40H24C22 76 38 96 66 98M144 40H176C178 76 162 96 134 98" fill="none" stroke="var(--o-gold-d)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M86 122H114V152H86Z" fill="var(--o-gold-d)"/>
+    <path d="M52 24H148V72C148 110 126 128 100 128 74 128 52 110 52 72Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-cup)"><path d="M116 20H150V130H96C112 100 116 60 116 20Z" fill="var(--o-gold-d)"/><path d="M64 20H78V74C78 86 80 96 84 106 70 96 64 84 64 70Z" fill="var(--o-gold-l)"/></g>
+    <rect x="42" y="14" width="116" height="18" rx="9" fill="var(--o-gold-l)"/>
+    <path d="M66 150H134L142 172H58Z" fill="var(--o-gold)"/><rect x="46" y="168" width="108" height="20" rx="6" fill="var(--o-gold-d)"/>
+  </symbol>
+
+  <symbol id="s-gift" viewBox="0 0 200 200">
+    <path d="M30 88H170V176A10 10 0 0 1 160 186H40A10 10 0 0 1 30 176Z" fill="var(--o-red)"/>
+    <path d="M118 88H170V176A10 10 0 0 1 160 186H118Z" fill="var(--o-red-d)"/>
+    <rect x="82" y="88" width="36" height="98" fill="var(--o-gold)"/><rect x="104" y="88" width="14" height="98" fill="var(--o-gold-d)"/>
+    <path d="M98 60C70 62 38 50 46 26 54 6 88 18 98 60ZM102 60C130 62 162 50 154 26 146 6 112 18 102 60Z" fill="none" stroke="var(--o-gold)" stroke-width="13" stroke-linejoin="round"/>
+    <rect x="18" y="58" width="164" height="40" rx="8" fill="var(--o-red-l)"/><rect x="82" y="58" width="36" height="40" fill="var(--o-gold-l)"/>
+  </symbol>
+
+  <symbol id="s-chest" viewBox="0 0 200 200">
+    <path d="M20 96C20 50 46 30 100 30 154 30 180 50 180 96Z" fill="var(--o-red-l)"/>
+    <path d="M128 32C164 38 180 58 180 96H140C140 70 138 48 128 32Z" fill="var(--o-red)"/>
+    <path d="M14 96H186V170A12 12 0 0 1 174 182H26A12 12 0 0 1 14 170Z" fill="var(--o-red)"/>
+    <path d="M140 96H186V170A12 12 0 0 1 174 182H140Z" fill="var(--o-red-d)"/>
+    <path d="M44 38 60 33V182H44ZM140 33 156 38V182H140Z" fill="var(--o-gold)"/>
+    <rect x="8" y="88" width="184" height="18" rx="6" fill="var(--o-gold-l)"/>
+    <path d="M80 82H120V120A20 20 0 0 1 80 120Z" fill="var(--o-gold)"/><path d="M100 98A8 8 0 0 1 104 113V124H96V113A8 8 0 0 1 100 98Z" fill="var(--o-gold-d)"/>
+  </symbol>
+
+  <symbol id="s-pig" viewBox="0 0 200 200">
+    <path d="M34 92C14 92 8 76 16 66" fill="none" stroke="var(--o-pink-d)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M30 104C30 66 62 44 104 44 126 44 144 50 156 62L176 54 172 82C178 88 180 94 182 102H192V130H178C172 142 164 150 154 156V180H128V166H84V180H58V154C40 144 30 126 30 104Z" fill="var(--o-pink)" stroke="var(--o-pink)" stroke-width="8" stroke-linejoin="round"/>
+    <g clip-path="url(#cl-pig)"><path d="M20 120C60 156 130 158 200 122V200H20Z" fill="var(--o-pink-d)"/></g>
+    <path d="M128 62 150 54 148 80Z" fill="var(--o-pink-d)" stroke="var(--o-pink-d)" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="154" cy="94" r="6.5" fill="var(--o-ink)"/>
+    <path d="M82 58H118" stroke="var(--o-ink)" stroke-width="8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="s-lock" viewBox="0 0 200 200">
+    <path d="M62 94V62A38 38 0 0 1 138 62V94" fill="none" stroke="var(--o-card)" stroke-width="20"/>
+    <path d="M118 34A38 38 0 0 1 138 62V94" fill="none" stroke="var(--o-star-d)" stroke-width="20"/>
+    <rect x="34" y="86" width="132" height="100" rx="18" fill="var(--o-gold)"/><path d="M120 86H148A18 18 0 0 1 166 104V168A18 18 0 0 1 148 186H120Z" fill="var(--o-gold-d)"/>
+    <path d="M100 112A14 14 0 0 1 107 138L111 160H89L93 138A14 14 0 0 1 100 112Z" fill="var(--o-ink)"/>
+  </symbol>
+
+  <symbol id="s-wheel" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="98" fill="var(--o-gold)"/><circle cx="100" cy="100" r="86" fill="var(--o-card)"/>
+    <g id="wh4"><path d="M100 100V14A86 86 0 0 1 160.800 39.200Z" fill="var(--o-red)"/><path d="M100 100 160.800 39.200A86 86 0 0 1 186 100Z" fill="var(--o-card)"/></g>
+    <use href="#wh4" transform="rotate(90 100 100)"/><use href="#wh4" transform="rotate(180 100 100)"/><use href="#wh4" transform="rotate(270 100 100)"/>
+    <path d="M100 100V14A86 86 0 0 1 160.800 39.200ZM100 100V186A86 86 0 0 1 39.200 160.800Z" fill="var(--o-gem)"/>
+    <g fill="var(--o-gold-d)"><circle cx="100" cy="8" r="3.5"/><circle cx="165" cy="35" r="3.5"/><circle cx="192" cy="100" r="3.5"/><circle cx="165" cy="165" r="3.5"/><circle cx="100" cy="192" r="3.5"/><circle cx="35" cy="165" r="3.5"/><circle cx="8" cy="100" r="3.5"/><circle cx="35" cy="35" r="3.5"/></g>
+    <circle cx="100" cy="100" r="22" fill="var(--o-gold)"/><path d="M100 78A22 22 0 0 1 100 122Z" fill="var(--o-gold-d)"/>
+  </symbol>
+</svg>
+
+<header class="bar" id="bar" data-ground="mid">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html" aria-current="true">What you can do</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="gw-open on-mid" aria-labelledby="gw-h1">
+  <div class="gw-cover">
+    <h1 id="gw-h1">Does your welcome pack pay off?</h1>
+    <p class="lede">A pack for every new depositor also pays the players who would have stayed anyway. This guide tests one pack and shows which figure decides.</p>
+    <div class="actions"><a class="button" href="#break-even">Find your break-even</a> <a class="quiet" href="#result">Read the result</a></div>
+  </div>
+  <div class="gw-cover-art">
+    <div class="gw-c-mail"><div class="mail solid" role="img" aria-label="An email from your casino. Your welcome pack is open. Your welcome pack."><div class="m-in">
+      <p class="m-subject"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span><b>Your casino</b><br>Your welcome pack is open</span></p><div class="m-art"><svg class="art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="214.3" height="400" fill="var(--k2)"/><rect x="212.8" y="0" width="214.3" height="400" fill="var(--k3)"/><rect x="426.2" y="0" width="214.3" height="400" fill="var(--k2)"/><g transform="rotate(-10 384 240)"><svg class="pop" x="57.6" y="-86.4" width="652.8" height="652.8" viewBox="0 0 200 200" overflow="visible"><use href="#s-gift"/></svg></g></svg></div>
+      <div class="m-body"><p class="m-title">Your welcome pack</p><p class="m-text">Good to have you here. Play on three days. After the third day you get 10 free spins.</p><p class="p-btn">Open the pack</p><p class="m-terms">18+. Terms apply. Unsubscribe.</p></div></div></div></div>
+  </div>
+  <p class="example">Example data</p>
+</section>
+
+<section class="gw-doc gw-brief on-white" aria-labelledby="gw-h-short">
+  <h2 id="gw-h-short">The answer in short</h2>
+  <div class="gw-col">
+    <p class="gw-say">No verdict yet. The pack brought back 3 more players in every 100, and it costs $2.40 for each player who is offered it.</p>
+    <p class="example">Example data</p>
+    <p>Keep it only if net revenue per player, after rewards, is higher than in the control group. More second deposits do not show that.</p>
+    <ul class="gw-toc">
+      <li><a href="#problem">The problem</a><span>Everyone is paid, and few are changed</span></li>
+      <li><a href="#plan">The test plan</a><span>One page, written before the first bonus</span></li>
+      <li><a href="#break-even">The break-even</a><span>What the pack must earn, with your numbers</span></li>
+      <li><a href="#result">The result</a><span>What changed after 28 days</span></li>
+      <li><a href="#money">The money</a><span>What it cost, and what decides</span></li>
+      <li><a href="#launch">Before you launch</a><span>Five checks and one signature</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="gw-doc gw-problem on-white" id="problem" aria-labelledby="gw-h-problem">
+  <h2 id="gw-h-problem">You pay everyone to change a few</h2>
+  <div class="gw-col">
+    <p class="t-mid">75 of 100 new depositors do not deposit again within 28 days. The gap is between the first visit and the second. <span class="example">Example data</span></p>
+    <p>The usual welcome pack goes to every new player and is judged by how many bonuses were claimed. That count goes up whether or not the pack changed anything. To see what it changes, some new depositors have to go without it.</p>
+    <table class="table gw-ways"><caption class="sr">The usual way and this guide</caption>
+      <thead><tr><td></td><th scope="col">Usual way</th><th scope="col">This guide</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who gets it</th><td data-label="Usual way">Every new player</td><td data-label="This guide">Eligible players, compared with a control group</td></tr>
+        <tr><th scope="row">How success is judged</th><td data-label="Usual way">Bonuses claimed</td><td data-label="This guide">Difference from the control group</td></tr>
+        <tr><th scope="row">Cost control</th><td data-label="Usual way">Checked at the end of the month</td><td data-label="This guide">A cap that stops the campaign</td></tr>
+        <tr><th scope="row">After the campaign</th><td data-label="Usual way">Repeated or changed by feel</td><td data-label="This guide">Keep, change or stop, with a reason</td></tr>
+      </tbody></table>
+    <p>Before you go on, decide one thing: is this the problem you want to solve first? The agent proposes it. You choose it.</p>
+  </div>
+</section>
+
+<section class="gw-plan on-pale" id="plan" aria-labelledby="gw-h-plan">
+  <div class="gw-plan-l">
+    <h2 id="gw-h-plan">Write the test down before the first bonus</h2>
+    <div class="gw-paper"><div class="sheet"><div class="sh-in">
+      <p class="sh-title">Welcome pack, test plan</p>
+      <p class="gw-hyp">If new depositors get the pack as a mission, more of them will make a second deposit within 28 days, and they will bring more than the pack costs.</p>
+      <dl class="plan-list"><div><dt>Players</dt><dd>20,000 new depositors, split at random</dd></div><div class="wide"><dt>Groups</dt><dd><div class="split" style="--a:50fr;--b:50fr"><span><b>50%</b>10,000<br>welcome pack</span><span class="none"><b>50%</b>10,000<br>usual experience</span></div></dd></div><div><dt>Length</dt><dd>28 days. Every player stays in the same group.</dd></div>
+      <div><dt>Budget cap</dt><dd>Agreed with finance. The campaign stops at once when it is reached.</dd></div><div><dt>Left out</dt><dd>Players on a break or self-exclusion</dd></div></dl>
+      <dl class="plan-list gw-more"><div><dt>What decides</dt><dd>Net revenue per player after rewards, compared with the control group</dd></div></dl>
+      <p class="example">Example data</p>
+    </div></div></div>
+  </div>
+  <div class="gw-plan-r">
+    <div class="gw-pair">
+      <figure><figcaption><b>10,000</b> get the pack</figcaption><div><div class="phone" role="img" aria-label="A player’s phone. Welcome pack. 10 free spins after Day 3."><div class="screen"><div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="131" height="326" fill="var(--k)"/><rect x="129.5" y="0" width="131" height="326" fill="var(--k2)"/><rect x="259.5" y="0" width="131" height="326" fill="var(--k3)"/><g class="pop"><circle cx="65" cy="260.8" r="55.9" fill="var(--o-red)"/></g><g class="pop"><circle cx="195" cy="169.5" r="55.9" fill="var(--o-gold-d)"/><circle cx="195" cy="169.5" r="38" fill="var(--o-gold)"/></g><svg class="pop" x="266.9" y="42.9" width="116.3" height="116.3" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg><rect x="-1" y="260.8" width="131" height="326" fill="var(--k3)"/><rect x="130" y="260.8" width="130" height="326" fill="var(--k)"/><rect x="260" y="260.8" width="131" height="326" fill="var(--k2)"/></svg><span class="island"></span></div>
+      <div class="p-body"><p class="p-title">Welcome<br>pack</p><div class="days three"><span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span><span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span><span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div><p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p><p class="p-btn">Choose a game</p><p class="p-terms">18+. Terms apply.</p></div></div></div></div></figure>
+      <figure><figcaption><b>10,000</b> see the usual lobby</figcaption><div><div class="phone plain" role="img" aria-label="A player’s phone with the usual lobby and no offer."><div class="screen"><span class="island"></span><p class="p-title">Lobby</p><div class="games"><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-cherry"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-bell"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-card"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-lemon"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-gem"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-clover"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg></span></div></div></div></div></figure>
+    </div>
+    <div class="gw-notes">
+      <p>Players in the control group lose nothing they were promised.</p>
+      <p>At the cap, or at a player-safety limit, the campaign stops at once. You can also stop it on any day.</p>
+      <p>Second deposits explain the result. They do not decide it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gw-calc on-steel" id="break-even" aria-labelledby="gw-h-calc">
+  <h2 id="gw-h-calc">What must the pack earn?</h2>
+  <p class="brief" id="gw-brief">If the pack costs <span class="pick"><span class="pick-t">$6</span><select name="cost" aria-label="Reward cost per player who takes the pack"><option value="2">$2</option><option value="3">$3</option><option value="4">$4</option><option value="5">$5</option><option value="6" selected>$6</option><option value="8">$8</option><option value="10">$10</option><option value="15">$15</option><option value="20">$20</option><option value="30">$30</option></select></span> and <span class="pick"><span class="pick-t">40%</span><select name="take" aria-label="Share of players who take the pack"><option value="10">10%</option><option value="20">20%</option><option value="30">30%</option><option value="40" selected>40%</option><option value="50">50%</option><option value="60">60%</option><option value="70">70%</option><option value="80">80%</option><option value="90">90%</option><option value="100">100%</option></select></span> of players take it, revenue per player must rise by at least <span class="gw-pct num" id="gw-pct">6.0%</span>.</p>
+  <div class="gw-under">
+    <p class="gw-usual">Each player usually brings <span class="pick"><span class="pick-t">$40</span><select name="rev" aria-label="Usual revenue per player"><option value="10">$10</option><option value="20">$20</option><option value="30">$30</option><option value="40" selected>$40</option><option value="50">$50</option><option value="60">$60</option><option value="80">$80</option><option value="100">$100</option><option value="150">$150</option><option value="200">$200</option></select></span> in 28 days, before reward costs.</p>
+    <p class="gw-formula">Reward cost × share who take it ÷ usual revenue<br><b class="num" id="gw-sum">$6 × 40% ÷ $40 = 6.0%</b></p>
+  </div>
+  <div class="gw-bar" aria-hidden="true"><div class="gw-b1" id="gw-b1"></div><div class="gw-b2" id="gw-b2"></div></div>
+  <div class="gw-bar-foot"><p><b class="num" id="gw-base">$40.00</b> usual revenue</p>
+    <p class="gw-th">The answer is a threshold. It does not predict your result. <span class="example">The numbers you start with are example data.</span></p>
+    <p class="gw-add"><b class="num" id="gw-add">+$2.40</b> to pay for the pack, for every player who is offered it</p></div>
+</section>
+
+<section class="gw-result on-white" id="result" aria-labelledby="gw-h-result">
+  <div class="gw-cols" id="gw-cols">
+    <figure class="gw-k1"><div class="gw-pic night" aria-hidden="true"><div class="phone" aria-hidden="true"><div class="screen"><div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="131" height="326" fill="var(--k)"/><rect x="129.5" y="0" width="131" height="326" fill="var(--k2)"/><rect x="259.5" y="0" width="131" height="326" fill="var(--k3)"/><g class="pop"><circle cx="65" cy="260.8" r="55.9" fill="var(--o-red)"/></g><g class="pop"><circle cx="195" cy="169.5" r="55.9" fill="var(--o-gold-d)"/><circle cx="195" cy="169.5" r="38" fill="var(--o-gold)"/></g><svg class="pop" x="266.9" y="42.9" width="116.3" height="116.3" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg><rect x="-1" y="260.8" width="131" height="326" fill="var(--k3)"/><rect x="130" y="260.8" width="130" height="326" fill="var(--k)"/><rect x="260" y="260.8" width="131" height="326" fill="var(--k2)"/></svg><span class="island"></span></div>
+      <div class="p-body"><p class="p-title">Welcome<br>pack</p><div class="days three"><span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span><span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span><span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div><p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p><p class="p-btn">Choose a game</p><p class="p-terms">18+. Terms apply.</p></div></div></div></div><figcaption><b>28%</b> with the pack</figcaption></figure>
+    <figure class="gw-k2"><div class="gw-pic" aria-hidden="true"><div class="phone plain" aria-hidden="true"><div class="screen"><span class="island"></span><p class="p-title">Lobby</p><div class="games"><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-cherry"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-bell"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-card"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-lemon"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-gem"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-clover"/></svg></span><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg></span></div></div></div></div><figcaption><b>25%</b> with the usual lobby</figcaption></figure>
+  </div>
+  <div class="gw-result-r">
+    <h2 id="gw-h-result">After 28 days, the pack added 3 points</h2>
+    <p>The columns show players who made a second deposit, out of 10,000 in each group. <span class="example">Example data</span></p>
+    <figure class="gw-range"><figcaption>The real effect is likely between <b class="nb">+1.8</b> and <b class="nb">+4.2</b> points.</figcaption>
+      <div role="img" aria-label="A scale from 0 to 5 points. The likely range is 1.8 to 4.2 and the measured effect is 3."><i class="gw-band"></i><i class="gw-dot"></i><span style="left:0">0</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:100%">5</span></div></figure>
+    <p class="t-mid">About 300 more players came back with a deposit. The other 2,500 would have done so without the pack.</p>
+    <p>The whole likely range is above zero, so the pack most likely changed what players do. It says nothing yet about money.</p>
+  </div>
+</section>
+
+<section class="gw-money on-pale" id="money" aria-labelledby="gw-h-money">
+  <div class="gw-money-top">
+    <h2 id="gw-h-money">40 rewards paid, <span class="nb">3 more</span> players back</h2>
+    <p>This is what happens in every 100 players who are offered the pack. 40 take a $6 reward, and most of those who came back would have done so anyway. <span class="example">Worked out from the example data above</span></p>
+  </div>
+  <div class="gw-tickets" id="gw-tickets" role="img" aria-label="40 reward tickets of $6 each."><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg><svg viewBox="0 0 160 80" aria-hidden="true" focusable="false"><use href="#gw-t"/></svg></div>
+  <svg class="objects" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="gw-t" viewBox="0 0 160 80"><path d="M6 0H98a11 11 0 0 0 11 11V69a11 11 0 0 0-11 11H6A6 6 0 0 1 0 74V6A6 6 0 0 1 6 0Z" fill="var(--o-gold-l)"/><path d="M120 0H154a6 6 0 0 1 6 6V74a6 6 0 0 1-6 6H120a11 11 0 0 0-11-11V11A11 11 0 0 0 120 0Z" fill="var(--o-red)"/><text x="50" y="58" text-anchor="middle" font-size="52" style="font:700 52px var(--display)" fill="var(--o-ink)">$6</text><use href="#s-coin" x="117" y="24" width="32" height="32"/></symbol></svg>
+  <div class="gw-sum">
+    <p><b>$240</b> in rewards for 100 players</p>
+    <p><b>÷ 3</b> more players who came back</p>
+    <p class="gw-each"><b>$80</b> in rewards for each of them</p>
+  </div>
+  <div class="gw-decide">
+    <div class="gw-now"><p class="t-mid">No verdict yet. More deposits can still cost more than they bring.</p>
+      <p>One comparison decides: net revenue per player, after rewards, against the control group. This example stops before that figure, so here is how to read yours.</p></div>
+    <dl>
+      <div><dt>Keep</dt><dd>The likely range of net revenue per player lies wholly above the control group. Widen the pack in steps.</dd></div>
+      <div><dt>Change</dt><dd>The likely range of net revenue per player still includes no difference. Not proven yet is a result: wait for more data or test a new version.</dd></div>
+      <div><dt>Stop</dt><dd>The likely range of net revenue per player lies below the control group. The reason stays on record for the next hypothesis.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="gw-real on-mid" aria-labelledby="gw-h-real">
+  <p class="t-big">+43%</p>
+  <div><h2 id="gw-h-real">Measured with welcome packs at one live operator</h2>
+    <p>The best of three packs gave 43% more play time in a new player’s first 24 hours, against a randomised control group. It is an early result and does not show net revenue. <a href="proof.html">Read the proof</a></p></div>
+</section>
+
+<section class="gw-launch on-steel" id="launch" aria-labelledby="gw-h-launch">
+  <h2 id="gw-h-launch">Before you launch</h2>
+  <div class="gw-form">
+    <div class="gw-list" id="gw-list">
+      <label class="check"><input type="checkbox"><span>Player groups are assigned at random</span></label>
+      <label class="check"><input type="checkbox"><span>Exclusions are applied</span></label>
+      <label class="check"><input type="checkbox"><span>Terms are visible to players</span></label>
+      <label class="check"><input type="checkbox"><span>The cost cap is agreed with finance</span></label>
+      <label class="check"><input type="checkbox"><span>One metric decides the result</span></label>
+    </div>
+    <div class="gw-signing">
+      <p class="js-only" id="gw-count">Tick all five checks to sign. 0 of 5 done.</p>
+      <div class="signature" id="gw-ink"><div class="ink" aria-hidden="true"><div><svg viewBox="0 0 420 120" focusable="false"><path d="M14 84C40 30 66 8 74 22 84 42 34 104 44 106 60 108 88 50 100 52 110 54 84 92 98 92 112 92 124 58 136 58 146 58 128 90 142 90 158 90 176 20 194 14 208 10 168 100 184 102 198 104 210 66 224 66 238 66 214 98 232 98 256 98 262 60 280 62 292 64 268 96 288 96 320 96 340 70 408 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><p class="sig-by">A named person signs here</p></div>
+      <button class="button solid js-only" type="button" id="gw-sign" aria-disabled="true" aria-describedby="gw-count">Sign the example</button>
+    </div>
+  </div>
+</section>
+
+<section class="gw-doc gw-questions on-white" aria-labelledby="gw-h-questions">
+  <h2 id="gw-h-questions">Questions teams ask</h2>
+  <div class="gw-col">
+    <details class="fold" open><summary>Is it fair to leave out half the players?</summary><p>The control group gets your usual experience. Nobody loses anything they were promised. After the test, everyone can receive the better version.</p></details>
+    <details class="fold"><summary>How many players do we need?</summary><p>It depends on how small a change you want to see. The agent shows the number before launch and says when a test is too small.</p></details>
+    <details class="fold"><summary>Can we stop early?</summary><p>Yes, at any time. Safety and cost rules stop the test automatically. A result read too early is marked as not final.</p></details>
+    <details class="fold"><summary>What if the pack does not work?</summary><p>You keep a written record of what was tested and why it stopped. That is cheaper than running the pack for a year.</p></details>
+  </div>
+</section>
+
+<section class="closing on-pale" aria-labelledby="gw-end">
+  <h2 class="blank" id="gw-end">Our pack costs <span class="gap s"></span> and must earn <span class="gap s"></span>.</h2>
+  <div class="closing-row"><p>Bring your own welcome pack. In 30 minutes we set up the comparison with you and work out what it must earn. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="what-you-can-do.html">See other problems</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html" aria-current="page">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=a5d70ea2" defer></script>
+<script src="assets/pieces.js?v=10002e9d" defer></script>
+<script src="assets/guide-welcome-pack.js?v=2608ff44" defer></script>
+</body>
+</html>

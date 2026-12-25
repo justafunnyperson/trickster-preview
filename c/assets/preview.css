@@ -1,0 +1,86 @@
+/* See it on your site. Prefix pv-. A calm lobby in one ink fills the page from edge to edge; only the promotion has colour. */
+/* the tool fills the window: what the words leave free belongs to the preview */
+.pv-tool { display: flex; flex-direction: column; min-height: min(100svh, 78vw); }
+.pv-top { padding: clamp(84px, 5.4vw, 160px) var(--pad) clamp(16px, 1.4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) clamp(430px, 32.5vw, 860px); gap: clamp(12px, 1.2vw, 44px) 24px; align-items: end; }
+.pv-top h1 { font-size: clamp(38px, 3.7vw, 104px); letter-spacing: -.03em; } .pv-head .lede { margin-top: clamp(8px, .7vw, 22px); }
+.pv-say { grid-column: 1 / -1; padding-right: 24vw; } .pv-aux { grid-column: 2; grid-row: 2; min-height: 48px; }
+.pv-get .actions { justify-content: flex-end; } .pv-line { display: grid; margin-top: 10px; min-height: 64px; align-items: start; } .pv-line > * { grid-area: 1 / 1; text-align: right; } .pv-line .off { visibility: hidden; } .pv-line .error { justify-self: end; text-align: left; padding: 8px 14px 9px; border-left: 5px solid var(--ink); background: var(--steel); } @media (hover: none) { .pv-mouse { display: none; } } .pv-get .no-js-only { max-width: 28em; }
+.pv-tool .pv-say { font-size: clamp(25px, 2.6vw, 74px); line-height: 1.32; max-width: none; text-wrap: wrap; min-height: 2.64em; }
+.pv-aux { display: flex; align-items: center; justify-content: flex-end; gap: 18px; min-height: 44px; }
+.pv-file { position: relative; overflow: hidden; } .pv-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 60px; } .pv-file:focus-within { outline: 3px solid var(--fg); outline-offset: 3px; }
+.pv-own { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; } .pv-own input { width: 58px; height: 44px; padding: 0; border: 2px solid var(--ink); border-radius: 8px; background: none; cursor: pointer; }
+.pv-sw { display: flex; gap: 8px; border: 0; padding: 0; margin: 0; } .pv-sw label { position: relative; display: block; width: 44px; height: 44px; } .pv-sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pv-sw span { display: block; height: 100%; border-radius: 8px; box-shadow: inset 0 0 0 1px #0f203640; } .pv-sw input:checked + span { outline: 3px solid var(--ink); outline-offset: 2px; } .pv-sw input:focus-visible + span { outline: 3px dashed var(--ink); outline-offset: 4px; }
+.pv-own[hidden], .pv-sw[hidden] { display: none; }
+
+.pv-stage { flex: 1 0 auto; min-height: clamp(480px, 28vw, 1000px); display: grid; position: relative; overflow: hidden; }
+.pv-view { position: relative; overflow: hidden; container: view / inline-size; background: var(--white); }
+.pv-stage.phone { flex: none; height: clamp(620px, 100svh - 150px, 850px); padding: 26px 0; } .phone > .pv-view { width: 398px; margin: 0 auto; border: 9px solid var(--ink); border-radius: 46px; }
+.pv-stage.over::after { content: "Drop the picture here"; position: absolute; z-index: 6; inset: 0; display: grid; place-items: center; background: #0f2036eb; color: #fff; font: 700 var(--h2)/1 var(--display); pointer-events: none; }
+.pv-scroll { position: absolute; inset: 0; overflow: hidden; } .pv-scroll[tabindex] { overflow: auto; overscroll-behavior: auto; } .pv-scroll[tabindex]:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; }
+.pv-scroll img { display: block; width: 100%; max-width: none; height: auto; } .pv-scroll img[hidden], .pv-lobby[hidden] { display: none; }
+
+/* a phone stands beside the words, so that both are in one view */
+.pv-tool.beside { display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(460px, 40vw); padding-top: clamp(68px, 5.3vw, 150px); }
+.beside .pv-top { grid-template-columns: minmax(0, 1fr); align-content: start; gap: clamp(20px, 2.2vw, 64px); padding-top: clamp(18px, 2.4vw, 70px); padding-right: clamp(28px, 4vw, 110px); }
+.beside :is(.pv-say, .pv-aux) { grid-column: 1; grid-row: auto; padding-right: 0; } .beside :is(.pv-get .actions, .pv-aux) { justify-content: flex-start; } .beside .pv-line > * { text-align: left; } .beside .pv-line .error { justify-self: start; }
+.beside > .pv-stage.phone { height: calc(100svh - clamp(68px, 5.3vw, 150px)); min-height: 570px; max-height: 1000px; padding: 20px 0; display: grid; align-items: center; } .beside > .phone > .pv-view { height: 100%; max-height: 830px; }
+
+/* the sample lobby: one ink, so that the promotion is the only thing in colour */
+.pv-lobby { --kb: #b4c8db; --kbt: #26415e; --k: #c5d6e8; --k2: #b4c8db; --k3: #a3bcd5; --o-red: #6785a3; --o-red-d: #4d6b8a; --o-red-l: #8fa9c3; --o-gold: #dce7f1; --o-gold-d: #7f9cb9; --o-gold-l: #eff4f9; --o-star: #fff; --o-star-d: #dce7f1; --o-leaf: #54718f; --o-leaf-d: #3f5b78; --o-gem: #dce7f1; --o-gem-d: #6785a3; --o-gem-l: #fff; --o-card: #fff; --o-ink: #26415e; --o-pink: #fff; --o-pink-d: #b4c8db;
+  min-height: 100%; background: #e6eef6; color: #26415e; padding: 0 clamp(16px, 2.5cqw, 64px) 40px; }
+.pv-bar { display: flex; align-items: center; gap: 28px; height: clamp(60px, 4.6cqw, 120px); font-size: clamp(16px, 1.15cqw, 28px); } .pv-bar b { font: 700 clamp(19px, 1.5cqw, 38px)/1 var(--display); } .pv-bar ul { display: flex; gap: 26px; margin-right: auto; }
+.pv-hero { position: relative; overflow: hidden; height: clamp(170px, 17cqw, 480px); border-radius: 16px; background: #9db9d6; } .pv-hero p { position: relative; z-index: 1; padding: clamp(18px, 2cqw, 56px); font: 700 clamp(32px, 4.2cqw, 116px)/.98 var(--display); letter-spacing: -.02em; max-width: 5em; } .pv-hero > div { position: absolute; inset: 0 0 0 34%; }
+.pv-pop { margin: clamp(16px, 1.6cqw, 44px) 0 12px; font: 700 clamp(19px, 1.5cqw, 38px)/1.2 var(--display); }
+.pv-games { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(12px, 1.2cqw, 32px); } .pv-art { display: block; border-radius: 14px; overflow: hidden; } .pv-art svg { width: 100%; height: auto; display: block; } .pv-games li > span:last-child { display: block; padding-top: 6px; font-size: clamp(14px, 1.05cqw, 26px); font-weight: 600; }
+
+/* ---------- the promotion ---------- */
+.pv-promo { position: absolute; z-index: 3; overflow: hidden; background: var(--k); color: var(--kt); display: flex; flex-direction: column; border-radius: 22px; } .pv-promo[hidden] { display: none; }
+.pv-pic { position: relative; overflow: hidden; background: var(--k3); flex: none; } .pv-pic .art, .pv-pic svg { display: block; width: 100%; height: 100%; }
+[data-m="wheel"] .pv-pic svg { position: absolute; overflow: visible; }
+.pv-body { padding: 18px 20px 14px; display: flex; flex-direction: column; min-width: 0; }
+.pv-t { font: 700 34px/1 var(--display); letter-spacing: -.02em; } .pv-d { margin-top: 8px; font-size: 16px; line-height: 1.35; }
+.pv-tiles { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 7px; margin-top: 14px; } .pv-tiles li { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 7px 2px; border-radius: 12px; background: var(--k2); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; } .pv-tiles svg { width: 30px; height: 30px; }
+.pv-tiles .now { box-shadow: inset 0 0 0 2.5px var(--kb); } .pv-tiles .on { background: var(--kb); color: var(--kbt); }
+.pv-go { min-height: 48px; margin-top: 14px; padding: 0 22px; border: 0; border-radius: 14px; background: var(--kb); color: var(--kbt); font-weight: 700; font-size: 17px; } .pv-go:hover { text-decoration: underline; text-underline-offset: .25em; } .pv-go[aria-disabled] { background: none; color: var(--kt); box-shadow: inset 0 0 0 2px currentColor; cursor: default; text-decoration: none; }
+.pv-body small { margin-top: 8px; font-size: 14px; text-align: center; }
+.pv-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--k); color: var(--kt); } .pv-x::before, .pv-x::after { content: ""; position: absolute; left: 13px; top: 20.5px; width: 18px; height: 3px; background: currentColor; rotate: 45deg; } .pv-x::after { rotate: -45deg; }
+.pv-promo :focus-visible { outline: 3px solid var(--kt); outline-offset: 2px; }
+.pv-show { position: absolute; z-index: 3; right: 24px; bottom: 24px; } .pv-show[hidden] { display: none; }
+
+[data-place="corner"] .pv-promo { right: 24px; bottom: 24px; width: 352px; } [data-place="corner"] .pv-pic { height: 140px; }
+[data-place="window"]:not(.closed)::after { content: ""; position: absolute; z-index: 2; inset: 0; background: #0f2036a6; }
+[data-place="window"] .pv-promo { display: grid; grid-template-columns: 1fr 1.02fr; inset: 0; margin: auto; width: min(840px, 86cqw); height: 430px; } [data-place="window"] .pv-body { padding: 30px 30px 18px; justify-content: flex-end; } [data-place="window"] .pv-t { font-size: 50px; margin-bottom: auto; padding-top: 26px; } [data-place="window"] .pv-d { font-size: 18px; }
+
+[data-place="strip"] .pv-promo { left: 0; right: 0; bottom: 0; border-radius: 0; display: grid; grid-template-columns: 21cqw 1fr; }
+@container view (min-width: 900px) {
+  [data-place="strip"] .pv-body { display: grid; grid-template-columns: 1.15fr 1.1fr 190px; grid-template-rows: auto 1fr; column-gap: 34px; align-items: center; padding: 20px 76px 18px 28px; min-height: 160px; }
+  [data-place="strip"] .pv-t { grid-row: 1; align-self: end; } [data-place="strip"] .pv-t br { display: none; } [data-place="strip"] .pv-d { grid-row: 2; align-self: start; } [data-place="strip"] .pv-tiles { grid-column: 2; grid-row: 1 / 3; margin: 0; } [data-place="strip"] .pv-go { grid-column: 3; grid-row: 1; margin: 18px 0 0; } [data-place="strip"] small { grid-column: 3; grid-row: 2; align-self: start; }
+  [data-place="strip"] .pv-body { align-content: center; } [data-place="strip"] .pv-pic > * { position: absolute; inset: 0; }
+}
+@container view (min-width: 1700px) { [data-place="corner"] .pv-promo, [data-place="strip"] .pv-promo { zoom: 1.25; } [data-place="window"] .pv-promo { width: 1060px; height: 540px; } [data-place="window"] .pv-t { font-size: 66px; } }
+@container view (max-width: 899px) {
+  .pv-bar ul { display: none; } .pv-bar { justify-content: space-between; } .pv-games { grid-template-columns: repeat(3, 1fr); }
+  [data-place="strip"] .pv-promo { grid-template-columns: 27cqw 1fr; } [data-place="strip"] .pv-tiles { display: none; } [data-place="strip"] .pv-body { padding: 16px 56px 12px 16px; } [data-place="strip"] .pv-t { font-size: 26px; } [data-place="strip"] small { text-align: left; }
+}
+@container view (max-width: 600px) {
+  .pv-hero > div { left: 48%; }
+  [data-place="corner"] .pv-promo { right: 10px; left: 10px; bottom: 10px; width: auto; } [data-place="corner"] .pv-pic { height: 118px; }
+   [data-place="window"]:not(.closed)::after { background: #22344b; }
+  [data-place="window"] .pv-promo { display: flex; width: auto; height: auto; inset: 14px; margin: 0; } [data-place="window"] .pv-pic { flex: 1 1 0; min-height: 100px; } [data-place="window"] .pv-body { padding: 20px 20px 14px; } [data-place="window"] .pv-t { font-size: 42px; padding: 0; }
+  .pv-show { right: 10px; left: 10px; bottom: 10px; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .pv-tool:not(.beside) .pv-top { grid-template-columns: minmax(0, 1fr) 470px; padding-top: 76px; padding-bottom: 12px; gap: 4px 24px; }
+  .pv-tool:not(.beside) .pv-top h1 { font-size: 34px; } .pv-tool:not(.beside) .pv-get .actions { gap: 6px 18px; }
+  .pv-tool:not(.beside) .pv-line { min-height: 50px; margin-top: 6px; } .pv-tool:not(.beside) .pv-say { font-size: 22px; }
+}
+@media (max-width: 1000px) { .pv-top { grid-template-columns: 1fr; } .pv-say { padding-right: 0; } .pv-aux { grid-column: 1; grid-row: auto; } .pv-get .actions, .pv-aux { justify-content: flex-start; } .pv-line > * { text-align: left; } .pv-line .error { justify-self: start; } .pv-stage.phone { height: clamp(560px, 100svh - 230px, 850px); } }
+@media (max-width: 800px) {
+  .pv-top { padding: 84px var(--pad) 12px; gap: 14px; } .pv-top h1 { font-size: clamp(38px, 11.4vw, 80px); } .pv-file { width: 100%; }
+  .pv-tool { min-height: 0; }
+  .pv-tool .pv-say { margin-top: 10px; font-size: 25px; line-height: 1.5; min-height: 3em; } .js .pv-say .pick { padding-block: .1em .14em; }
+  .pv-stage { flex: none; height: 560px; }
+  @media (max-width: 370px) { .pv-tool .pv-say { font-size: 21px; line-height: 1.7; } }
+}
+@media (max-width: 560px) { .pv-tool .pv-say { min-height: 6em; } .pv-stage.phone { padding: 0; height: 640px; } .phone > .pv-view { width: 100%; border: 0; border-radius: 0; } }

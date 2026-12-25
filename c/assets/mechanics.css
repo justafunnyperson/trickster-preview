@@ -1,0 +1,211 @@
+/* mechanics.html. Screens come from screens.js / screens.css; each box here only sets a width, or a height to crop. */
+.me-pic,.me-one,.me-two{min-width:0}
+.me-about dl,.me-judge-words dl,.me-keep{font-size:var(--t);line-height:1.38}
+.me-about dt,.me-judge-words dt,.me-keep dt{font-weight:700}
+
+/* ---------- The sentence and its screen ---------- */
+.me-open h1{font-size:clamp(40px,5.900vw,160px)}
+.me-open{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--gutter);padding:clamp(92px,7.6vw,200px) 0 clamp(48px,4vw,110px) var(--pad);overflow:hidden}
+.me-ask .lede{margin-top:clamp(18px,1.5vw,40px)}
+.me-ask .brief{margin-top:clamp(28px,2.7vw,74px);min-height:2.6em}
+.me-main{position:relative;grid-row:1/3;grid-column:2;display:flex;gap:clamp(20px,2vw,52px);align-items:flex-start}
+.me-one{flex:0 0 clamp(300px,27vw,740px)}
+.me-two{flex:0 0 clamp(230px,20.8vw,570px);margin-top:clamp(60px,9vw,250px)}
+.me-main.one{padding-left:6vw}
+.me-tell{padding-top:clamp(22px,2.2vw,60px);align-self:start}
+.me-fit legend{font-weight:600;font-size:var(--small);margin-bottom:.6em}
+.me-fit>div{display:flex;flex-wrap:wrap;gap:6px}
+.me-fit label{position:relative;display:flex}
+.me-fit input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.me-fit span{display:flex;align-items:center;min-height:clamp(46px,3vw,80px);padding:0 1em;border-radius:12px;background:var(--white);font-weight:700;font-size:max(17px,calc(var(--t)*.95));transition:background-color .18s,color .18s}
+.me-fit label:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.me-fit input:checked+span{background:var(--ink);color:var(--white);text-decoration:none}
+.me-fit input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.me-now{margin-top:clamp(14px,1.1vw,30px)}
+.me-fit .me-why{font-size:var(--t);max-width:34em}
+.me-about{margin-top:clamp(18px,1.5vw,40px);padding-top:clamp(18px,1.5vw,40px);border-top:2px solid var(--ink)}
+.me-about .t-mid{max-width:23em}
+.me-about dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(24px,3vw,80px);margin-top:.9em}
+.me-about dd{max-width:14em}
+.me-more{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;margin-top:.5em}
+
+/* ---------- The wall: real screens at different sizes ---------- */
+.me-cap{margin-top:clamp(14px,1.2vw,32px)}
+.me-cap h3 a{display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.me-cap h3 a:hover{text-decoration-color:currentColor}
+.me-for{margin-top:.25em;font-weight:600}
+.me-line{text-wrap:balance}
+.me-is-crop .me-pic{overflow:hidden;height:calc(var(--w)*var(--crop))}
+.me-is-crop .sx{width:var(--w)}
+
+.me-new-top>p,.me-reg-top>p,.me-quiet-top>p{max-width:36em;margin-top:1em}
+.me-new .example,.me-reg-top .example,.me-quiet-top .example{white-space:nowrap;margin-left:.3em}
+.me-new{position:relative;padding:var(--gap) var(--pad) var(--gap) calc(43vw + clamp(24px,2.6vw,68px))}
+.me-w1{display:grid;grid-template-columns:23vw 1fr;grid-template-rows:auto 1fr;gap:clamp(26px,2.4vw,64px) clamp(24px,2.6vw,68px);margin-top:clamp(28px,2.6vw,70px)}
+.me-w1 .me-missions{position:absolute;left:0;top:0;bottom:0;width:43vw;display:flex;flex-direction:column}
+.me-w1 .me-missions .me-pic{flex:1;min-height:0}
+.me-w1 .me-missions .sx,.me-w1 .me-missions .sx-s{height:100%}.me-w1 .me-missions .sx-s{aspect-ratio:auto}
+.me-w1 .me-missions .me-cap{padding:0 var(--pad) var(--gap)}
+.me-w1 .me-wheel{grid-row:1/3}
+.me-is-small .me-pic{height:clamp(230px,18.4vw,520px);padding-top:clamp(18px,1.6vw,46px);overflow:hidden;background:var(--pale);border-radius:14px}
+.me-is-small .sx{width:clamp(200px,15.6vw,440px);margin:0 auto}
+.me-none .p-title{font-size:max(15px,calc(40*var(--u)))}
+
+.me-regular{--a:34.5vw;--b:28.5vw;display:grid;grid-template-columns:var(--a) var(--b) 1fr;grid-template-rows:auto 1fr;gap:clamp(32px,3.2vw,86px) clamp(20px,2.4vw,64px);padding:var(--gap) var(--pad)}
+.me-reg-top{grid-column:1/3}
+.me-regular h2{max-width:11.500em}
+.me-regular ul{display:grid;align-content:space-between;gap:clamp(36px,3.6vw,96px)}
+.me-col-c{grid-column:3;grid-row:1/3}
+.me-col-a{--w:var(--a)}.me-col-b{--w:var(--b)}
+.me-tournaments{--crop:1.615}.me-lock{--crop:1.7}.me-shop{--crop:1.37}.me-jackpots{--crop:2.169}
+
+.me-quiet{padding:var(--gap) 0}
+.me-quiet-top{padding-inline:var(--pad)}
+.me-w3{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(32px,3vw,80px)}
+.me-w3 .me-cap{padding-inline:var(--pad)}
+.me-w3 .me-claimer{--w:50vw;--crop:1.24}
+.me-w3 .me-gives .me-pic{height:62vw;overflow:hidden;background:var(--steel);display:grid;place-content:center}
+.me-w3 .me-gives .sx{width:26vw}
+
+/* ---------- One screen in three styles ---------- */
+.me-style{display:grid;grid-template-columns:1fr 66vw;align-items:center;padding-left:var(--pad);overflow:hidden}
+.me-style-words{padding:clamp(40px,3.4vw,90px) clamp(24px,2.6vw,70px) clamp(40px,3.4vw,90px) 0}
+.me-style .brief{font-size:clamp(24px,2.1vw,58px);line-height:1.4;margin-top:1em;min-height:4.2em}
+.me-keep{display:grid;gap:1em;margin:1.4em 0}
+.me-cuts{align-self:stretch;display:grid}.me-cuts .sx3,.me-cuts .sx3-in{height:100%}
+
+/* ---------- Chain ---------- */
+.me-chain{padding:var(--gap) 0}
+.me-chain h2,.me-chain-say{padding-inline:var(--pad)}
+.me-chain-say{margin-top:1em;font-size:clamp(18px,1.42vw,36px)}
+.me-chain-say .example{margin-left:.8em;white-space:nowrap}
+.me-steps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.32fr;gap:0 clamp(16px,1.7vw,44px);align-items:end;padding:0 var(--pad);margin-top:-3vw}
+.me-chain h2,.me-chain-say{max-width:72vw}
+.me-steps li{display:grid;grid-template-rows:auto auto minmax(6.200em,auto)}
+.me-steps h3{margin-top:.7em}.me-steps p{margin-top:.35em}
+
+/* ---------- Where it appears ---------- */
+.me-where{padding:var(--gap) var(--pad);display:grid;grid-template-columns:1.12fr 1fr 28vw;column-gap:clamp(24px,3vw,80px)}
+.me-where h2{grid-column:1/3;max-width:12em}
+.me-where h3{margin-top:.8em}.me-where h3+p{margin-top:.35em;max-width:30em}
+.me-window{grid-column:1/3;margin-top:clamp(32px,3vw,80px)}
+.me-block{grid-column:1/3;display:grid;grid-template-columns:1.7fr 1fr;column-gap:clamp(24px,3vw,80px);grid-template-rows:auto 1fr;margin-top:clamp(36px,3.6vw,96px)}
+.me-block>div{grid-row:1/3}.me-block h3{margin-top:0;align-self:end}
+.me-page{grid-column:3;grid-row:1/4;align-self:start}
+.me-where-go{grid-column:3;grid-row:3;align-self:end;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+
+/* ---------- Did it work ---------- */
+.me-judge{padding:var(--gap) var(--pad) 0;display:grid;grid-template-columns:1fr 24vw 15.500vw;gap:0 clamp(24px,2.8vw,76px);overflow:hidden}
+.me-judge-words{padding-bottom:var(--gap)}
+.me-judge .brief{margin-top:clamp(24px,2.2vw,60px);min-height:5.3em}
+.me-judge-words dl{display:grid;gap:.7em;margin:1.4em 0 .8em}
+.me-judge-words dl>div{display:grid;grid-template-columns:8em 1fr;gap:1em}
+.me-judge figure{display:flex;flex-direction:column;justify-content:flex-end}
+.me-judge figcaption{order:-1;font-weight:600;margin-bottom:1em;max-width:15em}
+.me-with>div{height:43vw;overflow:hidden}.me-none>div{height:29vw;overflow:hidden}
+
+/* ---------- Formats without a screen ---------- */
+.me-later{display:grid;grid-template-columns:1fr 1.35fr;gap:28px var(--gutter);align-items:start}
+.me-later-top p{margin-top:1.1em;max-width:25em}
+.me-later-list{display:grid;grid-template-columns:9em 1fr;gap:0 clamp(20px,2vw,56px)}
+.me-later-list h3{font:600 var(--t)/1.4 var(--text);letter-spacing:0;padding-top:1.35em;border-top:2px solid var(--ink)}
+.me-later-list h3:first-child{padding-top:1em}.me-later-list h3:first-child+dl{padding-top:0}
+.me-later-list dl{border-top:2px solid var(--ink)}
+.me-later-list dl>div{padding:.8em 0}
+.me-later-list dl>div+div{border-top:1px solid var(--line)}
+.me-later-list dt{font:700 var(--big)/1.15 var(--display);letter-spacing:-.015em}
+.me-later-list dd{margin-top:.25em}
+.me-later-list h3+dl{padding-bottom:clamp(18px,1.6vw,46px)}.me-later-list dl:last-child{padding-bottom:0}
+
+/* ---------- Closing: the chosen screen stands on the edge of the page ---------- */
+.me-end{display:grid;grid-template-columns:1fr clamp(260px,25vw,680px);gap:0 var(--gutter);align-items:center;padding-block:0;overflow:hidden}
+.me-end>div:first-child{padding-block:var(--gap)}
+.me-end>div>p{font-size:clamp(18px,1.5vw,36px);max-width:27em;margin-top:clamp(24px,2.4vw,66px)}.me-end .actions{margin-top:clamp(22px,2vw,54px)}
+.me-end-pic{align-self:end;height:clamp(420px,39vw,1080px);overflow:hidden}
+.page-mechanics .closing{border-top:2px solid var(--ink)}
+.page-mechanics .closing .blank{font-size:clamp(40px,6.1vw,166px)}.page-mechanics .closing .gap{width:3.2em}
+
+@media (min-width:801px) and (max-width:1200px){.me-lock{--crop:1.82}}
+@media (min-width:801px) and (max-width:1000px){
+  .me-open{grid-template-columns:1fr 38vw;padding-right:var(--pad)}
+  .me-two{display:none}.me-main.one{padding:0}.me-one{flex-basis:38vw}
+  .me-about dl{grid-template-columns:1fr;gap:.5em}.me-about dl>div{display:grid;grid-template-columns:4.8em 1fr}
+  .me-w1 .me-missions{width:36vw}.me-new{padding-left:39vw}.me-w1{grid-template-columns:1fr 1fr}.me-w1 .me-wheel{grid-row:auto;grid-column:1/3;max-width:260px}
+  .me-later{grid-template-columns:1fr}
+}
+
+/* ---------- Phones: the control, then its screen, then the facts ---------- */
+@media (max-width:800px){
+  .me-open{display:flex;flex-direction:column;padding:88px 0 40px}
+  .me-ask,.me-tell>*{padding-inline:var(--pad)}
+  .me-ask .brief{min-height:0;margin-top:22px}
+  .me-ask .lede{margin-top:14px}
+  .me-tell{display:contents}
+  .me-fit{margin-top:14px}.me-fit>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:var(--pad);margin-inline:calc(var(--pad)*-1);padding:4px var(--pad)}.me-fit>div::-webkit-scrollbar{display:none}.me-fit label{flex:none}
+  .me-now{margin-top:10px}
+  .me-main{order:1;margin-top:14px;padding-left:var(--pad);gap:16px}
+  .me-main.one{padding-left:0;justify-content:center}
+  .me-one{flex-basis:min(62vw,340px)}.me-two{flex-basis:min(52vw,290px);margin-top:44px}
+  .me-about{order:2;border:0;margin-top:14px}
+  .me-about dl{grid-template-columns:1fr;gap:.5em}
+  .me-about dl>div,.me-judge-words dl>div{display:grid;grid-template-columns:4.8em 1fr;gap:.8em}
+
+  .me-new,.me-regular{display:block;padding:0 0 var(--gap)}
+  .me-new{padding-top:var(--gap)}
+  .me-new-top,.me-reg-top{padding-inline:var(--pad)}
+  .me-w1,.me-regular ul{display:flex;flex-direction:column;gap:30px}
+  .me-w1{margin-top:26px}
+  .me-regular{padding-top:var(--gap)}
+  .me-regular ul{margin-top:32px}
+  .me-item{display:grid;grid-template-columns:min(42vw,250px) 1fr;gap:0 18px;align-items:start;padding-inline:var(--pad)}
+  .me-col-a,.me-col-b,.me-item{--w:min(42vw,250px)}
+  .me-is-crop .me-pic{height:auto;border-radius:14px}
+  .me-cap{margin-top:-8px}.me-for{margin-top:.5em}
+  .me-none .p-title{font-size:max(15px,calc(40*var(--u)))}
+  /* one screen of every group stays at full width; in the first one the two live mechanics are the largest */
+  .me-w1 .me-missions,.me-tournaments,.me-w3 .me-claimer{--w:100vw;position:static;width:auto;display:block;padding:0}
+  .me-w1 .me-missions .me-pic{height:158vw}.me-w1 .me-missions .sx-stairs>div{height:52%}.me-w1 .me-missions .sx-stairs>div:nth-child(2){height:62%}.me-w1 .me-missions .sx-stairs>div:nth-child(3){height:72%}
+  .me-w1 .me-wheel{grid-template-columns:min(56vw,320px) 1fr}
+  .me-is-small .me-pic{height:auto;padding:0;background:none;border-radius:0}.me-is-small .sx{width:100%}
+  .me-tournaments .me-pic,.me-w3 .me-claimer .me-pic{height:calc(var(--w)*var(--crop));border-radius:0}
+  .me-w3 .me-claimer{--crop:1.26}
+  .me-w1 .me-missions .me-cap,.me-tournaments .me-cap,.me-w3 .me-claimer .me-cap{margin-top:12px;padding:0 var(--pad)}
+  .me-w3{display:flex;flex-direction:column;gap:36px}
+  .me-w3 .me-cap{padding:0}
+  .me-w3 .me-gives .me-pic{height:auto;background:none;display:block}.me-w3 .me-gives .sx{width:100%}
+
+  .me-style{display:flex;flex-direction:column;align-items:stretch;padding:var(--gap) 0}
+  .me-style-words{display:contents}
+  .me-style-words>*{padding-inline:var(--pad)}
+  .me-style .brief{min-height:0;margin:14px 0 22px}
+  .me-keep,.me-style-words>.example{order:1}.me-keep{margin:26px 0 14px}
+
+  .me-chain h2,.me-chain-say{max-width:none}
+  .me-steps{display:flex;align-items:flex-start;gap:16px;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding-bottom:12px}
+  .me-steps li{flex:0 0 min(64vw,320px);display:block;scroll-snap-align:start}
+
+  .me-where{display:block}
+  .me-block{display:block}.me-block h3{margin-top:.8em}
+  .me-page{margin-top:36px}.me-page>div{width:min(64vw,340px)}
+  .me-where-go{margin-top:22px}
+
+  .me-judge{grid-template-columns:1.25fr 1fr;gap:0 18px;padding-bottom:var(--gap)}
+  .me-judge-words{display:contents}
+  .me-judge-words>*{grid-column:1/3}
+  .me-judge .brief{min-height:0;margin-block:18px 26px}
+  .me-judge figure{justify-content:flex-start}
+  .me-judge figcaption{order:0;margin:12px 0 0}
+  .me-with>div,.me-none>div{height:auto}
+  .me-judge-words dl,.me-judge-words .quiet{order:1}.me-judge-words dl{margin-top:26px}
+
+  .me-later{display:block}
+  .me-later-list{display:block;margin-top:28px}.me-later-list h3,.me-later-list h3:first-child{padding:14px 0 0}.me-later-list dl{border:0}
+  .me-end{display:block;padding-top:0}.me-end>div:first-child{padding-bottom:34px}.me-end-pic{width:min(66vw,300px);height:330px;margin:0 auto}
+}
+@media (max-width:360px){
+  .me-item,.me-w1 .me-wheel{grid-template-columns:1fr;gap:14px}
+  .me-item:not(.me-tournaments,.me-missions,.me-claimer){--w:210px}
+  .me-item .me-pic{width:210px}
+  .me-w1 .me-missions .me-pic,.me-tournaments .me-pic,.me-w3 .me-claimer .me-pic{width:auto}
+  .me-cap{margin-top:0}
+}
