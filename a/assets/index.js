@@ -1,20 +1,9 @@
-/* Trickster, variant A. One crowd of players, drawn as dots, tells the whole page.
-   Every scene fills one Float32Array (x, y, radius, colour mix, alpha per dot) and hands it to Dots. */
+/* Home page. One crowd of players, drawn as dots, tells the whole page.
+   Every scene fills one Float32Array (x, y, radius, colour mix, alpha per dot) and hands it to T.Dots. */
 (() => {
   'use strict';
-
-  const $ = (s, r = document) => r.querySelector(s);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  const easeInOut = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const nf = new Intl.NumberFormat('en-US');
-  const money = (v) => (v < -.004 ? '\u2212$' : '+$') + Math.abs(v).toFixed(2);
-
-  const WHITE = [1, 1, 1], COBALT = [31 / 255, 61 / 255, 1], CORAL = [1, 91 / 255, 58 / 255];
-  const CORAL_LIT = [1, 107 / 255, 74 / 255]; /* for dots on cobalt, where they are also drawn larger */
+  const { $, reduced, phone, clamp, lerp, smooth, easeOut, easeInOut, seeded, fontsIn, run, Dots, STRIDE, WHITE, COBALT, CORAL, CORAL_LIT, fillHill } = T;
+  const nf = new Intl.NumberFormat('en-US'), money = T.diff;
 
   /* The example: 12,400 players, +$0.62 per player, likely +$0.20 to +$1.04 with a 90/10 split. */
   const PLAYERS = 12400, LIFT = .62, HALF_AT_10 = .42;
@@ -22,140 +11,8 @@
   const K = HALF_AT_10 / spread(1240);
   const halfWidth = (share) => K * spread(Math.round(PLAYERS * share));
 
-  /* repeatable random numbers, so the crowd looks the same on every visit */
-  const seeded = (seed) => () => {
-    seed = (seed + 0x6D2B79F5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-
-  /* ---------- drawing ---------- */
-  const STRIDE = 5;
-  class Dots {
-    constructor(canvas, a, b) {
-      this.canvas = canvas; this.a = a; this.b = b;
-      const gl = this.gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
-      if (gl) this.setup(); else this.ctx = canvas.getContext('2d');
-      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; });
-      canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.setup(); this.onrestore?.(); });
-    }
-    setup() {
-      const gl = this.gl;
-      const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-      const p = gl.createProgram();
-      gl.attachShader(p, make(gl.VERTEX_SHADER, `
-        attribute vec3 p; attribute vec2 q; uniform vec2 size; uniform float dpr; uniform vec3 a; uniform vec3 b;
-        varying vec4 c; varying float r;
-        void main() {
-          gl_Position = vec4(p.x / size.x * 2. - 1., 1. - p.y / size.y * 2., 0., 1.);
-          r = p.z * dpr; gl_PointSize = r * 2. + 2.;
-          c = vec4(mix(a, b, q.x), q.y);
-        }`));
-      gl.attachShader(p, make(gl.FRAGMENT_SHADER, `
-        precision mediump float; varying vec4 c; varying float r;
-        void main() {
-          float d = length(gl_PointCoord - .5) * (r * 2. + 2.);
-          float k = clamp(r + .5 - d, 0., 1.) * c.a;
-          gl_FragColor = vec4(c.rgb * k, k);
-        }`));
-      gl.linkProgram(p); gl.useProgram(p);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      const at = (name, n, off) => { const l = gl.getAttribLocation(p, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, STRIDE * 4, off * 4); };
-      at('p', 3, 0); at('q', 2, 3);
-      this.u = { size: gl.getUniformLocation(p, 'size'), dpr: gl.getUniformLocation(p, 'dpr') };
-      gl.uniform3fv(gl.getUniformLocation(p, 'a'), this.a);
-      gl.uniform3fv(gl.getUniformLocation(p, 'b'), this.b);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.clearColor(0, 0, 0, 0);
-    }
-    fit() {
-      const box = this.canvas.getBoundingClientRect();
-      this.w = box.width; this.h = box.height;
-      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const W = Math.max(1, Math.round(this.w * this.dpr)), H = Math.max(1, Math.round(this.h * this.dpr));
-      if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
-    }
-    draw(data, n) {
-      if (this.gl) {
-        if (this.lost) return;
-        const gl = this.gl;
-        gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-        gl.uniform2f(this.u.size, this.w, this.h); gl.uniform1f(this.u.dpr, this.dpr);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * STRIDE), gl.DYNAMIC_DRAW);
-        gl.drawArrays(gl.POINTS, 0, n);
-      } else if (this.ctx) {
-        const c = this.ctx, d = this.dpr;
-        c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, this.w, this.h);
-        for (let i = 0; i < n; i++) {
-          const o = i * STRIDE, m = data[o + 3], r = data[o + 2];
-          if (r <= 0 || data[o + 4] <= 0) continue;
-          c.globalAlpha = data[o + 4];
-          c.fillStyle = `rgb(${[0, 1, 2].map((k) => Math.round(255 * lerp(this.a[k], this.b[k], m))).join()})`;
-          c.beginPath(); c.arc(data[o], data[o + 1], r, 0, 6.2832); c.fill();
-        }
-      }
-    }
-  }
-
-  /* The font sheet does not block the page. This settles when the fonts are in, or could not be loaded. */
-  const sheet = $('#webfonts');
-  const fontsIn = new Promise((done) => {
-    if (!sheet || sheet.media === 'all') return done();
-    sheet.addEventListener('load', done); sheet.addEventListener('error', done);
-  }).then(() => { void document.body.offsetWidth; return document.fonts.ready; });
-  const redraw = [];
-
-  /* Runs a scene only while it is on screen and still has something to move. */
-  function run(el, scene) {
-    let visible = false, id = 0, last = 0;
-    const tick = (now) => {
-      const dt = clamp(now - last, 1, 50); last = now;
-      id = scene.frame(now, dt) && visible ? requestAnimationFrame(tick) : 0;
-    };
-    const wake = () => { if (visible && !id) { last = performance.now(); id = requestAnimationFrame(tick); } };
-    scene.wake = wake;
-    redraw.push(() => { scene.layout(); wake(); });
-    let { width: w, height: h } = el.getBoundingClientRect();
-    scene.layout();
-    new ResizeObserver(() => {
-      const b = el.getBoundingClientRect();
-      if (Math.abs(b.width - w) < 1 && Math.abs(b.height - h) < 1) return;
-      w = b.width; h = b.height; scene.layout(); wake();
-    }).observe(el);
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) { scene.seen?.(); wake(); } else if (id) { cancelAnimationFrame(id); id = 0; }
-    }, { threshold: scene.threshold || 0 }).observe(el);
-    if (scene.dots) scene.dots.onrestore = wake;
-    reduced.addEventListener('change', () => { scene.layout(); wake(); });
-  }
-
   /* How many players one dot stands for: one on a desktop, more on a phone. */
   const unitFor = (area) => [1, 2, 4, 5, 10].find((u) => area / (PLAYERS / u) >= 33) || 10;
-
-  /* Fill a hill, whose height at x is hill(x), with exactly n dots on a hexagonal grid. Sorted left to right. */
-  function fillHill(w, base, hill, n) {
-    let lo = 2, hi = 40, best = [];
-    const grid = (s) => {
-      const out = [], col = s * .8660254;
-      let c = 0;
-      for (let x = col * .4; x < w + col * .5; x += col, c++) {
-        const top = hill(x);
-        for (let y = s * (c % 2 ? .25 : .75); y < top; y += s) out.push([x, base - y, y / top, (top - y) / s]);
-      }
-      return out;
-    };
-    for (let k = 0; k < 22; k++) {
-      const s = (lo + hi) / 2, g = grid(s);
-      if (g.length >= n) { lo = s; best = g; best.s = s; } else hi = s;
-    }
-    const s = best.s;
-    best = best.sort((a, b) => b[3] - a[3]).slice(0, n).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    best.s = s;
-    return best;
-  }
 
   /* ---------- 1 and 11: the crowd with a seam ---------- */
   let share = .1;
@@ -226,8 +83,6 @@
     shareListeners.push(() => { if (pts.length) { S.aim(); S.wake?.(); } });
     return S;
   }
-
-  const phone = matchMedia('(max-width: 800px)');
 
   function hero() {
     const field = $('#hero-field'), seamEl = $('#seam'), readout = $('.readout'), hero = $('.hero');
@@ -416,8 +271,10 @@
     };
     const level = document.createElement('i'); level.className = 'level'; tags.append(level);
     let N = 0, F = [], delay, bend, data, shown = null;
+    const held = matchMedia('(max-width: 800px) and (min-height: 560px)'); /* phones: words and picture stay on one screen */
 
     S.layout = () => {
+      if (held.matches) wrap.style.setProperty('--words', $('.steps').offsetHeight + 'px'); else wrap.style.removeProperty('--words');
       S.dots.fit();
       const { w, h } = S.dots, ph = phone.matches;
       const pad = parseFloat(getComputedStyle(steps[0]).paddingLeft);
@@ -469,11 +326,11 @@
       const labelRoom = ph ? 46 : 74;
       const c2 = Math.min((R.w * .485) / 2 / Math.sqrt(nA), (R.h - labelRoom - 16) / (2 * Math.sqrt(nA) + 2 * Math.sqrt(n0) + 1));
       const rA = c2 * Math.sqrt(nA), rC = c2 * Math.sqrt(n0) * 1.04;
-      const pairW = ph ? R.w : Math.min(R.w, rA * 4 + 60), ax = cx - pairW / 2 + rA, bx = cx + pairW / 2 - rA;
+      const pairW = Math.min(R.w, rA * 4 + (ph ? 130 : 60)), ax = cx - pairW / 2 + rA, bx = cx + pairW / 2 - rA;
       const used = rA * 2 + labelRoom + 16 + rC * 2, y2 = R.y + (R.h - used) / 2 + rA;
       disc(f2, A, ax, y2, c2, 0); disc(f2, B, bx, y2, c2, 0);
       const cyC = y2 + rA + labelRoom + 16 + rC;
-      const ccx = ph ? R.x + rC : cx;
+      const ccx = ph ? cx - pairW / 2 + rC : cx;
       disc(f2, C, ccx, cyC, c2 * 1.04, 1, .75);
 
       /* two columns: width is players, height is net revenue per player */
@@ -514,6 +371,10 @@
 
     /* where the reader is, 0 to 3, with a pause on each state */
     const place = () => {
+      if (held.matches) {
+        const s = -wrap.getBoundingClientRect().top / innerHeight; /* in screens; a step takes half of one */
+        return clamp((s - .12) / .3) + clamp((s - .62) / .3) + clamp((s - 1.12) / .3);
+      }
       const top = stage.getBoundingClientRect(), mid = phone.matches ? top.bottom + (innerHeight - top.bottom) * .5 : innerHeight * .5;
       let v = 0;
       for (let k = 1; k < steps.length; k++) {
@@ -543,6 +404,7 @@
       /* the line at the level of the control group */
       level.style.transform = `translate(${S.line.x}px, ${S.line.y - 1.5}px) scaleX(${smooth(2.72, 2.98, shown)})`;
       for (const e of Object.values(T)) e.classList.toggle('on', Math.abs(shown - e.state) < .14);
+      const now3 = Math.round(shown); steps.forEach((li, k) => li.classList.toggle('on', k === now3));
       return shown !== want;
     };
     run(wrap, S);
@@ -618,44 +480,6 @@
     run(box, S);
   }
 
-  /* ---------- header ---------- */
-  function header() {
-    const pinned = $('#stage-wrap'), bar = $('#bar'), button = $('#menu-button'), menu = $('#menu');
-    const small = matchMedia('(max-width: 800px)');
-    const toggle = (open, back) => {
-      menu.classList.toggle('open', open); bar.classList.toggle('open', open);
-      button.setAttribute('aria-expanded', open); button.textContent = open ? 'Close' : 'Menu';
-      document.documentElement.style.overflow = open ? 'hidden' : '';
-      for (const e of [$('main'), $('.foot')]) e.inert = open;
-      if (back) button.focus();
-    };
-    button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') toggle(false, true); });
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
-    small.addEventListener('change', () => toggle(false));
-    /* it comes back when the reader scrolls up */
-    let last = scrollY, floating = false;
-    addEventListener('scroll', () => {
-      const y = scrollY, far = y > innerHeight * .9;
-      if (button.getAttribute('aria-expanded') === 'true') return;
-      if (far !== floating) {
-        if (far) { bar.classList.add('floating'); requestAnimationFrame(() => bar.classList.add('ready')); }
-        else if (y < 8 || y < last - 0 && y < innerHeight * .9) { bar.classList.remove('floating', 'ready', 'shown'); }
-        floating = far;
-      }
-      if (Math.abs(y - last) > 6) {
-        /* on a phone the pinned picture needs the whole top of the screen */
-        const b = pinned.getBoundingClientRect(), busy = small.matches && b.top < 60 && b.bottom > innerHeight * .56;
-        bar.classList.toggle('shown', floating && y < last && !busy); last = y;
-      }
-    }, { passive: true });
-  }
-
-  header();
   /* The scenes measure real text, so they wait for the fonts, for one second at most. Late fonts redraw them. */
-  let late = false;
-  Promise.race([fontsIn, new Promise((r) => setTimeout(() => { late = true; r(); }, 1000))]).then(() => {
-    hero(); giant(); story(); stream(); closing();
-  });
-  fontsIn.then(() => { if (late) redraw.forEach((f) => f()); });
+  T.ready(() => { hero(); giant(); story(); stream(); closing(); });
 })();

@@ -1,0 +1,172 @@
+/* Campaigns. Prefix cp-. Picture: the finished email hangs from the goal into the audience. */
+.cp-defs { position: absolute; }
+.cp-n { font-family: var(--display); font-weight: 600; letter-spacing: -.04em; }
+
+.cp-u { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; }
+
+.cp-work { display: grid; grid-template-columns: var(--pad) minmax(0, 1fr) clamp(26rem, 39vw, 62rem) var(--pad); column-gap: 0; grid-template-rows: auto auto 1fr auto; background: var(--white); }
+.cp-work::before { content: ""; grid-column: 1 / -1; grid-row: 1 / 3; background: var(--ink); }
+.cp-work .on-ink { background: none; }
+.cp-top { grid-column: 2 / 4; grid-row: 1; padding-top: clamp(6.6rem, 8.6vw, 12rem); }
+.cp-top h1 span { display: block; }
+.cp-goal { grid-column: 2; grid-row: 2; padding: clamp(1.75rem, 2.6vw, 4rem) var(--gutter) clamp(3rem, 4.5vw, 7rem) 0; }
+.cp-goal .lede { font-size: 1.125rem; }
+.cp-form { margin-top: clamp(1.75rem, 2.4vw, 3.5rem); display: grid; gap: .8rem; justify-items: start; }
+.cp-form textarea { min-height: 0; resize: none; padding: .7rem 1rem .85rem; font: 600 clamp(1.625rem, 2.3vw, 3.6rem)/1.1 var(--display); letter-spacing: -.025em; border-color: var(--white); field-sizing: content; }
+.cp-picks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.cp-picks button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.cp-picks button:hover { text-decoration-thickness: 3px; }
+.cp-picks button[aria-pressed="true"] { text-decoration-thickness: 3px; }
+.cp-form .note, .cp-answer { max-width: 32rem; }
+.cp-answer { font-weight: 600; }
+.cp-ready { font: 600 1.25rem/1.2 var(--display); letter-spacing: -.015em; }
+.cp-static { margin-top: 2rem; font: 600 2.25rem/1.1 var(--display); }
+
+.cp-mailbox { grid-column: 3; grid-row: 2 / 4; padding-top: clamp(1.75rem, 2.6vw, 4rem); }
+.cp-switch { padding-bottom: 1.1rem; }
+.cp-switch .seg-row { display: flex; }
+.cp-switch .seg-row label { flex: 1 1 auto; }
+.cp-switch .seg span { width: 100%; justify-content: center; }
+.cp-mail { color: var(--ink); background: var(--white); outline: 1px solid rgb(10 15 44 / .16); outline-offset: -1px; }
+.cp-mail header, .cp-body, .cp-mail footer { padding-inline: clamp(1.25rem, 2.2vw, 3.5rem); }
+.cp-mail header { padding-block: 1.1rem 1.2rem; }
+.cp-subject { font-weight: 600; font-size: 1.1875rem; line-height: 1.3; }
+.cp-pre { font-size: 1.0625rem; color: var(--ink-soft); }
+.cp-art { overflow: clip; }
+.cp-art > :not(svg) { padding-inline: clamp(1.25rem, 2.2vw, 3.5rem); }
+.cp-brand { padding-top: 1.2rem; font: 600 1.0625rem/1.2 var(--display); }
+.cp-eh { margin-top: clamp(1.25rem, 2vw, 3rem); font-size: clamp(2.25rem, 3.65vw, 5.8rem); font-family: var(--display); font-weight: 600; line-height: .96; letter-spacing: -.04em; min-height: 1.92em; text-wrap: balance; }
+.cp-art svg { display: block; width: 100%; margin-top: .5rem; }
+.cp-body { padding-block: 1.6rem 1.7rem; }
+.cp-body p + p { margin-top: .5rem; font-weight: 600; }
+.cp-cta { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .2rem 1.6rem .3rem; margin-top: 1.3rem; border-radius: 6px; font: 600 1.1875rem/1 var(--display); color: var(--white); background: var(--ink); }
+.cp-mail footer { padding-block: 1.1rem 1.4rem; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); border-top: 1px solid rgb(10 15 44 / .16); }
+.cp-mail footer p + p { margin-top: .35rem; }
+/* Before a goal is built the parts are named outlines. They give way in turn: subject, picture, text, terms, audience, groups. */
+[data-part] { position: relative; }
+[data-part]::after { content: attr(data-part); position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; padding: 0 clamp(1.25rem, 2.2vw, 3.5rem); font: 600 clamp(1.25rem, 1.7vw, 2.75rem)/1.1 var(--display); letter-spacing: -.02em; color: var(--cobalt); background: var(--tint); box-shadow: inset 0 0 0 1px var(--cobalt); visibility: hidden; opacity: 0; pointer-events: none; }
+/* the picture is still a crossed frame, as on a wireframe; the words stand where the headline will stand */
+.cp-mail > .cp-art[data-part]::after { --x: calc(50% - .8px), var(--cobalt) 50%, transparent calc(50% + .8px); align-items: start; padding-top: clamp(3.4rem, 4.2vw, 6.6rem); font-size: clamp(2.25rem, 3.65vw, 5.8rem); letter-spacing: -.04em; line-height: .96;
+  background: linear-gradient(to top right, transparent var(--x)) 50% 100% / 100% 50% no-repeat, linear-gradient(to bottom right, transparent var(--x)) 50% 100% / 100% 50% no-repeat, linear-gradient(var(--cobalt), var(--cobalt)) 0 50% / 100% 1.6px no-repeat, var(--tint); }
+.cp-who[data-part]::after { inset: 4.75rem var(--gutter) 1.5rem 0; } .cp-split[data-part]::after { inset: 1.5rem 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .cp-work:not([data-phase="done"]) [data-part]::after { visibility: visible; opacity: 1; }
+  .js .cp-work:not([data-phase="done"]) .cp-cta { visibility: hidden; }
+  .cp-work[data-phase="done"] [data-part]::after { transition: opacity .24s var(--wait, 0s), visibility 0s calc(.24s + var(--wait, 0s)); }
+  .cp-work[data-phase="done"] .cp-art svg { animation: cp-rise .5s var(--ease) var(--wait) backwards; }
+  .cp-art { --wait: .1s; } .cp-body { --wait: .2s; } .cp-mail footer { --wait: .28s; } .cp-who { --wait: .36s; } .cp-split { --wait: .46s; }
+}
+/* the goal in the field is no longer the goal of the campaign on screen */
+.cp-work[data-phase="done"][data-stale] [data-part]::after { content: ""; inset: 0; visibility: visible; opacity: .74; background: var(--tint); box-shadow: none; transition: opacity .2s; }
+.cp-work[data-phase="done"][data-stale] .cp-mail > .cp-art[data-part]::after { background: var(--tint); }
+.cp-work[data-phase="done"][data-stale] :is(.cp-who, .cp-split)[data-part]::after { background: var(--white); }
+.cp-shown { font-weight: 600; margin-top: .9rem; }
+.cp-list .cp-shown { margin: 0 0 .9rem; }
+
+.cp-draft { margin-top: .9rem; font-weight: 600; color: var(--white); }
+.cp-empty { color: var(--ink); background: var(--coral); padding: clamp(1.5rem, 2.4vw, 3.5rem); }
+.cp-empty .t-mid { font-size: clamp(3rem, 5.3vw, 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.cp-empty p + p { margin-top: .8rem; max-width: 24rem; }
+
+.cp-who { grid-column: 2; grid-row: 3; padding: var(--gap) var(--gutter) 2rem 0; }
+.cp-who h2 { font-size: clamp(2.35rem, 4.3vw, 7rem); }
+.cp-crit { margin-top: 1rem; max-width: 28rem; }
+.cp-out { margin-top: 1.75rem; }
+.cp-out h3 { font-size: 1.1875rem; margin-bottom: .3rem; }
+.cp-out b { font-weight: 600; }
+.cp-split { grid-column: 2 / 4; grid-row: 4; padding: clamp(2.5rem, 3.6vw, 6rem) 0 var(--gap); }
+.cp-groups { display: flex; gap: clamp(1rem, 1.7vw, 2.5rem); }
+.cp-groups li { flex: var(--c) 1 0; min-width: 0; line-height: 1.3; }
+.cp-groups svg { display: block; width: 100%; overflow: visible; margin-bottom: 1.1rem; }
+.cp-groups path { fill: none; stroke: var(--cobalt); stroke-width: 9.4; stroke-linecap: round; }
+.cp-groups .b path { stroke: #8292ff; }
+.cp-groups .c path { stroke: var(--coral); }
+.cp-groups b { display: block; font: 600 clamp(1.875rem, 3.2vw, 5rem)/1 var(--display); letter-spacing: -.035em; margin-bottom: .25rem; }
+.cp-split > .note { margin-top: 1.5rem; }
+.cp-halt { font: 600 clamp(1.75rem, 3.6vw, 5.8rem)/1.06 var(--display); letter-spacing: -.03em; color: var(--cobalt); max-width: 24em; text-wrap: balance; }
+
+/* The banner on the site */
+.cp-site { padding-block: var(--gap) calc(var(--gap) * .8); }
+.cp-site-head { padding-inline: var(--pad); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.75rem 3rem; }
+.cp-site-head h2 { max-width: 11em; }
+.cp-banner { margin-top: clamp(2.25rem, 3.4vw, 5.5rem); margin-left: var(--pad); min-height: clamp(20rem, 29vw, 48rem); display: grid; grid-template-columns: 1fr 1.02fr; overflow: clip; }
+.cp-banner > div { padding: clamp(1.75rem, 2.8vw, 4.5rem); display: flex; flex-direction: column; align-items: start; }
+.cp-bh { font: 600 clamp(2.5rem, 4.7vw, 7.5rem)/.95 var(--display); letter-spacing: -.042em; text-wrap: balance; margin-bottom: 1rem; }
+.cp-banner .cp-cta { color: var(--cobalt); background: var(--white); }
+.cp-bt { margin-top: auto; padding-top: 1.75rem; font-size: 1rem; }
+.cp-banner svg { align-self: end; width: 100%; padding-right: 1.5rem; }
+.cp-banner svg:has([href*="new-"]), .cp-art svg:has([href*="new-"]) { padding: 0; }
+.cp-banner.cp-banner-none { color: var(--ink); background: var(--coral); display: flex; align-items: end; padding: clamp(1.75rem, 2.8vw, 4.5rem); }
+.cp-banner-none .t-mid { font-size: clamp(2.5rem, 4.7vw, 7.5rem); font-weight: 600; line-height: .98; letter-spacing: -.04em; max-width: 14em; }
+.cp-site-note { margin: 2rem var(--pad) 0; max-width: 40rem; }
+
+/* Checklist and signature */
+.cp-sign { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cp-cap { padding: var(--gap) var(--gutter) var(--gap) var(--pad); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; color: var(--white); background: var(--cobalt); transition: background-color .35s, color .35s; }
+.cp-cap[data-state="signed"], .cp-cap[data-state="stop"] { background: var(--ink); }
+.cp-cap[data-state="signed"] { justify-content: flex-end; } /* the words stay beside the button that was pressed */
+.cp-cap-n { font: 600 clamp(6.5rem, 15.6vw, 26rem)/.8 var(--display); letter-spacing: -.06em; margin-left: -.03em; }
+.cp-cap-t { max-width: 27em; font: 500 clamp(1.375rem, 1.85vw, 3rem)/1.22 var(--display); letter-spacing: -.02em; }
+.cp-list { padding: var(--gap) var(--pad) var(--gap) var(--gutter); }
+.cp-list h2 { font-size: clamp(2.35rem, 4.3vw, 7rem); }
+.cp-list form { margin-top: 2rem; }
+.cp-list .check { padding: .8rem 0; border-bottom: 1px solid var(--line); font-weight: 500; line-height: 1.4; }
+.cp-list small { display: block; font-size: 1.0625rem; font-weight: 400; color: var(--soft); }
+.cp-list .actions { margin-top: 1.9rem; }
+/* not ready to sign: an outline, still readable and still pressable. It leads to the first open item */
+.cp-list .button[aria-disabled="true"] { opacity: 1; color: var(--soft); background: none; box-shadow: inset 0 0 0 2px var(--soft); cursor: pointer; }
+.cp-list .button[aria-disabled="true"]:hover { color: var(--fg); box-shadow: inset 0 0 0 2px var(--fg); }
+.cp-stop { margin-top: 1.5rem; }
+.cp-stop .t-mid + p { margin: .9rem 0 1.9rem; max-width: 26rem; }
+html:not(.js) .cp-list .check { grid-template-columns: 1fr; }
+
+/* Who does what */
+.cp-roles h2 { max-width: 15em; }
+.cp-roles dl { margin-top: clamp(3rem, 5vw, 8rem); display: grid; grid-template-columns: 1.25fr 1.1fr 1fr; gap: 2rem var(--gutter); }
+.cp-roles dt { font: 600 clamp(1.5rem, 2.05vw, 3.3rem)/1.1 var(--display); letter-spacing: -.022em; margin-bottom: .6rem; }
+.cp-roles dd { color: var(--soft); max-width: 25rem; }
+.cp-roles-foot { margin-top: 2.75rem; padding-top: 1.1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cp-new .cp-work .cp-art svg, .cp-new .cp-banner svg { animation: cp-up .55s var(--ease) backwards; }
+  .cp-new .cp-eh, .cp-new .cp-body { animation: cp-in .45s var(--ease) backwards; }
+  .cp-new .cp-body { animation-delay: .08s; }
+}
+@keyframes cp-rise { from { transform: translateY(60%); } }
+@keyframes cp-up { from { transform: translateY(60%); } }
+@keyframes cp-in { from { opacity: 0; transform: translateY(12px); } }
+
+@media (max-width: 1000px) {
+  .cp-work { grid-template-columns: var(--pad) minmax(0, 1fr) var(--pad); grid-template-rows: none; }
+  .cp-work::before { grid-row: 1 / 4; }
+  .cp-top { grid-column: 2; }
+  .cp-goal { grid-row: 2; padding-right: 0; padding-bottom: 2.5rem; }
+  .cp-mailbox { grid-column: 2; grid-row: 3; padding: 0 0 2.5rem; scroll-margin-top: 1rem; }
+  .cp-mail, .cp-empty, .cp-switch { max-width: 40rem; }
+  .cp-who { grid-column: 2; grid-row: 4; padding-right: 0; } .cp-who[data-part]::after { right: 0; }
+  .cp-split { grid-column: 2; grid-row: 5; }
+  .cp-banner { grid-template-columns: 1fr; }
+  .cp-banner svg { max-width: 36rem; justify-self: end; }
+  .cp-sign { grid-template-columns: 1fr; }
+  .cp-cap { padding: 3rem var(--pad); scroll-margin-top: 4rem; }
+  .cp-list { padding: 3.5rem var(--pad) 4.5rem; }
+  .cp-roles dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .cp-form .actions, .cp-form .button { width: 100%; }
+  .cp-mailbox { margin-inline: calc(-1 * var(--pad)); padding-bottom: 0; }
+  .cp-switch { padding-inline: var(--pad); }
+  .cp-mail, .cp-empty, .cp-switch { max-width: none; }
+  .cp-switch .seg span, .cp-site .seg span { font-size: 1.0625rem; padding-inline: .5rem; }
+  .cp-site .seg, .cp-site .seg-row { width: 100%; }
+  .cp-banner { margin-left: 0; }
+  .cp-banner > div { padding: 1.75rem var(--pad); }
+  .cp-banner svg { padding: 0; }
+  .cp-banner.cp-banner-none { padding: 1.75rem var(--pad); }
+  .cp-list .button { width: 100%; }
+  .cp-cap-n { font-size: 29vw; }
+}
+@media (max-width: 640px) {
+  .cp-groups { display: grid; gap: 1.75rem; }
+  .cp-groups svg { width: calc(var(--c) / var(--m, 24) * 100%); }
+}

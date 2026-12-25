@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fortune wheel with stated odds</title>
+<meta name="claude:search" content="What the fortune wheel mechanic is, who it is for, a playable example with example data, where it appears on the site, what to test first and which metric decides.">
+<meta name="description" content="A fortune wheel whose slices are as wide as their chances. Spin it, let 1,000 players spin, and see what an average spin costs.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/mechanic.css?v=07e112f3">
+</head>
+<body class="page-mechanic-wheel">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="white">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html" aria-current="true">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- Written by src/mechanics.mjs. Change src/mechanics-data.mjs, not this file. -->
+<svg class="md-sprite" aria-hidden="true"><symbol id="md-g-slots" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1f3dff" d="M0 0h160v120H0z"/><path fill="#fff" d="M8-6h44v132H8zM58-6h44v132H58zM108-6h44v132h-44z"/><circle cx="30" cy="60" r="15" fill="#1f3dff"/><path d="M80 42l16 18-16 18-16-18z" fill="#0a0f2c"/><path d="M115 48h30v9h-30zM115 63h30v9h-30z" fill="#1f3dff"/><path d="M80-14l16 18-16 18-16-18zM80 98l16 18-16 18-16-18zM15-6h30v9H15zM15 9h30v9H15zM15 104h30v9H15zM15 119h30v9H15z" fill="#c3ccff"/><circle cx="130" cy="6" r="15" fill="#c3ccff"/><circle cx="130" cy="114" r="15" fill="#c3ccff"/></symbol><symbol id="md-g-roulette" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#232c63" d="M0 0h160v120H0z"/><circle cx="80" cy="112" r="72" fill="none" stroke="#fff" stroke-width="32"/><circle cx="80" cy="112" r="72" fill="none" stroke="#5067ff" stroke-width="32" stroke-dasharray="25.13 25.13" transform="rotate(-90 80 112)"/><circle cx="80" cy="112" r="48" fill="#0a0f2c"/><circle cx="80" cy="112" r="14" fill="#8f9eff"/><circle cx="108" cy="73" r="6" fill="#fff"/></symbol><symbol id="md-g-crash" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#c3ccff" d="M0 0h160v120H0z"/><path fill="#1f3dff" d="M0 120V108C52 106 96 88 122 30V120Z"/><path fill="none" stroke="#0a0f2c" stroke-width="5" d="M0 106C52 104 96 86 122 28"/><circle cx="122" cy="28" r="8" fill="#0a0f2c"/><path stroke="#fff" stroke-width="2" d="M0 30h160M0 60h160M0 90h160" opacity=".7"/></symbol><symbol id="md-g-blackjack" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#b8c3ff" d="M0 0h160v120H0z"/><rect x="24" y="22" width="66" height="96" rx="7" fill="#0a0f2c" transform="rotate(-9 60 80)"/><circle cx="54" cy="66" r="13" fill="#8f9eff"/><g transform="rotate(8 100 80)"><rect x="70" y="18" width="68" height="104" rx="7" fill="#1f3dff"/><path fill="#fff" d="M104 40c5 12 22 19 22 32a11 11 0 0 1-19 8c0 7 2 11 6 14H95c4-3 6-7 6-14a11 11 0 0 1-19-8c0-13 17-20 22-32z"/></g></symbol><symbol id="md-g-bingo" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#5067ff" d="M0 0h160v120H0z"/><path stroke="#fff" stroke-width="23" stroke-linecap="round" d="M20 15h0m60 0h0m30 0h0m30 0h0M50 45h0m90 0h0M20 75h0m30 0h0m60 0h0M20 105h0m30 0h0m30 0h0m30 0h0m30 0h0"/><path stroke="#0a0f2c" stroke-width="23" stroke-linecap="round" d="M50 15h0M20 45h0m60 0h0m30 0h0M80 75h0m60 0h0"/></symbol><symbol id="md-g-football" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#8f9eff" d="M0 0h160v120H0z"/><path fill="none" stroke="#fff" stroke-width="4" d="M80 0v120M160 26h-34v68h34M0 26h34v68H0"/><circle cx="80" cy="60" r="33" fill="none" stroke="#fff" stroke-width="4"/><circle cx="96" cy="50" r="15" fill="#0a0f2c"/><path fill="#fff" d="M96 43l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z"/></symbol><symbol id="md-g-baccarat" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1731d6" d="M0 0h160v120H0z"/><g stroke-width="7" stroke-dasharray="11 9"><circle cx="52" cy="78" r="31" fill="#8f9eff" stroke="#fff"/><circle cx="108" cy="78" r="31" fill="#fff" stroke="#0a0f2c"/><circle cx="80" cy="36" r="31" fill="#0a0f2c" stroke="#c3ccff"/></g></symbol><symbol id="md-g-live" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#0a0f2c" d="M0 0h160v120H0z"/><path fill="#5067ff" d="M0 82c50 14 110 14 160 0v38H0z"/><circle cx="80" cy="36" r="17" fill="#fff"/><path fill="#fff" d="M46 91c0-24 13-35 34-35s34 11 34 35c-22 5-46 5-68 0z"/><path fill="#1f3dff" d="M71 63l9 5 9-5v11l-9-5-9 5z"/><path fill="#c3ccff" d="M20 97l20 4-3 16-20-4zM121 101l20-4 3 16-20 4z"/></symbol></svg>
+<section class="md-open md-wheel on-white" data-play="wheel" aria-labelledby="md-h1">
+  <div class="md-wheel">
+    <svg viewBox="-100 -100 200 200" role="img" aria-label="A wheel with five prizes. Each slice is as wide as its chance: 5 spins 40%, $2 30%, a box 15%, 10 spins 10%, $5 5%."><g id="md-turn" style="transform:rotate(72deg)"><g class="md-slice" data-i="0"><path d="M0 0L0 -100A100 100 0 0 1 58.78 80.9Z"/><g transform="rotate(72)"><text y="-80">5 spins</text><text class="md-share" y="-70">40%</text></g></g><g class="md-slice" data-i="1"><path d="M0 0L58.78 80.9A100 100 0 0 1 30.9 95.11Z"/><g transform="rotate(153)"><text y="-80">$5</text><text class="md-share" y="-70">5%</text></g></g><g class="md-slice" data-i="2"><path d="M0 0L30.9 95.11A100 100 0 0 1 -100 0Z"/><g transform="rotate(216)"><text y="-80">$2</text><text class="md-share" y="-70">30%</text></g></g><g class="md-slice" data-i="3"><path d="M0 0L-100 0A100 100 0 0 1 -80.9 -58.78Z"/><g transform="rotate(288)"><text y="-80">10 spins</text><text class="md-share" y="-70">10%</text></g></g><g class="md-slice" data-i="4"><path d="M0 0L-80.9 -58.78A100 100 0 0 1 0 -100Z"/><g transform="rotate(333)"><text y="-80">Box</text><text class="md-share" y="-70">15%</text></g></g></g></svg>
+    <i class="md-pin" aria-hidden="true"></i>
+    <div class="md-hub" id="md-hub" aria-hidden="true"><b>One spin</b></div>
+  </div>
+  <div class="md-side"><div class="md-words">
+    <h1 id="md-h1">Fortune wheel</h1>
+    <p class="lede">One spin, one prize, stated odds. It adds surprise while the cost stays predictable.</p>
+    <p class="md-for"><b>Live</b>, real players use it at one operator. For new and returning players.</p>
+  </div>
+    <div class="md-bar">
+      <h2 class="md-title">Your spin is ready</h2><p class="md-now t-mid" id="md-now">A wide slice is a likely prize.</p>
+      <div class="actions"><button class="button solid js-only" type="button" id="md-go">Spin the wheel</button></div>
+      <p class="md-terms">Example data. Chances: 5 spins 40%, $2 30%, a box 15%, 10 spins 10%, $5 5%. <a href="mechanic-lootboxes.html">What a box holds</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band md-rule md-thousand on-cobalt" aria-labelledby="md-r">
+  <div class="md-head"><h2 id="md-r">Let 1,000 players spin.</h2><div><p class="js-only" id="md-chart-t">Each line shows a stated chance. The 1,000 dots are players who have not had their spin yet.</p><p class="no-js-only">Out of 1,000 spins, the stated chances give these numbers.</p>
+    <div class="actions"><button class="button solid js-only" type="button" id="md-many">Spin 1,000 times</button></div></div></div>
+  <div class="md-columns js-only" id="md-columns"><canvas class="dots" id="md-many-dots" aria-hidden="true"></canvas></div>
+  <ul class="md-odds" id="md-odds"><li data-n="5 spins"><b>5 spins</b><span class="num">40% <i>stated</i></span><span class="num md-drawn">400 <i>expected</i></span><span class="num">$1.00 <i>each</i></span></li><li data-n="$2"><b>$2</b><span class="num">30% <i>stated</i></span><span class="num md-drawn">300 <i>expected</i></span><span class="num">$2.00 <i>each</i></span></li><li data-n="Box"><b>Box</b><span class="num">15% <i>stated</i></span><span class="num md-drawn">150 <i>expected</i></span><span class="num">$1.70 <i>each</i></span></li><li data-n="10 spins"><b>10 spins</b><span class="num">10% <i>stated</i></span><span class="num md-drawn">100 <i>expected</i></span><span class="num">$2.00 <i>each</i></span></li><li data-n="$5"><b>$5</b><span class="num">5% <i>stated</i></span><span class="num md-drawn">50 <i>expected</i></span><span class="num">$5.00 <i>each</i></span></li></ul>
+  <p class="md-terms md-odds-key">For each prize: its chance, how many of 1,000 players get it, and what one costs.</p>
+  <div class="md-sum"><p class="t-mid">An average spin costs <span class="num">$1.71</span>.</p>
+    <p>Each chance times the cost of its prize, added up: <span class="num">$0.40 + $0.60 + $0.26 + $0.20 + $0.25</span>. Here a free spin costs the casino $0.20, and <a href="mechanic-lootboxes.html#md-r">a box costs $1.70 on average</a>.</p>
+    <p class="md-terms">Example data.<span class="js-only"> One dot is one player with one spin.</span></p></div>
+</section>
+
+<section class="md-view md-apart on-ink" aria-labelledby="md-v">
+  <div class="md-view-words">
+    <h2 id="md-v">The player takes part in the bonus.</h2>
+    <div class="md-place">
+      <fieldset class="seg js-only" id="md-place"><legend class="label">Where it appears</legend><div class="seg-row"><label><input type="radio" name="md-place" value="window" checked><span>Window</span></label><label><input type="radio" name="md-place" value="block"><span>Block</span></label><label><input type="radio" name="md-place" value="page"><span>Page</span></label></div></fieldset>
+      <p data-place="window" class="on"><b class="no-js-only">Window. </b>Opens over the lobby and closes after one spin. The player stays where they were. A good first place.</p>
+      <p data-place="block"><b class="no-js-only">Block. </b>A small wheel among the games. It waits until the player wants to spin.</p>
+      <p data-place="page"><b class="no-js-only">Page. </b>Room for a large wheel and the full list of chances. The player leaves the lobby for it.</p>
+      <p class="md-ex">Example screens. <a class="quiet" href="preview.html">See it on your site</a></p>
+    </div>
+  </div>
+  <figure class="md-before"><div class="md-screen" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-was"><b>A bonus for you</b><span>5 spins were added.</span></div>
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+    </div><figcaption><b>Without it</b> A flat bonus arrives and looks like every other bonus.</figcaption></figure>
+  <figure class="md-after"><div class="md-screen with" id="md-screen" data-place="window" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+      <div class="md-offer"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M88.73 58.7A1.55 1.55 0 0 1 90.27 60.4L90.11 62.11L89.49 65.48L88.59 68.78L87.42 72L85.97 75.1L84.27 78.08L82.33 80.9L81.24 82.22A1.55 1.55 0 0 1 78.94 82.33L62 65.39A1.2 1.2 0 0 1 61.83 63.91L62.48 62.85L63.31 60.83L63.6 59.62A1.2 1.2 0 0 1 64.77 58.7ZM75.83 85.44A1.55 1.55 0 0 1 75.72 87.74L74.4 88.83L71.58 90.77L68.6 92.47L65.5 93.92L62.28 95.09L58.98 95.99L55.61 96.61L53.9 96.77A1.55 1.55 0 0 1 52.2 95.23L52.2 71.27A1.2 1.2 0 0 1 53.12 70.1L54.33 69.81L56.35 68.98L57.41 68.33A1.2 1.2 0 0 1 58.89 68.5ZM47.8 95.23A1.55 1.55 0 0 1 46.1 96.77L44.39 96.61L41.02 95.99L37.72 95.09L34.5 93.92L31.4 92.47L28.42 90.77L25.6 88.83L24.28 87.74A1.55 1.55 0 0 1 24.17 85.44L41.11 68.5A1.2 1.2 0 0 1 42.59 68.33L43.65 68.98L45.67 69.81L46.88 70.1A1.2 1.2 0 0 1 47.8 71.27ZM21.06 82.33A1.55 1.55 0 0 1 18.76 82.22L17.67 80.9L15.73 78.08L14.03 75.1L12.58 72L11.41 68.78L10.51 65.48L9.89 62.11L9.73 60.4A1.55 1.55 0 0 1 11.27 58.7L35.23 58.7A1.2 1.2 0 0 1 36.4 59.62L36.69 60.83L37.52 62.85L38.17 63.91A1.2 1.2 0 0 1 38 65.39ZM11.27 54.3A1.55 1.55 0 0 1 9.73 52.6L9.89 50.89L10.51 47.52L11.41 44.22L12.58 41L14.03 37.9L15.73 34.92L17.67 32.1L18.76 30.78A1.55 1.55 0 0 1 21.06 30.67L38 47.61A1.2 1.2 0 0 1 38.17 49.09L37.52 50.15L36.69 52.17L36.4 53.38A1.2 1.2 0 0 1 35.23 54.3ZM24.17 27.56A1.55 1.55 0 0 1 24.28 25.26L25.6 24.17L28.42 22.23L31.4 20.53L34.5 19.08L37.72 17.91L41.02 17.01L44.39 16.39L46.1 16.23A1.55 1.55 0 0 1 47.8 17.77L47.8 41.73A1.2 1.2 0 0 1 46.88 42.9L45.67 43.19L43.65 44.02L42.59 44.67A1.2 1.2 0 0 1 41.11 44.5ZM52.2 17.77A1.55 1.55 0 0 1 53.9 16.23L55.61 16.39L58.98 17.01L62.28 17.91L65.5 19.08L68.6 20.53L71.58 22.23L74.4 24.17L75.72 25.26A1.55 1.55 0 0 1 75.83 27.56L58.89 44.5A1.2 1.2 0 0 1 57.41 44.67L56.35 44.02L54.33 43.19L53.12 42.9A1.2 1.2 0 0 1 52.2 41.73ZM78.94 30.67A1.55 1.55 0 0 1 81.24 30.78L82.33 32.1L84.27 34.92L85.97 37.9L87.42 41L88.59 44.22L89.49 47.52L90.11 50.89L90.27 52.6A1.55 1.55 0 0 1 88.73 54.3L64.77 54.3A1.2 1.2 0 0 1 63.6 53.38L63.31 52.17L62.48 50.15L61.83 49.09A1.2 1.2 0 0 1 62 47.61ZM41 56.5a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM41 5A2.5 2.5 0 0 1 43 1L57 1A2.5 2.5 0 0 1 59 5L52 14.33A2.5 2.5 0 0 1 48 14.33Z"/></svg><div><b>Your spin is ready</b><span>One spin a day. Prizes and chances are listed.</span></div><em>Spin</em></div>
+    </div><figcaption><b>With it</b> The player spins for it, and you know the average cost of a spin in advance.</figcaption></figure>
+</section>
+
+<section class="band md-test md-t-side on-tint" aria-labelledby="md-t">
+  <div class="md-head"><h2 id="md-t">Test a daily spin against a fixed reward of equal cost.</h2>
+    <p>12,400 players, split at random. The control group gets no offer. Players on a break or self-exclusion are left out before the split.</p></div>
+  <div class="md-groups" id="md-groups" data-key="wheel" data-split="45,45,10" data-players="12400" data-pair>
+    <div class="md-stage js-only"><canvas class="dots" id="md-test-dots" aria-hidden="true"></canvas></div>
+    <ol><li><b>A daily spin</b><span class="num">5,580 players</span></li><li><b>A fixed reward of equal cost</b><span class="num">5,580 players</span></li><li style="--r:0.222"><b>No offer</b><span class="num">1,240 players</span><span>Control group</span></li></ol>
+    <p class="md-terms">Example data. <span class="js-only" id="md-unit"></span></p>
+  </div>
+  <dl class="md-decide">
+    <div><dt>Decides</dt><dd>Net revenue per player after rewards, compared with the control group</dd></div>
+    <div><dt>Also watched</dt><dd>Active days in the next 14. <span class="md-event">Your data receives wheel_<wbr>spin_<wbr>completed.</span></dd></div>
+    <div><dt>Main risk</dt><dd>The wheel earns no more than a plain reward. Then the simpler one is enough. The next test can move the spin to after play.</dd></div>
+    <div><dt>Stops at</dt><dd>A player-safety rule, the budget cap or the agreed revenue limit. <a class="quiet" href="experiments.html">See how a test runs</a></dd></div>
+  </dl>
+</section>
+
+<nav class="md-near" aria-label="Other mechanics">
+  <a class="md-next on-cobalt" href="mechanic-missions.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M9 96A5 5 0 0 1 4 91L4 84A5 5 0 0 1 9 79L30.5 79A2.5 2.5 0 0 0 33 76.5L33 68A5 5 0 0 1 38 63L59.5 63A2.5 2.5 0 0 0 62 60.5L62 52A5 5 0 0 1 67 47L69.5 47A2.5 2.5 0 0 0 72 44.5L72 32.5A2.5 2.5 0 0 0 69.5 30L37.73 30A3 3 0 0 1 35.26 25.29L40.01 18.42A2.5 2.5 0 0 0 40.01 15.58L35.26 8.71A3 3 0 0 1 37.73 4L75.5 4A5 5 0 0 1 80.5 9L80.5 44.5A2.5 2.5 0 0 0 83 47L91 47A5 5 0 0 1 96 52L96 91A5 5 0 0 1 91 96Z"/></svg><span>Previous mechanic</span><b>Missions</b></a>
+  <a class="md-next on-ink" href="mechanic-claimer.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M8.5 34A2.5 2.5 0 0 1 6 31.5L6 20A5 5 0 0 1 11 15L18 15A2.5 2.5 0 0 1 20.5 17.5L20.5 22.5A2.5 2.5 0 0 0 23 25L34 25A2.5 2.5 0 0 0 36.5 22.5L36.5 17.5A2.5 2.5 0 0 1 39 15L61 15A2.5 2.5 0 0 1 63.5 17.5L63.5 22.5A2.5 2.5 0 0 0 66 25L77 25A2.5 2.5 0 0 0 79.5 22.5L79.5 17.5A2.5 2.5 0 0 1 82 15L89 15A5 5 0 0 1 94 20L94 31.5A2.5 2.5 0 0 1 91.5 34ZM24.5 8A4 4 0 0 1 28.5 4L28.5 4A4 4 0 0 1 32.5 8L32.5 16A4 4 0 0 1 28.5 20L28.5 20A4 4 0 0 1 24.5 16ZM67.5 8A4 4 0 0 1 71.5 4L71.5 4A4 4 0 0 1 75.5 8L75.5 16A4 4 0 0 1 71.5 20L71.5 20A4 4 0 0 1 67.5 16ZM6 41.5A2.5 2.5 0 0 1 8.5 39L91.5 39A2.5 2.5 0 0 1 94 41.5L94 91A5 5 0 0 1 89 96L11 96A5 5 0 0 1 6 91ZM30.77 67.77A2.5 2.5 0 0 1 30.77 64.23L34.23 60.77A2.5 2.5 0 0 1 37.77 60.77L44.23 67.23A2.5 2.5 0 0 0 47.77 67.23L63.23 51.77A2.5 2.5 0 0 1 66.77 51.77L70.23 55.23A2.5 2.5 0 0 1 70.23 58.77L47.77 81.23A2.5 2.5 0 0 1 44.23 81.23Z"/></svg><span>Next mechanic</span><b>Daily claimer</b></a>
+  <p><a class="quiet" href="mechanics.html">All twelve mechanics</a></p>
+</nav>
+
+<section class="closing on-ink" aria-labelledby="md-end">
+  <h2 id="md-end">Set your prizes. We will show what the average spin costs.</h2>
+  <div><p>In 30 minutes we go through your prizes, their chances and their cost. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="studio.html">Try the agent</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html" aria-current="page">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/dots.js?v=4782d991" defer></script>
+<script src="assets/mech-art.js?v=3375fd43" defer></script>
+<script src="assets/mechanic.js?v=9a5ccad8" defer></script>
+</body>
+</html>

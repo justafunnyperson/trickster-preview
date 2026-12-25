@@ -1,0 +1,150 @@
+/* Proof. Prefix pf- . The size and the filling of a figure say how strong the evidence is. */
+
+/* 1 Opening: play time as countable dots */
+.pf-open { --pic: 49vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--pic)); column-gap: clamp(24px, 3vw, 80px); padding: clamp(6.6rem, 9.4vw, 13rem) 0 clamp(28px, 2.8vw, 70px) var(--pad); overflow: clip; }
+.pf-open-words { display: flex; flex-direction: column; gap: clamp(1.75rem, 2.6vw, 4.5rem); }
+.pf-open h1 { position: relative; z-index: 1; width: max-content; max-width: 5.4em; }
+.pf-open .actions { margin-top: 1.75rem; }
+.pf-open .lede { max-width: 30rem; }
+.pf-play { position: relative; align-self: end; padding-right: var(--pad); margin-top: clamp(2rem, 4.2vw, 7rem); } /* the dots start below the first line of the heading */
+.pf-play svg { display: block; width: 100%; height: auto; overflow: visible; }
+.js .pf-more { animation: pf-rise .7s .25s var(--ease) both; }
+@keyframes pf-rise { from { transform: translateY(1.6px); opacity: 0; } }
+.pf-gain { position: absolute; left: calc((100% - var(--pad)) * .535); right: var(--pad); top: 0; height: calc((var(--pic) - var(--pad)) * .2442); display: flex; align-items: flex-end; padding-bottom: 1.1rem; font: 500 clamp(1.375rem, 1.95vw, 3.2rem)/1.18 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.pf-play figcaption { display: grid; grid-template-columns: 53.5% 1fr; margin-top: .9rem; font: 600 clamp(1.25rem, 1.6vw, 2.6rem)/1.15 var(--display); letter-spacing: -.02em; }
+.pf-play small { display: block; margin-top: .2rem; font: 400 1.0625rem/1.4 var(--text); letter-spacing: 0; }
+.pf-play .note { margin-top: .7rem; max-width: 46rem; }
+
+/* 2 The wall */
+.pf-wall { padding: var(--gap) 0 calc(var(--gap) * .8); --c: var(--cobalt); }
+.pf-head { padding: 0 var(--pad); display: grid; grid-template-columns: 1.55fr 1fr; column-gap: var(--gutter); align-items: end; }
+.pf-head h2 { max-width: 8.5em; }
+.pf-q { position: sticky; top: 0; z-index: 5; margin-top: 1.75rem; padding: 1rem var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem; background: var(--white); border-bottom: 1px solid var(--line); transition: top .28s var(--ease); }
+.bar.shown ~ main .pf-q { top: 3.95rem; }
+.pf-q p, .pf-sum-phone { font-weight: 500; }
+.pf-q em { font-style: normal; } .pf-short, .pf-sum-phone { display: none; }
+.pf-static { padding: 1.5rem var(--pad) 0; font-weight: 500; }
+
+/* a figure: outlined by default; ::after is the filled copy, uncovered from below */
+.pf-fig { position: relative; width: max-content; font-family: var(--display); font-weight: 600; letter-spacing: -.045em; line-height: .86; color: var(--white); -webkit-text-stroke: var(--s, 3px) var(--c); paint-order: stroke fill; font-variant-numeric: lining-nums; }
+.pf-fig::after { content: attr(data-t); position: absolute; inset: 0; color: var(--c); clip-path: inset(var(--empty, 120%) -5% -10% -5%); transition: clip-path .55s var(--ease); }
+.pf-wall [data-v="yes"] .pf-fig { --empty: -10%; -webkit-text-stroke-color: transparent; transition: -webkit-text-stroke-color 0s .5s; }
+.pf-wall [data-v="half"] .pf-fig { --empty: 50%; }
+.pf-a { font-weight: 500; }
+.pf-a b { font: 600 1.25em/1.2 var(--display); letter-spacing: -.02em; display: block; margin-bottom: .2rem; }
+.pf-a span { font-weight: 400; }
+
+.pf-one, .pf-two { display: grid; align-items: end; padding-inline: var(--pad); column-gap: var(--gutter); }
+.pf-one { grid-template-columns: auto minmax(0, 27rem); justify-content: space-between; padding-block: clamp(40px, 4.6vw, 100px) clamp(48px, 5vw, 110px); }
+.pf-one .pf-fig { font-size: 24vw; letter-spacing: .004em; margin-left: -.05em; --s: 6px; }
+.pf-two { grid-template-columns: 17rem minmax(0, 1fr) auto; grid-template-areas: "kind says fig"; align-items: start; border-top: 1px solid var(--line); padding-block: clamp(36px, 3.6vw, 80px) clamp(44px, 4.4vw, 100px); }
+.pf-two .pf-fig { grid-area: fig; } .pf-two > div { grid-area: says; } .pf-two .pf-kind { grid-area: kind; }
+.pf-two .pf-fig { font-size: 17vw; letter-spacing: -.03em; --s: 5px; }
+.pf-one h3 { font-size: clamp(1.875rem, 2.7vw, 4.4rem); letter-spacing: -.03em; }
+.pf-one h3 + p, .pf-two h3 + p { margin-top: .7rem; }
+.pf-one p + p, .pf-two div p + p { margin-top: 1.1rem; }
+.pf-one div > p:not(.pf-a), .pf-two p:not(.pf-a, .pf-fig) { font-size: 1.0625rem; }
+.pf-kind b { font-weight: 600; color: var(--fg); }
+
+.pf-many { border-top: 1px solid var(--line); padding: clamp(36px, 3.6vw, 80px) var(--pad) 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: var(--gutter); }
+.pf-many-head { position: sticky; top: 8.5rem; align-self: start; }
+.pf-many-head p { margin-top: .6rem; font-size: 1.0625rem; }
+.pf-many li { display: grid; grid-template-columns: 13.5rem minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(20px, 2.4vw, 60px); padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.42; }
+.pf-many li:first-child { padding-top: 0; }
+.pf-many li:last-child { border-bottom: 0; }
+.pf-many .pf-fig { font-size: 3.25rem; line-height: 1; letter-spacing: -.02em; --s: 3px; }
+.pf-many .pf-a b { display: inline; font-size: 1.1875rem; }
+
+/* 3 Our own plan */
+.pf-no { padding: var(--gap) var(--pad) calc(var(--gap) * .7); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); overflow: clip; }
+.pf-no h2 { font-size: clamp(2.75rem, 5.9vw, 10rem); line-height: .96; letter-spacing: -.04em; max-width: 7em; }
+.pf-no dl { display: contents; }
+.pf-no dl > div:not(.pf-stop) { grid-column: 2; padding: 1rem 0 1.15rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 9rem 1fr; gap: 1.25rem; align-items: baseline; }
+.pf-no h2 { grid-row: 1 / span 3; }
+.pf-no dd { font: 500 clamp(1.375rem, 1.85vw, 3rem)/1.2 var(--display); letter-spacing: -.02em; }
+.pf-no .pf-stop { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-top: clamp(28px, 3vw, 70px); }
+.pf-stop dt { font: 500 clamp(1.375rem, 1.85vw, 3rem)/1.2 var(--display); letter-spacing: -.02em; padding-bottom: 1.9vw; }
+.pf-no .pf-stop dd { font: 600 25vw/.78 var(--display); letter-spacing: -.06em; margin-right: -.02em; padding-bottom: .16em; }
+
+/* 4 Expect */
+.pf-expect { padding: var(--gap) var(--pad); }
+.pf-expect-head { display: grid; grid-template-columns: 34% 1fr; column-gap: var(--gutter); align-items: end; }
+.pf-expect-head p { max-width: 20rem; padding-bottom: .5rem; }
+.pf-expect h2 { max-width: 9em; }
+.pf-expect dl { margin-top: clamp(32px, 3.6vw, 80px); }
+.pf-expect dl div { display: grid; grid-template-columns: 34% 1fr; column-gap: var(--gutter); align-items: baseline; padding: clamp(14px, 1.35vw, 32px) 0 clamp(18px, 1.7vw, 40px); border-top: 1px solid var(--line); }
+.pf-expect dt { font-size: 1.1875rem; font-weight: 500; }
+.pf-expect dd { font: 600 clamp(1.75rem, 3.1vw, 5.4rem)/1.05 var(--display); letter-spacing: -.03em; text-wrap: balance; color: var(--cobalt); }
+
+/* 5 Method */
+.pf-method { padding: var(--gap) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: var(--gutter); }
+.pf-method-head { position: sticky; top: 5.5rem; align-self: start; }
+.pf-method-head p { margin-top: 1.5rem; max-width: 25rem; }
+.pf-method-head .quiet { display: flex; }
+.pf-method li { padding: 1.35rem 0 1.5rem; border-top: 1px solid var(--line); }
+.pf-method li:first-child { border-top: 0; padding-top: .3rem; }
+.pf-method li > p { margin-top: .4rem; }
+.pf-method .pf-last { border-bottom: 0; padding-bottom: 0; }
+.pf-range { margin: 1.75rem calc(var(--pad) * -1) 0 0; padding: clamp(24px, 2.2vw, 56px) var(--pad) clamp(24px, 2.2vw, 56px) clamp(24px, 2.2vw, 56px); background: var(--white); }
+.pf-range-h b { font: 600 clamp(2.5rem, 4vw, 7rem)/1 var(--display); letter-spacing: -.04em; margin-right: .5rem; }
+.pf-scale { position: relative; height: 5.5rem; margin-top: 1.25rem; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 2px no-repeat; }
+/* the scale runs from 0 to $1.04 */
+.pf-zero { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--coral); }
+.pf-bar { position: absolute; left: 19.2%; right: 0; top: calc(50% - .85rem); height: 1.7rem; background: var(--cobalt); }
+.pf-mid { position: absolute; left: calc(59.6% - 2px); top: calc(50% - 1.6rem); height: 3.2rem; width: 4px; background: var(--ink); }
+.pf-ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; font-size: 1.0625rem; font-weight: 500; }
+.pf-range .example { margin-top: 1rem; }
+
+/* Closing: a comparison that is still empty */
+.pf-end { grid-template-columns: 1.15fr 1fr; align-items: end; row-gap: clamp(2rem, 2.6vw, 4rem); }
+.pf-end h2 { font-size: clamp(2.75rem, 5.6vw, 9.6rem); grid-row: 1 / span 2; align-self: start; max-width: 7.5em; }
+.pf-pair svg { display: block; width: 100%; height: auto; }
+.pf-pair p { max-width: none; display: grid; grid-template-columns: 53.5% 1fr; margin-top: .6rem; font: 600 clamp(1.25rem, 1.6vw, 2.6rem)/1.15 var(--display); letter-spacing: -.02em; }
+
+@media (max-width: 1000px) {
+  .pf-end { grid-template-columns: 1fr; } .pf-end h2 { grid-row: auto; }
+  .pf-open { grid-template-columns: 1fr; row-gap: 3rem; padding-right: var(--pad); }
+  .pf-open h1 { max-width: 100%; width: auto; }
+  .pf-play { padding-right: 0; margin-top: 0; }
+  .pf-play svg { overflow: hidden; }
+  .pf-gain { left: 53.5%; right: 0; height: calc((100vw - var(--pad) * 2) * .2442); }
+  .pf-one { grid-template-columns: 1fr; row-gap: 1.75rem; }
+  .pf-one .pf-fig { font-size: 36vw; }
+  .pf-two { grid-template-columns: 1fr auto; grid-template-areas: "says fig" "kind fig"; row-gap: 1.5rem; }
+  .pf-many { grid-template-columns: 1fr; row-gap: 2rem; }
+  .pf-many-head { position: static; max-width: 34rem; }
+  .pf-no, .pf-method { grid-template-columns: 1fr; row-gap: 2.5rem; }
+  .pf-no { row-gap: 0; }
+  .pf-no h2 { grid-row: auto; margin-bottom: 2.5rem; font-size: clamp(2.35rem, 9vw, 6rem); }
+  .pf-no dl > div:not(.pf-stop) { grid-column: 1; }
+  .pf-method-head { position: static; }
+}
+@media (max-width: 800px) {
+  .pf-gain { position: static; height: auto; padding: 0; margin-top: 1.25rem; font-size: 1.375rem; }
+  .pf-open { row-gap: 2.25rem; }
+  .pf-play { display: flex; flex-direction: column; }
+  .pf-play figcaption { font-size: 1.125rem; margin-top: .7rem; }
+  .pf-play small { font-size: 1rem; }
+  .pf-head { grid-template-columns: 1fr; row-gap: 1.1rem; }
+  .pf-q { margin-top: 1rem; padding-block: .6rem .7rem; }
+  .pf-q .seg { width: 100%; }
+  .pf-q .seg-row { flex-wrap: nowrap; }
+  .pf-q .seg-row label { flex: 1 1 0; }
+  .pf-q .seg span { padding: .3rem .35rem .35rem; font-size: 1rem; line-height: 1.1; min-height: 3.1rem; }
+  /* only the three choices stay fixed; the summary scrolls away with the page */
+  .pf-q p, .pf-long { display: none; } .pf-short { display: inline; }
+  .pf-sum-phone { display: block; padding: 1rem var(--pad) 0; min-height: 4em; }
+  .bar.shown ~ main .pf-q { top: 3.75rem; }
+  .pf-one, .pf-two { grid-template-columns: 1fr; row-gap: 1.4rem; } .pf-two { grid-template-areas: "fig" "says" "kind"; }
+  .pf-one { padding-top: 1.75rem; }
+  .pf-one .pf-fig { --s: 4px; }
+  .pf-two .pf-fig { font-size: 26vw; --s: 4px; }
+  .pf-expect-head { grid-template-columns: 1fr; row-gap: 1rem; }
+  .pf-expect-head h2 { grid-row: 1; }
+  .pf-many li { grid-template-columns: 1fr; row-gap: .5rem; padding-block: 1.3rem; }
+  .pf-no dl > div:not(.pf-stop) { grid-template-columns: 1fr; gap: .25rem; }
+  .pf-no .pf-stop { display: block; }
+  .pf-stop dt { padding: 0; }
+  .pf-no .pf-stop dd { font-size: 42vw; margin-top: .06em; }
+  .pf-expect dl div { grid-template-columns: 1fr; row-gap: .35rem; }
+}

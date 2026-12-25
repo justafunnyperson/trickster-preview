@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Predictions checked against what happened</title>
+<meta name="claude:search" content="What the Trickster agent estimates about casino players today: who is likely to deposit again and what a player is worth. Which model is in development: whose behaviour a bonus changes. Why a likely depositor is not a player changed by a bonus, how a model is built in five stages, and the measured 0.77 rank correlation.">
+<meta name="description" content="Trickster estimates who may deposit again and what a player is worth, compares the estimates with what really happened, and only then uses them.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/predictions.css?v=ef544e6c">
+</head>
+<body class="page-predictions">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="white">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html" aria-current="true">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="pd-open on-white" aria-labelledby="pd-h1">
+  <div class="pd-open-words">
+    <h1 id="pd-h1">The agent predicts.<br> Then it checks itself.</h1>
+    <p class="lede">It estimates who may deposit again and what a player is worth. A model is used only after its estimates have been compared with what really happened.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="#questions">See the questions</a></div>
+  </div>
+  <p class="sr">Example data. Players in five groups by predicted chance of returning. Predicted and actual shares: lowest 9% and 11%, low 24% and 22%, middle 41% and 44%, high 60% and 57%, top 81% and 78%.</p>
+  <ol class="pd-stair" aria-hidden="true"><li style="--p:9;--a:11"><i></i><b class="num">11%</b><span class="num">9%</span><em>Lowest</em></li><li style="--p:24;--a:22"><i></i><b class="num">22%</b><span class="num">24%</span><em>Low</em></li><li style="--p:41;--a:44"><i></i><b class="num">44%</b><span class="num">41%</span><em>Middle</em></li><li style="--p:60;--a:57"><i></i><b class="num">57%</b><span class="num">60%</span><em>High</em></li><li style="--p:81;--a:78"><i></i><b class="num">78%</b><span class="num">81%</span><em>Top</em></li></ol>
+  <p class="pd-key" aria-hidden="true"><span><i class="line"></i>Predicted to return</span><span><i></i>Returned</span><span class="soft">Example data</span></p>
+</section>
+
+<section class="pd-effect on-cobalt" id="effect" aria-labelledby="pd-h-effect">
+  <div class="pd-effect-top">
+    <h2 id="pd-h-effect">A likely depositor may need no bonus</h2>
+    <p class="lede">Some players deposit with or without an offer. The useful number is the difference between the two bars.</p>
+  </div>
+  <fieldset class="seg js-only" id="pd-who"><legend class="sr">Player</legend><div class="seg-row">
+    <label><input type="radio" name="pd-who" value="loyal" checked><span>Loyal regular</span></label>
+    <label><input type="radio" name="pd-who" value="undecided"><span>Undecided</span></label>
+    <label><input type="radio" name="pd-who" value="leaving"><span>About to leave</span></label></div></fieldset>
+  <p class="no-js-only pd-static">Loyal regular</p>
+  <div class="pd-bars" id="pd-bars" style="--without:91;--with:92">
+    <p><span>Without the offer</span> <span>Example data</span></p>
+    <div class="pd-bar without"><i></i><b class="num" id="pd-without">91%</b></div>
+    <p>With the offer</p>
+    <div class="pd-bar with"><i></i><i class="more"></i><b class="num" id="pd-with">92%</b></div>
+  </div>
+  <div class="pd-effect-foot">
+    <p class="t-big num" id="pd-diff">+1 point</p>
+    <div><h3 id="pd-head">Do not pay</h3><p id="pd-text">Almost all of these players deposit anyway. The bonus would change about 1 in 100.</p></div>
+    <p class="note soft">Chance of a deposit in the next 7 days. Today a <a href="experiments.html">test with a control group</a> measures this difference for a whole group. Models that estimate it for each player are in development.</p>
+  </div>
+</section>
+
+<section class="pd-budget on-white" aria-labelledby="pd-h-budget">
+  <div class="pd-budget-top">
+    <div>
+      <h2 id="pd-h-budget">Spend the budget where it changes something</h2>
+      <div class="pd-budget-in js-only"><div class="range-head"><label class="label" for="pd-rewards">Rewards in the budget</label><output for="pd-rewards"></output></div>
+        <input class="range" type="range" id="pd-rewards" min="0" max="3000" step="100" value="2000"></div>
+    </div>
+    <div class="pd-won">
+      <p><b class="t-big num" id="pd-extra">220</b> more deposits than with no offer <span class="soft pd-ex">Example data</span></p>
+      <p class="soft" id="pd-next">The next 100 rewards add 1 deposit. Spread evenly over the three groups, 2,000 rewards would add 153.</p>
+    </div>
+  </div>
+  <ul class="pd-groups" id="pd-groups">
+    <li><div><h3>Undecided</h3><p>The offer changes the most here</p></div><div class="pd-dots" aria-hidden="true"></div><p class="num"><b>+15 points</b> <span>1,000 rewards</span></p></li>
+    <li><div><h3>Occasional</h3><p>Some effect</p></div><div class="pd-dots" aria-hidden="true"></div><p class="num"><b>+7 points</b> <span>1,000 rewards</span></p></li>
+    <li><div><h3>Loyal regular</h3><p>Deposits anyway</p></div><div class="pd-dots" aria-hidden="true"></div><p class="num"><b>+1 point</b> <span>No rewards</span></p></li>
+    <li class="never"><div><h3>On a break or self&#8209;excluded</h3><p>Left out for player safety</p></div><div class="pd-dots" aria-hidden="true"></div><p><b>Never included</b></p></li>
+  </ul>
+  <p class="pd-dot-key note js-only"><span><i class="paid"></i>Gets a reward, does the same as before</span><span><i class="won"></i>Deposits because of it</span><span><i></i>No reward</span></p>
+  <p class="note soft">Example data with 1,000 players in each group. <span class="js-only">One dot is 10 players.</span> Models that estimate the effect for each player are in development.</p>
+</section>
+
+<section class="pd-ask on-tint" id="questions" aria-labelledby="pd-h-ask">
+  <div class="pd-ask-top">
+    <h2 id="pd-h-ask">Three questions the agent works on</h2>
+    <p>The models for the first two are built. The third is in development.</p>
+  </div>
+  <div class="pd-list">
+    <details class="fold" open><summary><span>Who is likely to deposit again?</span> <small>Built</small></summary>
+      <div class="pd-q">
+        <div><p>Estimates the chance of another deposit in the next days. It helps to choose the moment, and to leave alone the players who need no offer.</p>
+          <dl><div><dt>Uses</dt><dd>Deposits, visits, balance</dd></div><div><dt>Next step</dt><dd>Choose the moment for an offer</dd></div><div><dt>Checked by</dt><dd>Deposits made</dd></div></dl></div>
+        <div><p class="label">Chance of a deposit in 7 days</p><ul class="pd-mini"><li><span>Returned twice</span><b class="num">58%</b><i style="--w:58%"></i></li><li><span>Returned once</span><b class="num">31%</b><i style="--w:31%"></i></li><li><span>Did not return</span><b class="num">9%</b><i style="--w:9%"></i></li></ul><p class="example soft">Example data</p></div>
+      </div></details>
+    <details class="fold"><summary><span>What will this player be worth?</span> <small>Built</small></summary>
+      <div class="pd-q">
+        <div><p>Estimates long-term value from the first two weeks. Marketing sees which channels bring good players without waiting for months.</p>
+          <dl><div><dt>Uses</dt><dd>First 14 days, source</dd></div><div><dt>Next step</dt><dd>Move the acquisition budget</dd></div><div><dt>Checked by</dt><dd>Revenue as it arrives</dd></div></dl></div>
+        <div><p class="label">Predicted 12-month value by source</p><ul class="pd-mini"><li><span>Affiliate A</span><b class="num">$148</b><i style="--w:74%"></i></li><li><span>Search ads</span><b class="num">$96</b><i style="--w:48%"></i></li><li><span>Affiliate B</span><b class="num">$41</b><i style="--w:20.5%"></i></li></ul><p class="example soft">Example data</p></div>
+      </div></details>
+    <details class="fold"><summary><span>Whose behaviour does a bonus change?</span> <small>In development</small></summary>
+      <div class="pd-q">
+        <div><p>Learns from test and control groups which players react to an offer, and which would have done the same without it.</p>
+          <dl><div><dt>Uses</dt><dd>Finished experiments</dd></div><div><dt>Next step</dt><dd>Pay only where it matters</dd></div><div><dt>Checked by</dt><dd>A new control group</dd></div></dl></div>
+        <div><p class="label">Change caused by the offer</p><ul class="pd-mini"><li><span>Group A</span><b class="num">+9 points</b><i style="--w:90%"></i></li><li><span>Group B</span><b class="num">+2 points</b><i style="--w:20%"></i></li><li><span>Group C</span><b class="num">0 points</b><i style="--w:0%"></i></li></ul><p class="example soft">Example data</p></div>
+      </div></details>
+  </div>
+</section>
+
+<section class="pd-build on-ink" id="training" aria-labelledby="pd-h-build">
+  <div class="pd-build-top">
+    <p class="lede">A model reaches players only after it has been compared with real outcomes and approved by a named person.</p>
+    <h2 id="pd-h-build">How a model is built for you</h2>
+  </div>
+  <p class="pd-cal">Example data: one year of history, and where each stage uses it</p>
+  <p class="pd-months" aria-hidden="true"><span>January</span><span>April</span><span>July</span><span>October</span></p>
+  <ol class="pd-stages">
+    <li><div class="pd-track" aria-hidden="true"><i class="pale" style="--from:0;--to:5.2"></i><i class="pale" style="--from:5.7;--to:10"></i></div>
+      <h3>Check the data</h3><p>We look for gaps, duplicates and periods when something else changed. If the data cannot support a model, we say so here.</p><p class="soft">Example: 96.2% of players have full records. 2 weeks are left out because tracking had a gap.</p></li>
+    <li><div class="pd-track" aria-hidden="true"><i class="mid" style="--from:0;--to:5.2"></i><i class="mid" style="--from:5.7;--to:9"></i></div>
+      <h3>Train</h3><p>The model learns from an older period. A newer one is kept aside.</p><p class="soft">Example: it learns from January to September, with about 300 signals per player.</p></li>
+    <li><div class="pd-track" aria-hidden="true"><i class="mid" style="--from:9;--to:10"></i></div>
+      <h3>Quality report</h3><p>It is tested on the period it has not seen. Your team reads how good it is, where it is weak and what a simple rule would have achieved.</p><p class="soft">Example, not a measured result: 0.74 for the model in October, 0.62 for a simple rule. 0.5 is chance (ROC-AUC). Weakest for players with under 3 visits.</p></li>
+    <li><div class="pd-track" aria-hidden="true"><i class="hollow" style="--from:10;--to:10.5"></i></div>
+      <h3>Shadow mode</h3><p>The model decides on live traffic, but no player is affected. We compare each estimate with what really happened.</p><p class="soft">Example: 2 weeks, 0 offers sent, 100% of estimates checked.</p></li>
+    <li><div class="pd-track" aria-hidden="true"><i class="full" style="--from:10.5;--to:12"></i></div>
+      <h3>You switch it on</h3><p>A named person approves it. The previous version stays ready, so going back takes one step.</p><p class="soft">Example: the Head of CRM approves it. The quality check continues every day.</p></li>
+  </ol>
+</section>
+
+<section class="pd-rank on-white" aria-labelledby="pd-h-rank">
+  <div class="pd-rank-words">
+    <h2 id="pd-h-rank"><span class="pd-077 num">0.77</span> How well we rank players by value today</h2>
+    <p>Rank correlation between predicted and actual player value, measured on day 14 at one live operator. A perfect order is 1, and chance is 0.</p>
+    <p>It shows that the model puts players in a useful order. It does not show what an offer changes.</p>
+    <a class="quiet" href="proof.html#method">See how we measure</a>
+  </div>
+  <div class="pd-rank-pic">
+    <fieldset class="seg js-only" id="pd-order"><legend class="label">What the order looks like</legend><div class="seg-row">
+      <label><input type="radio" name="pd-order" value="chance"><span>Chance, 0</span></label>
+      <label><input type="radio" name="pd-order" value="ours" checked><span>Ours, 0.77</span></label>
+      <label><input type="radio" name="pd-order" value="perfect"><span>Perfect, 1</span></label></div></fieldset>
+    <p class="pd-slope-key js-only"><span>Predicted order</span><span>Actual order</span></p>
+    <div class="pd-slope js-only"><svg id="pd-slope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <p class="note soft js-only">One line is one player. A drawing with 48 made-up players, to show what the number means.</p>
+  </div>
+</section>
+
+<section class="closing on-cobalt" aria-labelledby="pd-h-end">
+  <h2 id="pd-h-end">Bring the question that matters most.</h2>
+  <div><p>Bring it to a 30-minute review. We will tell you whether your data can answer it.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="experiments.html">See how a test works</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html" aria-current="page">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/predictions.js?v=1c339534" defer></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lootboxes with listed contents and chances</title>
+<meta name="claude:search" content="What the lootboxes mechanic is, who it is for, a playable example with example data, where it appears on the site, what to test first and which metric decides.">
+<meta name="description" content="A hundred boxes, open first and closed after. Look inside, shuffle, open one, and see why a varied reward can cost the same as a fixed one.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E6EBFF">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/mechanic.css?v=07e112f3">
+</head>
+<body class="page-mechanic-lootboxes">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="tint">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html" aria-current="true">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- Written by src/mechanics.mjs. Change src/mechanics-data.mjs, not this file. -->
+<svg class="md-sprite" aria-hidden="true"><symbol id="md-g-slots" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1f3dff" d="M0 0h160v120H0z"/><path fill="#fff" d="M8-6h44v132H8zM58-6h44v132H58zM108-6h44v132h-44z"/><circle cx="30" cy="60" r="15" fill="#1f3dff"/><path d="M80 42l16 18-16 18-16-18z" fill="#0a0f2c"/><path d="M115 48h30v9h-30zM115 63h30v9h-30z" fill="#1f3dff"/><path d="M80-14l16 18-16 18-16-18zM80 98l16 18-16 18-16-18zM15-6h30v9H15zM15 9h30v9H15zM15 104h30v9H15zM15 119h30v9H15z" fill="#c3ccff"/><circle cx="130" cy="6" r="15" fill="#c3ccff"/><circle cx="130" cy="114" r="15" fill="#c3ccff"/></symbol><symbol id="md-g-roulette" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#232c63" d="M0 0h160v120H0z"/><circle cx="80" cy="112" r="72" fill="none" stroke="#fff" stroke-width="32"/><circle cx="80" cy="112" r="72" fill="none" stroke="#5067ff" stroke-width="32" stroke-dasharray="25.13 25.13" transform="rotate(-90 80 112)"/><circle cx="80" cy="112" r="48" fill="#0a0f2c"/><circle cx="80" cy="112" r="14" fill="#8f9eff"/><circle cx="108" cy="73" r="6" fill="#fff"/></symbol><symbol id="md-g-crash" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#c3ccff" d="M0 0h160v120H0z"/><path fill="#1f3dff" d="M0 120V108C52 106 96 88 122 30V120Z"/><path fill="none" stroke="#0a0f2c" stroke-width="5" d="M0 106C52 104 96 86 122 28"/><circle cx="122" cy="28" r="8" fill="#0a0f2c"/><path stroke="#fff" stroke-width="2" d="M0 30h160M0 60h160M0 90h160" opacity=".7"/></symbol><symbol id="md-g-blackjack" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#b8c3ff" d="M0 0h160v120H0z"/><rect x="24" y="22" width="66" height="96" rx="7" fill="#0a0f2c" transform="rotate(-9 60 80)"/><circle cx="54" cy="66" r="13" fill="#8f9eff"/><g transform="rotate(8 100 80)"><rect x="70" y="18" width="68" height="104" rx="7" fill="#1f3dff"/><path fill="#fff" d="M104 40c5 12 22 19 22 32a11 11 0 0 1-19 8c0 7 2 11 6 14H95c4-3 6-7 6-14a11 11 0 0 1-19-8c0-13 17-20 22-32z"/></g></symbol><symbol id="md-g-bingo" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#5067ff" d="M0 0h160v120H0z"/><path stroke="#fff" stroke-width="23" stroke-linecap="round" d="M20 15h0m60 0h0m30 0h0m30 0h0M50 45h0m90 0h0M20 75h0m30 0h0m60 0h0M20 105h0m30 0h0m30 0h0m30 0h0m30 0h0"/><path stroke="#0a0f2c" stroke-width="23" stroke-linecap="round" d="M50 15h0M20 45h0m60 0h0m30 0h0M80 75h0m60 0h0"/></symbol><symbol id="md-g-football" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#8f9eff" d="M0 0h160v120H0z"/><path fill="none" stroke="#fff" stroke-width="4" d="M80 0v120M160 26h-34v68h34M0 26h34v68H0"/><circle cx="80" cy="60" r="33" fill="none" stroke="#fff" stroke-width="4"/><circle cx="96" cy="50" r="15" fill="#0a0f2c"/><path fill="#fff" d="M96 43l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z"/></symbol><symbol id="md-g-baccarat" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1731d6" d="M0 0h160v120H0z"/><g stroke-width="7" stroke-dasharray="11 9"><circle cx="52" cy="78" r="31" fill="#8f9eff" stroke="#fff"/><circle cx="108" cy="78" r="31" fill="#fff" stroke="#0a0f2c"/><circle cx="80" cy="36" r="31" fill="#0a0f2c" stroke="#c3ccff"/></g></symbol><symbol id="md-g-live" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#0a0f2c" d="M0 0h160v120H0z"/><path fill="#5067ff" d="M0 82c50 14 110 14 160 0v38H0z"/><circle cx="80" cy="36" r="17" fill="#fff"/><path fill="#fff" d="M46 91c0-24 13-35 34-35s34 11 34 35c-22 5-46 5-68 0z"/><path fill="#1f3dff" d="M71 63l9 5 9-5v11l-9-5-9 5z"/><path fill="#c3ccff" d="M20 97l20 4-3 16-20-4zM121 101l20-4 3 16-20 4z"/></symbol></svg>
+<section class="md-open md-lootboxes on-tint" data-play="lootboxes" aria-labelledby="md-h1">
+  <div class="md-side"><div class="md-words">
+    <h1 id="md-h1">Lootboxes</h1>
+    <p class="lede">A box with a reward from a known pool. The player reads the contents and the chances before opening.</p>
+    <p class="md-for"><b>Built</b>, ready for its first live launch. For players who finished a mission.</p>
+  </div>
+    <div class="md-bar">
+      <h2 class="md-title">You earned a box</h2><p class="md-now t-mid" id="md-now"><span class="js-only">Look at all 100 boxes first, then close them.</span><span class="no-js-only">All 100 boxes are open here. The player gets one, closed and shuffled.</span></p>
+      <div class="actions"><button class="button solid js-only" type="button" id="md-go">Close and shuffle</button></div>
+    </div>
+  </div>
+  <div class="md-boxes">
+    <ul class="md-inside" id="md-inside">
+      <li data-k="0"><b>5 spins</b> <span>45 of 100</span></li><li data-k="1"><b>$2</b> <span>35 of 100</span></li><li data-k="2"><b>10 spins</b> <span>15 of 100</span></li><li data-k="3"><b>$5</b> <span>5 of 100</span></li>
+    </ul>
+    <p class="md-terms">Example data. Boxes are earned or exchanged for gems, never sold for money.</p>
+    <div class="md-wall" id="md-wall" role="group" aria-label="One hundred boxes"><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 1"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 2"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 3"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 4"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 5"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 6"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 7"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 8"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 9"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 10"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 11"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 12"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 13"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 14"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 15"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 16"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 17"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 18"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 19"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 20"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 21"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 22"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 23"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 24"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 25"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 26"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 27"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 28"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 29"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 30"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 31"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 32"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 33"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 34"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 35"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 36"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 37"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 38"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 39"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 40"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 41"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 42"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 43"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 44"><i></i></button><button type="button" tabindex="-1" disabled data-k="0" aria-label="Box 45"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 46"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 47"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 48"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 49"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 50"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 51"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 52"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 53"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 54"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 55"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 56"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 57"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 58"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 59"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 60"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 61"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 62"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 63"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 64"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 65"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 66"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 67"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 68"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 69"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 70"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 71"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 72"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 73"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 74"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 75"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 76"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 77"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 78"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 79"><i></i></button><button type="button" tabindex="-1" disabled data-k="1" aria-label="Box 80"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 81"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 82"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 83"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 84"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 85"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 86"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 87"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 88"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 89"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 90"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 91"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 92"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 93"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 94"><i></i></button><button type="button" tabindex="-1" disabled data-k="2" aria-label="Box 95"><i></i></button><button type="button" tabindex="-1" disabled data-k="3" aria-label="Box 96"><i></i></button><button type="button" tabindex="-1" disabled data-k="3" aria-label="Box 97"><i></i></button><button type="button" tabindex="-1" disabled data-k="3" aria-label="Box 98"><i></i></button><button type="button" tabindex="-1" disabled data-k="3" aria-label="Box 99"><i></i></button><button type="button" tabindex="-1" disabled data-k="3" aria-label="Box 100"><i></i></button></div>
+  </div>
+</section>
+
+<section class="md-view md-right on-white" aria-labelledby="md-v">
+  <div class="md-view-words">
+    <h2 id="md-v">The contents are listed before it opens.</h2>
+    <div class="md-place">
+      <fieldset class="seg js-only" id="md-place"><legend class="label">Where it appears</legend><div class="seg-row"><label><input type="radio" name="md-place" value="window" checked><span>Window</span></label><label><input type="radio" name="md-place" value="block"><span>Block</span></label><label><input type="radio" name="md-place" value="page"><span>Page</span></label></div></fieldset>
+      <p data-place="window" class="on"><b class="no-js-only">Window. </b>Opens right after the mission, with the contents and the chances. A good first place.</p>
+      <p data-place="block"><b class="no-js-only">Block. </b>The box waits among the games until the player opens it.</p>
+      <p data-place="page"><b class="no-js-only">Page. </b>Room for the full list of contents. The player leaves the lobby to read it.</p>
+      <p class="md-ex">Example screens. <a class="quiet" href="preview.html">See it on your site</a></p>
+    </div>
+  </div>
+  <figure class="md-before"><div class="md-screen" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-was"><b>Mission finished</b><span>5 spins, as last time.</span></div>
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+    </div><figcaption><b>Without it</b> Each finished task ends with the same reward.</figcaption></figure>
+  <figure class="md-after"><div class="md-screen with" id="md-screen" data-place="window" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+      <div class="md-offer"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M5 42.5V32C5 19 15 9 28 9H72C85 9 95 19 95 32V42.5C95 44 94 45 92.5 45H66.5C65 45 64 44 64 42.5V39C64 36.2 61.8 34 59 34H41C38.2 34 36 36.2 36 39V42.5C36 44 35 45 33.5 45H7.5C6 45 5 44 5 42.5ZM7.5 50H33.5C35 50 36 51 36 52.5V60C36 65 40 69 45 69H55C60 69 64 65 64 60V52.5C64 51 65 50 66.5 50H92.5C94 50 95 51 95 52.5V86C95 88.8 92.8 91 90 91H10C7.2 91 5 88.8 5 86V52.5C5 51 6 50 7.5 50ZM44 39H56C57.7 39 59 40.3 59 42V59C59 61.8 56.8 64 54 64H46C43.2 64 41 61.8 41 59V42C41 40.3 42.3 39 44 39ZM46.6 50a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/></svg><div><b>You earned a box</b><span>Contents and chances are listed inside.</span></div><em>Look inside</em></div>
+    </div><figcaption><b>With it</b> The reward changes from box to box, while the average cost stays fixed.</figcaption></figure>
+</section>
+
+<section class="band md-rule md-equal on-cobalt" aria-labelledby="md-r">
+  <div class="md-head"><h2 id="md-r">A hundred boxes cost $170. So do a hundred fixed rewards of $1.70.</h2><p>The reward varies and the average cost does not. A box is earned with a mission or exchanged for gems. It is never sold for money.</p></div>
+  <div class="md-bars">
+    <h3>100 boxes</h3>
+    <ol><li style="--w:45"><b class="num">$45</b><span>45 with 5 spins</span></li><li style="--w:70"><b class="num">$70</b><span>35 with $2</span></li><li style="--w:30"><b class="num">$30</b><span>15 with 10 spins</span></li><li style="--w:25"><b class="num">$25</b><span>5 with $5</span></li></ol>
+    <h3>100 fixed rewards</h3>
+    <ol><li style="--w:170"><b class="num">$170</b><span>100 at $1.70</span></li></ol>
+  </div>
+  <p class="md-terms">Example data. A free spin costs the casino $0.20 here, so 5 spins cost $1.00.</p>
+</section>
+
+<section class="band md-test md-t-side on-ink" aria-labelledby="md-t">
+  <div class="md-head"><h2 id="md-t">Test a box against a fixed reward of equal cost.</h2>
+    <p>12,400 players, split at random. Two groups finish the same mission for a different reward. The control group is not offered the mission. Players on a break or self-exclusion are left out before the split.</p></div>
+  <div class="md-groups" id="md-groups" data-key="lootboxes" data-split="45,45,10" data-players="12400" data-pair>
+    <div class="md-stage js-only"><canvas class="dots" id="md-test-dots" aria-hidden="true"></canvas></div>
+    <ol><li><b>A box</b><span class="num">5,580 players</span></li><li><b>A fixed reward of equal cost</b><span class="num">5,580 players</span></li><li style="--r:0.222"><b>Not offered the mission</b><span class="num">1,240 players</span><span>Control group</span></li></ol>
+    <p class="md-terms">Example data. <span class="js-only" id="md-unit"></span></p>
+  </div>
+  <dl class="md-decide">
+    <div><dt>Decides</dt><dd>Net revenue per player after rewards, compared with the control group</dd></div>
+    <div><dt>Also watched</dt><dd>Missions completed per player. <span class="md-event">Your data receives lootbox_<wbr>opened.</span></dd></div>
+    <div><dt>Main risk</dt><dd>The surprise adds nothing. If both rewards earn the same, the fixed one is easier to explain.</dd></div>
+    <div><dt>Stops at</dt><dd>A player-safety rule, the budget cap or the agreed revenue limit. <a class="quiet" href="experiments.html">See how a test runs</a></dd></div>
+  </dl>
+</section>
+
+<nav class="md-near" aria-label="Other mechanics">
+  <a class="md-next on-cobalt" href="mechanic-tournaments.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M27 5H73C75.7 5 78 7.3 78 10V12H91C93.7 12 96 14.3 96 17V25C96 38 87 47 74 49C70 55.5 64 60 57 62V74H68C70.7 74 73 76.3 73 79V80H77C79.7 80 82 82.3 82 85V90C82 92.7 79.7 95 77 95H23C20.3 95 18 92.7 18 90V85C18 82.3 20.3 80 23 80H27V79C27 76.3 29.3 74 32 74H43V62C36 60 30 55.5 26 49C13 47 4 38 4 25V17C4 14.3 6.3 12 9 12H22V10C22 7.3 24.3 5 27 5ZM78 22H84.5C85.5 22 86 22.5 86 23.5V25C86 31 82.5 35.5 77 37.5C77.7 35 78 32.5 78 30ZM22 22H15.5C14.5 22 14 22.5 14 23.5V25C14 31 17.5 35.5 23 37.5C22.3 35 22 32.5 22 30ZM48.89 16.77A1.2 1.2 0 0 1 51.11 16.77L53.6 22.96A1.2 1.2 0 0 0 54.63 23.71L61.28 24.16A1.2 1.2 0 0 1 61.97 26.28L56.86 30.56A1.2 1.2 0 0 0 56.46 31.77L58.09 38.24A1.2 1.2 0 0 1 56.29 39.55L50.64 36A1.2 1.2 0 0 0 49.36 36L43.71 39.55A1.2 1.2 0 0 1 41.91 38.24L43.54 31.77A1.2 1.2 0 0 0 43.14 30.56L38.03 26.28A1.2 1.2 0 0 1 38.72 24.16L45.37 23.71A1.2 1.2 0 0 0 46.4 22.96Z"/></svg><span>Previous mechanic</span><b>Tournaments</b></a>
+  <a class="md-next on-tint" href="mechanic-banners.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M4 17A5 5 0 0 1 9 12L91 12A5 5 0 0 1 96 17L96 68.96A2.5 2.5 0 0 1 91.73 70.73L60.12 39.12A3 3 0 0 0 55 41.24L55 77.5A2.5 2.5 0 0 1 52.5 80L9 80A5 5 0 0 1 4 75ZM15 28.5A2.5 2.5 0 0 1 17.5 26L40.5 26A2.5 2.5 0 0 1 43 28.5L43 31.5A2.5 2.5 0 0 1 40.5 34L17.5 34A2.5 2.5 0 0 1 15 31.5ZM15 43.5A2.5 2.5 0 0 1 17.5 41L32.5 41A2.5 2.5 0 0 1 35 43.5L35 46.5A2.5 2.5 0 0 1 32.5 49L17.5 49A2.5 2.5 0 0 1 15 46.5ZM60.5 53.83A3 3 0 0 1 65.62 51.7L91.22 77.23A3 3 0 0 1 89.26 82.35L77.79 82.96A2.5 2.5 0 0 0 76.38 83.49L65.36 92.17A3 3 0 0 1 60.5 89.82Z"/></svg><span>Next mechanic</span><b>Smart banners</b></a>
+  <p><a class="quiet" href="mechanics.html">All twelve mechanics</a></p>
+</nav>
+
+<section class="closing on-cobalt" aria-labelledby="md-end">
+  <h2 id="md-end">List what is in the box. We will test it against a plain reward.</h2>
+  <div><p>In 30 minutes we go through the contents, the chances and the cost of one box. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="studio.html">Try the agent</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/dots.js?v=4782d991" defer></script>
+<script src="assets/mech-art.js?v=3375fd43" defer></script>
+<script src="assets/mechanic.js?v=9a5ccad8" defer></script>
+</body>
+</html>

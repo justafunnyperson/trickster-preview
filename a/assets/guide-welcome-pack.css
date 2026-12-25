@@ -1,0 +1,165 @@
+/* Welcome pack guide. Prefix gw- . A long read: one column of text at a comfortable width, broken by three large pictures. */
+
+/* 1 Opening: one hundred players */
+.gw-open { min-height: max(100svh, 46rem); padding: clamp(5.8rem, 7.3vw, 11rem) 0 0; display: grid; grid-template-columns: 1fr; align-content: space-between; row-gap: clamp(18px, 1.5vw, 44px); overflow: clip; }
+.gw-open h1 { padding: 0 var(--pad); max-width: calc(9.6em + var(--pad) * 2); }
+.gw-open-words { padding: 0 var(--pad); display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1.25rem var(--gutter); align-items: center; }
+.gw-hundred { --d: 5vw; position: relative; }
+.gw-read { position: absolute; right: var(--pad); top: 0; bottom: calc(var(--d) * 5 + .9rem); display: flex; flex-direction: column; justify-content: flex-end; text-align: right; font-size: 1.0625rem; line-height: 1.3; }
+.gw-keys { display: grid; grid-template-columns: calc(var(--d) * 5) calc(var(--d) * 5) 1fr; align-items: start; padding-bottom: .9rem; font-size: 1.0625rem; line-height: 1.3; }
+.gw-keys li { padding-right: 1.5rem; } .gw-keys .a { padding-left: var(--pad); }
+.gw-keys .n { padding-right: var(--pad); }
+.gw-keys b { display: block; font: 600 clamp(2rem, 3.4vw, 6rem)/1 var(--display); letter-spacing: -.04em; }
+.gw-keys .p b { color: var(--cobalt); }
+.gw-dots { display: grid; grid-template-rows: repeat(5, var(--d)); grid-auto-flow: column; grid-auto-columns: var(--d); padding-bottom: 2px; }
+.gw-dots i { margin: 7%; border-radius: 50%; border: 2px solid #97a4f5; }
+.gw-dots .a { border: 0; background: #bcc7ff; }
+.gw-dots .p { border: 0; background: var(--cobalt); margin: 2%; animation: gw-in .6s .35s var(--ease) backwards; }
+@keyframes gw-in { from { transform: scale(.2); opacity: 0; } }
+
+/* 2 Problem */
+.gw-problem { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1.15fr 1fr; column-gap: var(--gutter); }
+.gw-talk p:not(.example) { font: 500 clamp(1.75rem, 3.1vw, 5.6rem)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.gw-talk span { display: block; margin-bottom: .5rem; font: 500 1.0625rem/1.3 var(--text); letter-spacing: 0; color: var(--soft); }
+.gw-q { color: var(--soft); }
+.gw-a { margin-top: clamp(28px, 3vw, 70px); }
+.gw-talk .example { margin-top: 1.5rem; }
+.gw-text h2 { font-size: clamp(2.25rem, 3.4vw, 6rem); margin-bottom: 1.75rem; }
+.gw-text p { font-size: 1.1875rem; line-height: 1.55; max-width: 36rem; }
+.gw-text p + p { margin-top: 1.1rem; }
+
+/* 3 Plan */
+.gw-plan { padding: var(--gap) 0; }
+.gw-plan-top { padding: 0 var(--pad); display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem var(--gutter); align-items: end; }
+.gw-plan h2 { max-width: 9em; }
+.gw-plan h3 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: .6rem; }
+.gw-fields { margin: clamp(40px, 4.4vw, 100px) 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5vw; row-gap: .75rem; }
+/* 50 columns and 20 rows in each half: 1,000 dots, 10 players each */
+.gw-fields > div { --c: calc(48.75vw / 50); display: flex; flex-direction: column-reverse; gap: .9rem; }
+.gw-fields > div::after { content: ""; height: calc(var(--c) * 20); background: radial-gradient(circle, var(--dot) 36%, transparent 40%) 0 0 / var(--c) var(--c); }
+.gw-with { --dot: var(--cobalt); } .gw-without { --dot: var(--coral); }
+.gw-fields p { font-size: 1.125rem; }
+.gw-fields b { font: 600 clamp(1.75rem, 2.9vw, 5rem)/1 var(--display); letter-spacing: -.035em; margin-right: .5rem; }
+.gw-with p, .gw-fields figcaption { padding-left: var(--pad); }
+.gw-without p { padding-right: var(--pad); }
+.gw-plan-text { padding: clamp(40px, 4vw, 90px) var(--pad) 0; display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 2rem clamp(32px, 4vw, 100px); }
+
+/* 4 Break-even */
+.gw-calc { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1fr 1.45fr; grid-template-rows: auto 1fr; gap: clamp(28px, 3vw, 70px) var(--gutter); scroll-margin-top: 0; }
+.gw-calc-words h2 { max-width: 7em; }
+.gw-calc-words .lede { margin-top: 1rem; }
+.gw-answer { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: space-between; margin-right: calc(var(--pad) * -1); }
+.gw-answer-line { font: 500 clamp(1.375rem, 1.85vw, 3rem)/1.2 var(--display); letter-spacing: -.02em; }
+.gw-pct { font: 600 clamp(5.5rem, 18.5vw, 33rem)/.86 var(--display); letter-spacing: -.06em; margin-left: -.04em; white-space: nowrap; }
+.gw-pct.long { letter-spacing: -.025em; font-size: clamp(5rem, 15.9vw, 28rem); line-height: .97; }
+.gw-bar { position: relative; height: clamp(5rem, 9vw, 16rem); margin-top: 1.5rem; overflow: hidden; }
+.gw-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: 0 0; }
+.gw-usual { background: rgb(255 255 255 / .34); transform: scaleX(.8); }
+.gw-more { background: var(--white); transform: translateX(80%) scaleX(.048); }
+.gw-bar-key { display: flex; justify-content: space-between; gap: 1.5rem; padding: .8rem var(--pad) 0 0; font-size: 1.0625rem; }
+.gw-bar-key b { display: block; font: 600 1.625rem/1.1 var(--display); letter-spacing: -.02em; }
+.gw-bar-key span:last-child { text-align: right; }
+.gw-set { align-self: end; display: grid; gap: 1rem; }
+.gw-set .range { margin-top: .35rem; }
+.gw-formula { margin-top: .75rem; font-size: 1.0625rem; line-height: 1.45; color: var(--soft); }
+.gw-formula .num { margin: .3rem 0 .6rem; font: 600 1.625rem/1.2 var(--display); letter-spacing: -.02em; color: var(--fg); }
+
+/* 5 Result. The scale runs from 0 to 30% of players across the whole screen */
+.gw-result { padding: var(--gap) 0; overflow: clip; }
+.gw-result-top { padding: 0 var(--pad); display: grid; grid-template-columns: 1.75fr 1fr; gap: 1rem var(--gutter); align-items: end; }
+.gw-result h2 { max-width: 9.5em; }
+.gw-result-top .example { display: block; }
+.gw-chart { --u: calc(100vw / 30); margin: clamp(36px, 4vw, 90px) 0 0; position: relative; }
+.gw-row { position: relative; height: clamp(6rem, 11.4vw, 21rem); display: flex; align-items: center; }
+.gw-row + .gw-row { margin-top: 6px; }
+.gw-row i { position: absolute; inset: 0 auto 0 0; transform-origin: 0 0; transition: transform .7s var(--ease); }
+.gw-r1 i { width: calc(var(--u) * 28); background: var(--cobalt); } .gw-r2 i { width: calc(var(--u) * 25); background: var(--coral); }
+.gw-chart.wait i { transform: scaleX(.86); }
+.gw-row p { position: relative; padding-left: var(--pad); font-size: 1.1875rem; font-weight: 500; }
+.gw-row b { font: 600 clamp(4rem, 9vw, 16rem)/1 var(--display); letter-spacing: -.055em; margin-right: .6rem; }
+.gw-r1 p { color: var(--white); } .gw-r2 p { color: var(--ink); }
+/* likely range: 25 + 1.8 to 25 + 4.2 */
+.gw-likely { position: relative; height: 1.75rem; margin-top: .9rem; }
+.gw-likely i { position: absolute; left: calc(var(--u) * 26.8); width: calc(var(--u) * 2.4); top: 0; bottom: 0; border: solid var(--ink); border-width: 0 4px; }
+.gw-likely i::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--ink); }
+.gw-likely::before { content: ""; position: absolute; left: calc(var(--u) * 25); top: calc(-.9rem - clamp(6rem, 11.4vw, 21rem)); bottom: 0; border-left: 2px solid var(--ink); }
+.gw-chart figcaption { padding: .6rem var(--pad) 0; text-align: right; font-size: 1.0625rem; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.gw-result-text { padding: clamp(36px, 4vw, 90px) var(--pad) 0; display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem var(--gutter); }
+.gw-result-text .t-mid { font-size: clamp(1.625rem, 2.9vw, 5rem); line-height: 1.1; letter-spacing: -.03em; }
+
+/* 6 Money */
+.gw-money { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 4.6vw, 110px) var(--gutter); }
+.gw-money h2 { grid-column: 1 / -1; max-width: 13.5em; font-size: clamp(2.35rem, 5.6vw, 9.5rem); }
+.gw-sum p:not(.example) { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--line); }
+.gw-sum b { display: block; font: 600 clamp(2.5rem, 4.2vw, 7.5rem)/1 var(--display); letter-spacing: -.045em; margin-bottom: .3rem; }
+.gw-sum p:first-child { padding-top: 0; }
+.gw-sum .gw-each.gw-each { border: 0; border-top: 3px solid var(--ink); margin-top: -1px; padding-bottom: 0; }
+.gw-sum .example { margin-top: .5rem; }
+.gw-each b { font-size: clamp(5.5rem, 13.5vw, 24rem); line-height: .9; color: var(--cobalt); margin-left: -.03em; }
+.gw-ends h3 { margin-bottom: .75rem; }
+.gw-ends b { font-weight: 600; }
+.gw-ends dl { margin-top: 1.25rem; }
+.gw-ends dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.25rem; align-items: baseline; padding: .95rem 0; }
+.gw-ends dt { font: 600 clamp(1.5rem, 2vw, 3.4rem)/1.05 var(--display); letter-spacing: -.03em; }
+.gw-real { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 1.0625rem; }
+.gw-real a { font-weight: 500; text-underline-offset: .25em; }
+
+/* 7 Checks */
+.gw-checks { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1fr 1.35fr; column-gap: var(--gutter); }
+.gw-checks-head { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.gw-checks h2 { font-size: clamp(2.25rem, 4vw, 7rem); }
+.gw-count { min-height: 1em; }
+.gw-count b { display: block; font: 600 clamp(4rem, 9vw, 16rem)/.9 var(--display); letter-spacing: -.055em; margin-left: -.04em; white-space: nowrap; }
+.gw-count span { display: block; min-height: 3em; margin-top: .75rem; }
+.gw-list .check { align-items: center; padding: clamp(12px, 1.35vw, 34px) 0; grid-template-columns: 2.25rem 1fr; border-bottom: 1px solid var(--line); font: 500 clamp(1.375rem, 2.3vw, 4.2rem)/1.15 var(--display); letter-spacing: -.025em; }
+.gw-list .check:first-child { padding-top: 0; } .gw-list .check:last-child { border: 0; padding-bottom: 0; }
+html:not(.js) .gw-list input { display: none; } html:not(.js) .gw-list .check { grid-template-columns: 1fr; }
+
+/* 8 Questions */
+.gw-questions { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem var(--gutter); }
+.gw-questions h2 { font-size: clamp(2.25rem, 3.4vw, 6rem); max-width: 6em; }
+.gw-questions .fold:first-child summary { padding-top: .2rem; }
+
+@media (max-width: 1000px) {
+  .gw-plan-text { grid-template-columns: 1fr 1fr; }
+  .gw-calc { grid-template-columns: 1fr 1.2fr; }
+}
+@media (max-width: 800px) {
+  .gw-open { min-height: 0; row-gap: 1.4rem; padding-top: 5.6rem; align-content: start; }
+  .gw-open-words { grid-template-columns: 1fr; }
+  .gw-hundred { --d: 10vw; margin-top: .5rem; }
+  .gw-keys { grid-template-columns: 1fr; padding: 0 var(--pad) 1rem; gap: .3rem; }
+  .gw-keys li, .gw-keys .a, .gw-keys .n { padding: 0; display: grid; grid-template-columns: 2.9rem 1fr; align-items: baseline; }
+  .gw-keys b { font-size: 1.75rem; } .gw-keys li { font-size: 1rem; }
+  .gw-dots { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: repeat(10, var(--d)); grid-auto-rows: var(--d); }
+  .gw-read { position: static; display: block; text-align: left; padding: 0 var(--pad) .7rem; }
+
+  .gw-problem, .gw-plan-top, .gw-plan-text, .gw-result-top, .gw-result-text, .gw-money, .gw-checks, .gw-questions { grid-template-columns: 1fr; }
+  .gw-problem { row-gap: 3rem; }
+  .gw-text p { font-size: 1.125rem; }
+  .gw-fields { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .gw-fields > div { --c: 2vw; flex-direction: column; gap: .5rem; }
+  .gw-fields > div::after { height: calc(var(--c) * 20); }
+  .gw-without p { padding-left: var(--pad); }
+
+  /* the answer stays on screen while the three numbers are set */
+  .gw-calc { display: block; padding-bottom: calc(var(--gap) * .8); }
+  .gw-answer { position: sticky; top: 0; z-index: 2; margin: 1.5rem calc(var(--pad) * -1) 0; padding: .8rem var(--pad) .9rem; background: var(--cobalt); box-shadow: 0 1px 0 var(--line); }
+  .gw-answer-line { font-size: 1.125rem; }
+  .gw-pct { font-size: clamp(4.25rem, 23vw, 9rem); } .gw-pct.long { font-size: clamp(3.9rem, 21vw, 8.2rem); line-height: .942; }
+  .gw-bar { height: 2.5rem; margin: .7rem calc(var(--pad) * -1) 0 calc(var(--pad) * -1); }
+  .gw-bar-key { padding-right: 0; font-size: 1rem; } .gw-bar-key b { font-size: 1.375rem; }
+  .gw-set { margin-top: 1.5rem; }
+
+  .gw-row { height: 6.5rem; } .gw-row b { font-size: 4.25rem; } .gw-row p { font-size: 1.0625rem; }
+  .gw-likely::before { top: calc(-.9rem - 6.5rem); }
+  .gw-likely i { border-width: 0 3px; }
+  .gw-sum .gw-each b { font-size: 34vw; }
+  .gw-ends dl div { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+  .gw-checks { row-gap: 0; display: block; }
+  .gw-checks-head { position: sticky; top: 0; z-index: 2; background: var(--ink); padding: .9rem 0 .6rem; gap: .4rem; margin-bottom: 1rem; }
+  .gw-count { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; }
+  .gw-count b { font-size: 2.5rem; } .gw-count span { margin: 0; min-height: 2.9em; display: flex; align-items: center; font-size: 1rem; line-height: 1.35; }
+  .gw-list .check:first-child { padding-top: 12px; }
+}
+@media (max-width: 360px) { .gw-row b { font-size: 3.5rem; } }

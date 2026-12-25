@@ -8,44 +8,44 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F3DFF">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <script>document.documentElement.className = 'js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/index.css?v=f5cf302d">
 </head>
-<body>
+<body class="page-index">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar" id="bar">
-  <a class="logo" href="#top" aria-label="Trickster, top of the page">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span>
-  </a>
+<header class="bar" id="bar" data-ground="cobalt">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
   <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <div class="menu" id="menu">
     <nav aria-label="Main">
-      <a href="https://justafunnyperson.github.io/trickster-preview/agents">Agents</a>
-      <a href="https://justafunnyperson.github.io/trickster-preview/mechanics">Mechanics</a>
-      <a href="https://justafunnyperson.github.io/trickster-preview/proof">Proof</a>
-      <a href="https://justafunnyperson.github.io/trickster-preview/trust">Trust</a>
-      <a href="https://justafunnyperson.github.io/trickster-preview/pricing">Pricing</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
     </nav>
-    <a class="button small" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
   </div>
 </header>
 
 <main id="main">
-
 <section class="hero" id="top" aria-labelledby="h-hero">
   <canvas class="dots" id="hero-dots" aria-hidden="true"></canvas>
   <div class="hero-words">
     <h1 id="h-hero"><span>Keep more players.</span> <span>Know what paid.</span></h1>
     <p>Trickster is the Agentic Retention Engine for online casinos. AI agents find where players leave, launch a tested promotion once you sign, and count what it earned.</p>
     <div class="actions">
-      <a class="button" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a>
-      <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a>
+      <a class="button" href="book.html">Book a review</a>
+      <a class="quiet" href="studio.html">Try the agent</a>
     </div>
   </div>
   <div class="hero-field" id="hero-field">
@@ -59,8 +59,8 @@
     <p class="count"><b id="n-mission">11,160</b> <span>players get the mission</span></p>
     <div class="answer">
       <div class="mini" aria-hidden="true"><i class="mini-range" id="mini-range"></i><i class="mini-zero"></i><small>Control group</small></div>
-      <p id="answer">The mission is worth <b>+$0.20 to +$1.04</b> more per player. All of that range is above zero, so you can keep it.</p>
-      <p class="note">Example data. <span id="unit"></span> A bigger control group gives a surer answer and costs more reach.</p>
+      <p class="reply"><span class="reply-mark">Example data. </span><span id="answer">The mission is worth <b>+$0.20 to +$1.04</b> more per player. All of that range is above zero, so you can keep it.</span></p>
+      <p class="note"><span class="note-mark">Example data. </span><span id="unit"></span> A bigger control group gives a surer answer and costs more reach.</p>
     </div>
     <p class="count control"><b id="n-control">1,240</b> <span>get no offer</span></p>
   </div>
@@ -82,7 +82,7 @@
 
 <section class="test" aria-labelledby="h-test">
   <h2 id="h-test">Trickster turns a promotion into a fair test.</h2>
-  <div class="stage-wrap" id="stage-wrap">
+  <div class="stage-wrap" id="stage-wrap" data-hold-header>
     <div class="stage" id="stage">
       <canvas class="dots" id="stage-dots" aria-hidden="true"></canvas>
       <div class="tags" id="tags" aria-hidden="true"></div>
@@ -153,7 +153,7 @@
         <span class="tick" style="left:50%">+$0.20</span><span class="tick" style="left:80%">+$1.04</span></div>
     </article>
     <article>
-      <div class="v-text"><h3>Not proven yet</h3><p>A five-day claim to bring back players who went quiet. The range still includes zero, so the Controller agent can say: change it.</p></div>
+      <div class="v-text"><h3>Change <small>not proven yet</small></h3><p>A five-day claim to bring back players who went quiet. The range still includes zero, so you test a new version or wait for more data.</p></div>
       <div class="v-plot" role="img" aria-label="A wide range that crosses the control group line."><svg class="bell open" viewBox="0 0 1000 312" aria-hidden="true"><path class="wide" d="M188.5 283.5h0M201.5 283.5h0M214.5 283.5h0M227.5 283.5h0M240.5 283.5h0M240.5 270.5h0M253.5 283.5h0M253.5 270.5h0M266.5 283.5h0M266.5 270.5h0M279.5 283.5h0M279.5 270.5h0M279.5 257.5h0M292.5 283.5h0M292.5 270.5h0M292.5 257.5h0M305.5 283.5h0M305.5 270.5h0M305.5 257.5h0M305.5 244.5h0M318.5 283.5h0M318.5 270.5h0M318.5 257.5h0M318.5 244.5h0M331.5 283.5h0M331.5 270.5h0M331.5 257.5h0M331.5 244.5h0M331.5 231.5h0M344.5 283.5h0M344.5 270.5h0M344.5 257.5h0M344.5 244.5h0M344.5 231.5h0M344.5 218.5h0M357.5 283.5h0M357.5 270.5h0M357.5 257.5h0M357.5 244.5h0M357.5 231.5h0M357.5 218.5h0M370.5 283.5h0M370.5 270.5h0M370.5 257.5h0M370.5 244.5h0M370.5 231.5h0M370.5 218.5h0M370.5 205.5h0M383.5 283.5h0M383.5 270.5h0M383.5 257.5h0M383.5 244.5h0M383.5 231.5h0M383.5 218.5h0M383.5 205.5h0M383.5 192.5h0M396.5 283.5h0M396.5 270.5h0M396.5 257.5h0M396.5 244.5h0M396.5 231.5h0M396.5 218.5h0M396.5 205.5h0M396.5 192.5h0M409.5 283.5h0M409.5 270.5h0M409.5 257.5h0M409.5 244.5h0M409.5 231.5h0M409.5 218.5h0M409.5 205.5h0M409.5 192.5h0M409.5 179.5h0M422.5 283.5h0M422.5 270.5h0M422.5 257.5h0M422.5 244.5h0M422.5 231.5h0M422.5 218.5h0M422.5 205.5h0M422.5 192.5h0M422.5 179.5h0M435.5 283.5h0M435.5 270.5h0M435.5 257.5h0M435.5 244.5h0M435.5 231.5h0M435.5 218.5h0M435.5 205.5h0M435.5 192.5h0M435.5 179.5h0M435.5 166.5h0M448.5 283.5h0M448.5 270.5h0M448.5 257.5h0M448.5 244.5h0M448.5 231.5h0M448.5 218.5h0M448.5 205.5h0M448.5 192.5h0M448.5 179.5h0M448.5 166.5h0M461.5 283.5h0M461.5 270.5h0M461.5 257.5h0M461.5 244.5h0M461.5 231.5h0M461.5 218.5h0M461.5 205.5h0M461.5 192.5h0M461.5 179.5h0M461.5 166.5h0M474.5 283.5h0M474.5 270.5h0M474.5 257.5h0M474.5 244.5h0M474.5 231.5h0M474.5 218.5h0M474.5 205.5h0M474.5 192.5h0M474.5 179.5h0M474.5 166.5h0M487.5 283.5h0M487.5 270.5h0M487.5 257.5h0M487.5 244.5h0M487.5 231.5h0M487.5 218.5h0M487.5 205.5h0M487.5 192.5h0M487.5 179.5h0M487.5 166.5h0M500.5 283.5h0M500.5 270.5h0M500.5 257.5h0M500.5 244.5h0M500.5 231.5h0M500.5 218.5h0M500.5 205.5h0M500.5 192.5h0M500.5 179.5h0M500.5 166.5h0M513.5 283.5h0M513.5 270.5h0M513.5 257.5h0M513.5 244.5h0M513.5 231.5h0M513.5 218.5h0M513.5 205.5h0M513.5 192.5h0M513.5 179.5h0M513.5 166.5h0M526.5 283.5h0M526.5 270.5h0M526.5 257.5h0M526.5 244.5h0M526.5 231.5h0M526.5 218.5h0M526.5 205.5h0M526.5 192.5h0M526.5 179.5h0M539.5 283.5h0M539.5 270.5h0M539.5 257.5h0M539.5 244.5h0M539.5 231.5h0M539.5 218.5h0M539.5 205.5h0M539.5 192.5h0M539.5 179.5h0M552.5 283.5h0M552.5 270.5h0M552.5 257.5h0M552.5 244.5h0M552.5 231.5h0M552.5 218.5h0M552.5 205.5h0M552.5 192.5h0M552.5 179.5h0M565.5 283.5h0M565.5 270.5h0M565.5 257.5h0M565.5 244.5h0M565.5 231.5h0M565.5 218.5h0M565.5 205.5h0M565.5 192.5h0M578.5 283.5h0M578.5 270.5h0M578.5 257.5h0M578.5 244.5h0M578.5 231.5h0M578.5 218.5h0M578.5 205.5h0M591.5 283.5h0M591.5 270.5h0M591.5 257.5h0M591.5 244.5h0M591.5 231.5h0M591.5 218.5h0M591.5 205.5h0M604.5 283.5h0M604.5 270.5h0M604.5 257.5h0M604.5 244.5h0M604.5 231.5h0M604.5 218.5h0M617.5 283.5h0M617.5 270.5h0M617.5 257.5h0M617.5 244.5h0M617.5 231.5h0M630.5 283.5h0M630.5 270.5h0M630.5 257.5h0M630.5 244.5h0M630.5 231.5h0M643.5 283.5h0M643.5 270.5h0M643.5 257.5h0M643.5 244.5h0M656.5 283.5h0M656.5 270.5h0M656.5 257.5h0M656.5 244.5h0M669.5 283.5h0M669.5 270.5h0M669.5 257.5h0M682.5 283.5h0M682.5 270.5h0M682.5 257.5h0M695.5 283.5h0M695.5 270.5h0M708.5 283.5h0M708.5 270.5h0M721.5 283.5h0M734.5 283.5h0M747.5 283.5h0M760.5 283.5h0M773.5 283.5h0"/><path class="narrow" d="M210 280h0M230 280h0M250 280h0M270 280h0M290 280h0M290 260h0M310 280h0M310 260h0M330 280h0M330 260h0M330 240h0M350 280h0M350 260h0M350 240h0M370 280h0M370 260h0M370 240h0M370 220h0M390 280h0M390 260h0M390 240h0M390 220h0M390 200h0M410 280h0M410 260h0M410 240h0M410 220h0M410 200h0M430 280h0M430 260h0M430 240h0M430 220h0M430 200h0M450 280h0M450 260h0M450 240h0M450 220h0M450 200h0M450 180h0M470 280h0M470 260h0M470 240h0M470 220h0M470 200h0M470 180h0M490 280h0M490 260h0M490 240h0M490 220h0M490 200h0M490 180h0M510 280h0M510 260h0M510 240h0M510 220h0M510 200h0M510 180h0M530 280h0M530 260h0M530 240h0M530 220h0M530 200h0M550 280h0M550 260h0M550 240h0M550 220h0M550 200h0M570 280h0M570 260h0M570 240h0M570 220h0M590 280h0M590 260h0M590 240h0M590 220h0M610 280h0M610 260h0M610 240h0M630 280h0M630 260h0M630 240h0M650 280h0M650 260h0M670 280h0M670 260h0M690 280h0M710 280h0M730 280h0"/><path class="span" d="M240.6 304H716.6"/></svg></div>
     </article>
     <article>
@@ -164,10 +164,20 @@
   <p class="verdict-foot">We got a stop ourselves. The agent turned down a tournament plan of ours before launch: at the effect measured so far, it would not pay for its prizes.</p>
 </section>
 
+<section class="measured" aria-labelledby="h-measured">
+  <h2 id="h-measured">Measured so far, at one live operator.</h2>
+  <dl class="figures">
+    <div class="f1"><dt>more play time in a new player’s first 24 hours. This is the best of three welcome packs, against a randomised control group. It is an early result and does not show net revenue.</dt><dd>+43%</dd></div>
+    <div class="f2"><dt>median time from claim to bonus on the balance. 99 of 100 arrive within 1.57 s.</dt><dd>0.85 s</dd></div>
+    <div class="f3"><dt>to connect our first operator.</dt><dd>7 days</dd></div>
+  </dl>
+  <p class="measured-foot"><span>All figures come from one live operator, autumn 2026.</span> <a class="quiet" href="proof.html">Read the proof</a></p>
+</section>
+
 <section class="work" aria-labelledby="h-work">
   <div class="work-head">
     <h2 id="h-work"><span>Seven specialists do the work.</span> <span>You talk to one agent.</span></h2>
-    <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a>
+    <a class="quiet" href="agents.html">Meet the agents</a>
   </div>
   <div class="stream" id="stream">
     <canvas class="dots" id="stream-dots" aria-hidden="true"></canvas>
@@ -187,20 +197,20 @@
 <section class="mechanics" aria-labelledby="h-mech">
   <h2 id="h-mech">They build with twelve mechanics.</h2>
   <ul class="mech-list">
-    <li class="live">Missions, <small>live</small></li>
-    <li class="live">Fortune wheel, <small>live</small></li>
-    <li>Daily claimer</li>
-    <li>Piggy bank</li>
-    <li>Tournaments</li>
-    <li>Lootboxes</li>
-    <li>Smart banners</li>
-    <li>Gives</li>
-    <li>Coin flip</li>
-    <li>Jackpots</li>
-    <li>Lock</li>
-    <li>Bonus shop</li>
+    <li class="live"><a href="mechanic-missions.html">Missions</a>, <small>live</small></li>
+    <li class="live"><a href="mechanic-wheel.html">Fortune wheel</a>, <small>live</small></li>
+    <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+    <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+    <li><a href="mechanic-lootboxes.html">Lootboxes</a></li>
+    <li><a href="mechanic-banners.html">Smart banners</a></li>
+    <li><a href="mechanic-gives.html">Gives</a></li>
+    <li><a href="mechanic-coinflip.html">Coin flip</a></li>
+    <li><a href="mechanic-jackpots.html">Jackpots</a></li>
+    <li><a href="mechanic-lock.html">Lock</a></li>
+    <li><a href="mechanic-shop.html">Bonus shop</a></li>
   </ul>
-  <p class="mech-foot">Missions and the fortune wheel are live with players. The other ten are built. <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/mechanics">See the mechanics</a></p>
+  <p class="mech-foot">Missions and the fortune wheel are live with players. The other ten are built. <a class="quiet" href="mechanics.html">See the mechanics</a></p>
 </section>
 
 <section class="limits" aria-labelledby="h-limits">
@@ -226,25 +236,15 @@
   <div class="stack">
     <div class="slab top">
       <h2 id="h-fit">It works on top of the systems you have.</h2>
-      <p class="does">Trickster finds the gap, builds the test and counts the result.</p>
-      <p class="size"><b>10.5 KB</b> or less, in one script. It connects Trickster to both systems.</p>
+      <p class="does">Trickster finds the gap, builds the test and counts the result. Your platform connects through a connector or a webhook.</p>
+      <p class="size"><b>10.5 KB</b> or less: one script on your site shows the promotions.</p>
     </div>
     <svg class="split wide" viewBox="0 0 1376 188" aria-hidden="true"><path d="M497 0V24A34 34 0 0 1 463 58H356A104 104 0 0 0 252 162V188M511 0V24A48 48 0 0 1 463 72H356A90 90 0 0 0 266 162V188M525 0V24A62 62 0 0 1 463 86H356A76 76 0 0 0 280 162V188M539 0V24A76 76 0 0 1 463 100H356A62 62 0 0 0 294 162V188M553 0V24A90 90 0 0 1 463 114H356A48 48 0 0 0 308 162V188M567 0V24A104 104 0 0 1 463 128H356A34 34 0 0 0 322 162V188M651 0V24A34 34 0 0 0 685 58H906A104 104 0 0 1 1010 162V188M637 0V24A48 48 0 0 0 685 72H906A90 90 0 0 1 996 162V188M623 0V24A62 62 0 0 0 685 86H906A76 76 0 0 1 982 162V188M609 0V24A76 76 0 0 0 685 100H906A62 62 0 0 1 968 162V188M595 0V24A90 90 0 0 0 685 114H906A48 48 0 0 1 954 162V188M581 0V24A104 104 0 0 0 685 128H906A34 34 0 0 1 940 162V188"/></svg>
     <svg class="split tall" viewBox="0 0 370 84.5" aria-hidden="true"><path d="M151.75 0V12A15 15 0 0 1 136.75 27H120.25A43.5 43.5 0 0 0 76.75 70.5V84.5M161.25 0V12A24.5 24.5 0 0 1 136.75 36.5H120.25A34 34 0 0 0 86.25 70.5V84.5M170.75 0V12A34 34 0 0 1 136.75 46H120.25A24.5 24.5 0 0 0 95.75 70.5V84.5M180.25 0V12A43.5 43.5 0 0 1 136.75 55.5H120.25A15 15 0 0 0 105.25 70.5V84.5M218.25 0V12A15 15 0 0 0 233.25 27H249.75A43.5 43.5 0 0 1 293.25 70.5V84.5M208.75 0V12A24.5 24.5 0 0 0 233.25 36.5H249.75A34 34 0 0 1 283.75 70.5V84.5M199.25 0V12A34 34 0 0 0 233.25 46H249.75A24.5 24.5 0 0 1 274.25 70.5V84.5M189.75 0V12A43.5 43.5 0 0 0 233.25 55.5H249.75A15 15 0 0 1 264.75 70.5V84.5"/></svg>
     <div class="slab crm"><h3>Your CRM</h3><p>sends the emails, as it does now.</p></div>
     <div class="slab plat"><h3>Your platform</h3><p>keeps the wallet and the bonuses.</p></div>
   </div>
-  <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/preview">See a promotion on your own site</a>
-</section>
-
-<section class="measured" aria-labelledby="h-measured">
-  <h2 id="h-measured">Measured so far, at one live operator.</h2>
-  <dl class="figures">
-    <div class="f1"><dt>more play time in a new player’s first 24 hours. This is the best of three welcome packs, against a randomised control group. It is an early result and does not show net revenue.</dt><dd>+43%</dd></div>
-    <div class="f2"><dt>median time from claim to bonus on the balance. 99 of 100 arrive within 1.57 s.</dt><dd>0.85 s</dd></div>
-    <div class="f3"><dt>to connect our first operator.</dt><dd>7 days</dd></div>
-  </dl>
-  <p class="measured-foot"><span>All figures come from one live operator, autumn 2026.</span> <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/proof">Read the proof</a></p>
+  <a class="quiet" href="preview.html">See a promotion on your own site</a>
 </section>
 
 <section class="end" id="end" aria-labelledby="h-end">
@@ -253,37 +253,48 @@
     <h2 id="h-end">Start with one promotion you already run.</h2>
     <p>In a 30 minute review we look at one live promotion with you. No player data needed.</p>
     <div class="actions">
-      <a class="button" href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a>
-      <a class="quiet" href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a>
+      <a class="button" href="book.html">Book a review</a>
+      <a class="quiet" href="studio.html">Try the agent</a>
     </div>
   </div>
   <p class="note end-note" id="end-note">Example data. The same 12,400 players, with 1,240 in the control group.</p>
 </section>
-
 </main>
 
 <footer class="foot">
-  <a class="logo" href="#top" aria-label="Trickster, top of the page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
   <nav aria-label="Footer">
     <ul>
       <li>Product</li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/agents">Agents</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/mechanics">Mechanics</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/playbook">Playbook</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/pricing">Pricing</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
     </ul>
     <ul>
       <li>Evidence</li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/proof">Proof</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/experiments">Experiments</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/trust">Trust</a></li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
     </ul>
     <ul>
       <li>Try it</li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/studio">Try the agent</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/demo">Demo casino</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/preview">See it on your site</a></li>
-      <li><a href="https://justafunnyperson.github.io/trickster-preview/book">Book a review</a></li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
     </ul>
   </nav>
   <div class="legal">
@@ -291,6 +302,8 @@
     <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
   </div>
 </footer>
-<script src="app.js" defer></script>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/dots.js?v=4782d991" defer></script>
+<script src="assets/index.js?v=b5847580" defer></script>
 </body>
 </html>

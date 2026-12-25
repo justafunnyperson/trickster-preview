@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found</title>
+<meta name="claude:search" content="This address does not exist on the Trickster website.">
+<meta name="description" content="This page does not exist. Go to the Trickster home page or choose another page.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0F2C">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/404.css?v=b755e028">
+</head>
+<body class="page-404">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="ink">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<style>:where(.logo svg) { width: auto; height: 2rem; } :where(body) { font-family: system-ui, sans-serif; }</style>
+<script>
+/* A server sends this page for any missing address, also /a/b/c. Relative addresses would then start in the
+   wrong folder, so find the folder that holds the site and make it the base. */
+(function () {
+  var parts = location.pathname.split('/').slice(1, -1), roots = [], i;
+  if (location.protocol === 'file:' || !parts.length) return;
+  for (i = 0; i <= parts.length; i++) roots.push('/' + parts.slice(0, i).map(function (p) { return p + '/'; }).join(''));
+  if (/\.github\.io$/.test(location.hostname)) roots.splice(0, 2, roots[1], roots[0]); /* the project folder first */
+  var sheets = document.querySelectorAll('link[rel="stylesheet"][href^="assets/"], link[rel="icon"]');
+  var file = sheets[sheets.length - 1].getAttribute('href'), root = roots.find(function (r) {
+    try { var q = new XMLHttpRequest(); q.open('HEAD', r + file, false); q.send(); return q.status === 200 && /css/.test(q.getResponseHeader('content-type')); } catch (e) { return false; }
+  });
+  if (!root || root === roots[roots.length - 1]) return;
+  var base = document.createElement('base'); base.setAttribute('href', root); document.head.prepend(base);
+  sheets.forEach(function (l) { l.replaceWith(l.cloneNode()); }); /* a fresh copy loads from the new base */
+  document.querySelector('.skip').setAttribute('href', location.pathname + location.search + '#main');
+})();
+</script>
+<section class="nf on-ink" aria-labelledby="nf-h1">
+  <div class="nf-pic js-only"><canvas class="dots" id="nf-dots" aria-hidden="true"></canvas></div>
+  <div class="nf-words">
+    <h1 id="nf-h1">This page does not exist.</h1>
+    <div>
+      <p class="lede">The address may have changed. You can start from the home page or choose a page below.</p>
+      <div class="actions">
+        <a class="button" href="index.html">Go to the home page</a>
+        <a class="quiet" href="how-it-works.html">How it works</a>
+        <a class="quiet" href="mechanics.html">Mechanics</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/dots.js?v=4782d991" defer></script>
+<script src="assets/404.js?v=1d5412c4" defer></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tournaments ranked by multiplier</title>
+<meta name="claude:search" content="What the tournaments mechanic is, who it is for, a playable example with example data, where it appears on the site, what to test first and which metric decides.">
+<meta name="description" content="A tournament can rank players by win multiplier or by turnover. Compare both rankings and see which one rewards the size of a bet.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0F2C">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/mechanic.css?v=07e112f3">
+</head>
+<body class="page-mechanic-tournaments">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="ink">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html" aria-current="true">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- Written by src/mechanics.mjs. Change src/mechanics-data.mjs, not this file. -->
+<svg class="md-sprite" aria-hidden="true"><symbol id="md-g-slots" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1f3dff" d="M0 0h160v120H0z"/><path fill="#fff" d="M8-6h44v132H8zM58-6h44v132H58zM108-6h44v132h-44z"/><circle cx="30" cy="60" r="15" fill="#1f3dff"/><path d="M80 42l16 18-16 18-16-18z" fill="#0a0f2c"/><path d="M115 48h30v9h-30zM115 63h30v9h-30z" fill="#1f3dff"/><path d="M80-14l16 18-16 18-16-18zM80 98l16 18-16 18-16-18zM15-6h30v9H15zM15 9h30v9H15zM15 104h30v9H15zM15 119h30v9H15z" fill="#c3ccff"/><circle cx="130" cy="6" r="15" fill="#c3ccff"/><circle cx="130" cy="114" r="15" fill="#c3ccff"/></symbol><symbol id="md-g-roulette" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#232c63" d="M0 0h160v120H0z"/><circle cx="80" cy="112" r="72" fill="none" stroke="#fff" stroke-width="32"/><circle cx="80" cy="112" r="72" fill="none" stroke="#5067ff" stroke-width="32" stroke-dasharray="25.13 25.13" transform="rotate(-90 80 112)"/><circle cx="80" cy="112" r="48" fill="#0a0f2c"/><circle cx="80" cy="112" r="14" fill="#8f9eff"/><circle cx="108" cy="73" r="6" fill="#fff"/></symbol><symbol id="md-g-crash" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#c3ccff" d="M0 0h160v120H0z"/><path fill="#1f3dff" d="M0 120V108C52 106 96 88 122 30V120Z"/><path fill="none" stroke="#0a0f2c" stroke-width="5" d="M0 106C52 104 96 86 122 28"/><circle cx="122" cy="28" r="8" fill="#0a0f2c"/><path stroke="#fff" stroke-width="2" d="M0 30h160M0 60h160M0 90h160" opacity=".7"/></symbol><symbol id="md-g-blackjack" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#b8c3ff" d="M0 0h160v120H0z"/><rect x="24" y="22" width="66" height="96" rx="7" fill="#0a0f2c" transform="rotate(-9 60 80)"/><circle cx="54" cy="66" r="13" fill="#8f9eff"/><g transform="rotate(8 100 80)"><rect x="70" y="18" width="68" height="104" rx="7" fill="#1f3dff"/><path fill="#fff" d="M104 40c5 12 22 19 22 32a11 11 0 0 1-19 8c0 7 2 11 6 14H95c4-3 6-7 6-14a11 11 0 0 1-19-8c0-13 17-20 22-32z"/></g></symbol><symbol id="md-g-bingo" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#5067ff" d="M0 0h160v120H0z"/><path stroke="#fff" stroke-width="23" stroke-linecap="round" d="M20 15h0m60 0h0m30 0h0m30 0h0M50 45h0m90 0h0M20 75h0m30 0h0m60 0h0M20 105h0m30 0h0m30 0h0m30 0h0m30 0h0"/><path stroke="#0a0f2c" stroke-width="23" stroke-linecap="round" d="M50 15h0M20 45h0m60 0h0m30 0h0M80 75h0m60 0h0"/></symbol><symbol id="md-g-football" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#8f9eff" d="M0 0h160v120H0z"/><path fill="none" stroke="#fff" stroke-width="4" d="M80 0v120M160 26h-34v68h34M0 26h34v68H0"/><circle cx="80" cy="60" r="33" fill="none" stroke="#fff" stroke-width="4"/><circle cx="96" cy="50" r="15" fill="#0a0f2c"/><path fill="#fff" d="M96 43l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z"/></symbol><symbol id="md-g-baccarat" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1731d6" d="M0 0h160v120H0z"/><g stroke-width="7" stroke-dasharray="11 9"><circle cx="52" cy="78" r="31" fill="#8f9eff" stroke="#fff"/><circle cx="108" cy="78" r="31" fill="#fff" stroke="#0a0f2c"/><circle cx="80" cy="36" r="31" fill="#0a0f2c" stroke="#c3ccff"/></g></symbol><symbol id="md-g-live" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#0a0f2c" d="M0 0h160v120H0z"/><path fill="#5067ff" d="M0 82c50 14 110 14 160 0v38H0z"/><circle cx="80" cy="36" r="17" fill="#fff"/><path fill="#fff" d="M46 91c0-24 13-35 34-35s34 11 34 35c-22 5-46 5-68 0z"/><path fill="#1f3dff" d="M71 63l9 5 9-5v11l-9-5-9 5z"/><path fill="#c3ccff" d="M20 97l20 4-3 16-20-4zM121 101l20-4 3 16-20 4z"/></symbol></svg>
+<section class="md-open md-tournaments on-ink" data-play="tournaments" aria-labelledby="md-h1">
+  <canvas class="dots" id="md-open-dots" aria-hidden="true"></canvas><svg class="md-art no-js-only md-still" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M27 5H73C75.7 5 78 7.3 78 10V12H91C93.7 12 96 14.3 96 17V25C96 38 87 47 74 49C70 55.5 64 60 57 62V74H68C70.7 74 73 76.3 73 79V80H77C79.7 80 82 82.3 82 85V90C82 92.7 79.7 95 77 95H23C20.3 95 18 92.7 18 90V85C18 82.3 20.3 80 23 80H27V79C27 76.3 29.3 74 32 74H43V62C36 60 30 55.5 26 49C13 47 4 38 4 25V17C4 14.3 6.3 12 9 12H22V10C22 7.3 24.3 5 27 5ZM78 22H84.5C85.5 22 86 22.5 86 23.5V25C86 31 82.5 35.5 77 37.5C77.7 35 78 32.5 78 30ZM22 22H15.5C14.5 22 14 22.5 14 23.5V25C14 31 17.5 35.5 23 37.5C22.3 35 22 32.5 22 30ZM48.89 16.77A1.2 1.2 0 0 1 51.11 16.77L53.6 22.96A1.2 1.2 0 0 0 54.63 23.71L61.28 24.16A1.2 1.2 0 0 1 61.97 26.28L56.86 30.56A1.2 1.2 0 0 0 56.46 31.77L58.09 38.24A1.2 1.2 0 0 1 56.29 39.55L50.64 36A1.2 1.2 0 0 0 49.36 36L43.71 39.55A1.2 1.2 0 0 1 41.91 38.24L43.54 31.77A1.2 1.2 0 0 0 43.14 30.56L38.03 26.28A1.2 1.2 0 0 1 38.72 24.16L45.37 23.71A1.2 1.2 0 0 0 46.4 22.96Z"/></svg>
+  <div class="md-words">
+    <h1 id="md-h1">Tournaments</h1>
+    <p class="lede">Races and leaderboards, ranked by win multiplier or by turnover. The ranking decides who has a chance.</p>
+    <p class="md-for"><b>Built</b>, ready for its first live launch. For slot players who play on three or more days a month.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="#md-race">Compare both rankings</a></div>
+  </div>
+  <div class="md-room" aria-hidden="true"></div>
+</section>
+
+<section class="band md-race on-white" id="md-race" aria-labelledby="md-race-h">
+  <div class="md-head"><h2 id="md-race-h">A bigger bet moves only one ranking.</h2>
+    <p>A multiplier is the win divided by the bet. In the same game, a $0.20 round and a $20 round have the same chance to reach x50, so the size of a bet earns no place.</p></div>
+  <div class="md-controls js-only">
+    <fieldset class="seg" id="md-by"><legend class="label">Rank by</legend><div class="seg-row"><label><input type="radio" name="md-by" value="mult" checked><span>Best multiplier</span></label><label><input type="radio" name="md-by" value="turn"><span>Turnover</span></label></div></fieldset>
+    <div><div class="range-head"><label class="label" for="md-stake">Your stake a round</label><output for="md-stake"></output></div><input class="range" type="range" id="md-stake" min="0" max="6" value="1"></div>
+    <div class="actions"><button class="button solid js-only" type="button" id="md-go">Replay your rounds</button></div>
+  </div>
+  <p class="md-now t-mid" id="md-now">With $0.50 a round you are 3rd by multiplier and 7th by turnover.</p>
+  <ol class="md-lanes" id="md-lanes">
+    <li data-s="0.2" data-x="120" style="--row:0;--x:1.0000"><span class="md-who">Player A</span><span class="md-lane"><i></i></span><span class="md-val num">x120</span><span class="md-stk num">$0.20 a round</span></li>
+    <li data-s="0.5" data-x="64" style="--row:1;--x:0.5333"><span class="md-who">Player B</span><span class="md-lane"><i></i></span><span class="md-val num">x64</span><span class="md-stk num">$0.50 a round</span></li>
+    <li class="you" data-you data-s="0.5" data-x="41" style="--row:2;--x:0.3417"><span class="md-who">You</span><span class="md-lane"><i></i></span><span class="md-val num">x41</span><span class="md-stk num">$0.50 a round</span></li>
+    <li data-s="1" data-x="38" style="--row:3;--x:0.3167"><span class="md-who">Player C</span><span class="md-lane"><i></i></span><span class="md-val num">x38</span><span class="md-stk num">$1.00 a round</span></li>
+    <li data-s="5" data-x="12" style="--row:4;--x:0.1000"><span class="md-who">Player D</span><span class="md-lane"><i></i></span><span class="md-val num">x12</span><span class="md-stk num">$5.00 a round</span></li>
+    <li data-s="2" data-x="9" style="--row:5;--x:0.0750"><span class="md-who">Player E</span><span class="md-lane"><i></i></span><span class="md-val num">x9</span><span class="md-stk num">$2.00 a round</span></li>
+    <li data-s="10" data-x="4" style="--row:6;--x:0.0333"><span class="md-who">Player F</span><span class="md-lane"><i></i></span><span class="md-val num">x4</span><span class="md-stk num">$10.00 a round</span></li>
+    <li data-s="20" data-x="2.5" style="--row:7;--x:0.0208"><span class="md-who">Player G</span><span class="md-lane"><i></i></span><span class="md-val num">x2.5</span><span class="md-stk num">$20.00 a round</span></li>
+  </ol>
+  <p class="md-terms">Example data. Eight players, five rounds each. The results of the rounds are fixed for this example. In a full race the top 50 share the prizes, and joining is optional.</p>
+</section>
+<section class="md-measured on-cobalt" aria-labelledby="md-r">
+  <div><p class="t-big num">99%</p><p>of players were entered in a tournament automatically.</p></div>
+  <div><p class="t-big num">1.5%</p><p>of sessions included a tap on its button.</p></div>
+  <div class="md-wide"><h2 id="md-r">Entered is not the same as interested.</h2><p>Measured at one live operator, autumn 2026. In one week there, 2.9% of players placed 67% of all bets, so a ranking by turnover favours a very small group.</p><p>The agent also said stop to a tournament plan of ours before launch: at the effect measured so far, it would not pay for its prizes.</p></div>
+</section>
+
+<section class="md-view md-wide on-tint" aria-labelledby="md-v">
+  <div class="md-view-words">
+    <h2 id="md-v">Joining is a choice.</h2>
+    <div class="md-place">
+      <fieldset class="seg js-only" id="md-place"><legend class="label">Where it appears</legend><div class="seg-row"><label><input type="radio" name="md-place" value="page" checked><span>Page</span></label><label><input type="radio" name="md-place" value="block"><span>Block</span></label><label><input type="radio" name="md-place" value="window"><span>Window</span></label></div></fieldset>
+      <p data-place="page" class="on"><b class="no-js-only">Page. </b>Room for the rules, the prizes and the leaderboard. The player leaves the lobby to read them. A good first place.</p>
+      <p data-place="block"><b class="no-js-only">Block. </b>The race and the player’s place, among the games.</p>
+      <p data-place="window"><b class="no-js-only">Window. </b>Enough for the invitation. The rules need a page.</p>
+      <p class="md-ex">Example screens. <a class="quiet" href="preview.html">See it on your site</a></p>
+    </div>
+  </div>
+  <figure class="md-before"><div class="md-screen" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-was"><b>You are in the weekend race</b><span>Every player is entered.</span></div>
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+    </div><figcaption><b>Without it</b> Everyone is enrolled, few notice, and the largest stakes win.</figcaption></figure>
+  <figure class="md-after"><div class="md-screen with" id="md-screen" data-place="page" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+      <div class="md-offer"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M27 5H73C75.7 5 78 7.3 78 10V12H91C93.7 12 96 14.3 96 17V25C96 38 87 47 74 49C70 55.5 64 60 57 62V74H68C70.7 74 73 76.3 73 79V80H77C79.7 80 82 82.3 82 85V90C82 92.7 79.7 95 77 95H23C20.3 95 18 92.7 18 90V85C18 82.3 20.3 80 23 80H27V79C27 76.3 29.3 74 32 74H43V62C36 60 30 55.5 26 49C13 47 4 38 4 25V17C4 14.3 6.3 12 9 12H22V10C22 7.3 24.3 5 27 5ZM78 22H84.5C85.5 22 86 22.5 86 23.5V25C86 31 82.5 35.5 77 37.5C77.7 35 78 32.5 78 30ZM22 22H15.5C14.5 22 14 22.5 14 23.5V25C14 31 17.5 35.5 23 37.5C22.3 35 22 32.5 22 30ZM48.89 16.77A1.2 1.2 0 0 1 51.11 16.77L53.6 22.96A1.2 1.2 0 0 0 54.63 23.71L61.28 24.16A1.2 1.2 0 0 1 61.97 26.28L56.86 30.56A1.2 1.2 0 0 0 56.46 31.77L58.09 38.24A1.2 1.2 0 0 1 56.29 39.55L50.64 36A1.2 1.2 0 0 0 49.36 36L43.71 39.55A1.2 1.2 0 0 1 41.91 38.24L43.54 31.77A1.2 1.2 0 0 0 43.14 30.56L38.03 26.28A1.2 1.2 0 0 1 38.72 24.16L45.37 23.71A1.2 1.2 0 0 0 46.4 22.96Z"/></svg><div><b>Weekend race</b><span>Best win multiplier counts, whatever the stake. Top 50 share the prizes.</span></div><em>Join the race</em></div>
+    </div><figcaption><b>With it</b> Players choose to join and can see a realistic place to reach.</figcaption></figure>
+</section>
+
+<section class="band md-test md-t-row on-white" aria-labelledby="md-t">
+  <div class="md-head"><h2 id="md-t">Test ranking by multiplier against ranking by turnover.</h2>
+    <p>12,400 slot players, split at random. The control group is not offered the race. Players on a break or self-exclusion are left out before the split.</p></div>
+  <div class="md-groups" id="md-groups" data-key="tournaments" data-split="45,45,10" data-players="12400">
+    <div class="md-stage js-only"><canvas class="dots" id="md-test-dots" aria-hidden="true"></canvas></div>
+    <ol><li><b>Ranked by multiplier</b><span class="num">5,580 players</span></li><li><b>Ranked by turnover</b><span class="num">5,580 players</span></li><li style="--r:0.222"><b>Not offered the race</b><span class="num">1,240 players</span><span>Control group</span></li></ol>
+    <p class="md-terms">Example data. <span class="js-only" id="md-unit"></span></p>
+  </div>
+  <dl class="md-decide">
+    <div><dt>Decides</dt><dd>Net revenue per player after rewards, compared with the control group</dd></div>
+    <div><dt>Also watched</dt><dd>Players who choose to join. <span class="md-event">Your data receives tournament_<wbr>joined.</span></dd></div>
+    <div><dt>Main risk</dt><dd>The prizes cost more than the race earns. The agent writes the break-even before launch. <a class="quiet" href="studio.html">Give the agent this goal</a></dd></div>
+    <div><dt>Stops at</dt><dd>A player-safety rule, the budget cap or the agreed revenue limit. <a class="quiet" href="experiments.html">See how a test runs</a></dd></div>
+  </dl>
+</section>
+
+<nav class="md-near" aria-label="Other mechanics">
+  <a class="md-next on-cobalt" href="mechanic-piggy.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M8 45C9 41 14 42 15 46C19 34 32 28 47 28C52 28 57 29 61 30C65 25 71 22 77 22C79 22 80 24 79 26L77 36C81 39 84 43 86 47H92C94.5 47 96 48.5 96 51V63C96 65.5 94.5 67 92 67H86C83 72 80 75 76 78V89C76 92 74 94 71 94H63C60 94 58 92 58 89V85H39V89C39 92 37 94 34 94H26C23 94 21 92 21 89V77C16 72 13 66 13 59C13 57 13 55 13.3 53C9 53 7 49 8 45ZM71.4 47a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM34 38.7A2.7 2.7 0 0 1 36.7 36L55.3 36A2.7 2.7 0 0 1 58 38.7L58 38.8A2.7 2.7 0 0 1 55.3 41.5L36.7 41.5A2.7 2.7 0 0 1 34 38.8ZM35.5 12a10.5 10.5 0 1 0 21 0a10.5 10.5 0 1 0 -21 0Z"/></svg><span>Previous mechanic</span><b>Piggy bank</b></a>
+  <a class="md-next on-tint" href="mechanic-lootboxes.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M5 42.5V32C5 19 15 9 28 9H72C85 9 95 19 95 32V42.5C95 44 94 45 92.5 45H66.5C65 45 64 44 64 42.5V39C64 36.2 61.8 34 59 34H41C38.2 34 36 36.2 36 39V42.5C36 44 35 45 33.5 45H7.5C6 45 5 44 5 42.5ZM7.5 50H33.5C35 50 36 51 36 52.5V60C36 65 40 69 45 69H55C60 69 64 65 64 60V52.5C64 51 65 50 66.5 50H92.5C94 50 95 51 95 52.5V86C95 88.8 92.8 91 90 91H10C7.2 91 5 88.8 5 86V52.5C5 51 6 50 7.5 50ZM44 39H56C57.7 39 59 40.3 59 42V59C59 61.8 56.8 64 54 64H46C43.2 64 41 61.8 41 59V42C41 40.3 42.3 39 44 39ZM46.6 50a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/></svg><span>Next mechanic</span><b>Lootboxes</b></a>
+  <p><a class="quiet" href="mechanics.html">All twelve mechanics</a></p>
+</nav>
+
+<section class="closing on-cobalt" aria-labelledby="md-end">
+  <h2 id="md-end">Check your next race before you pay for its prizes.</h2>
+  <div><p>In 30 minutes we look at your next race, its ranking and its break-even. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="studio.html">Try the agent</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html" aria-current="page">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/dots.js?v=4782d991" defer></script>
+<script src="assets/mech-art.js?v=3375fd43" defer></script>
+<script src="assets/mechanic.js?v=9a5ccad8" defer></script>
+</body>
+</html>

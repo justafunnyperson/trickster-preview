@@ -1,0 +1,136 @@
+/* The agents. Prefix ag- */
+
+/* 1 Opening: your question, and the players it is about */
+.ag-open { min-height: max(100svh, 45rem); max-height: 80rem; padding: clamp(6.6rem, 9.4vw, 13rem) var(--pad) clamp(28px, 3vw, 70px); display: grid; grid-template-columns: 27% 1fr; grid-template-rows: auto 1fr; column-gap: var(--gutter); row-gap: clamp(20px, 2.4vw, 60px); overflow: clip; }
+.ag-open h1 { grid-column: 1 / -1; } .ag-open h1 span { display: block; }
+.ag-open-words { align-self: end; }
+.ag-open-words .actions { margin-top: 1.75rem; }
+.ag-ask { position: relative; margin-right: calc(var(--pad) * -1); min-height: 20rem; }
+.ag-ask p { position: absolute; left: 13%; top: 40%; transform: translateY(-50%); max-width: 9.2em; font: 600 clamp(2rem, 4.9vw, 8.6rem)/1.12 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+html:not(.js) .ag-ask p { position: static; transform: none; }
+
+/* 2 The seven: one stage that stays, seven things on it */
+.js .ag-seven.pinned { height: calc(100svh + 6 * 62svh); }
+.ag-pin { overflow: clip; }
+.js .ag-pin { position: relative; height: max(100svh, 44rem); }
+.js .pinned .ag-pin { position: sticky; top: 0; height: 100svh; }
+.ag-pin h2 { position: absolute; z-index: 1; left: var(--pad); top: 1.6rem; font-size: clamp(1.5rem, 1.9vw, 3.2rem); letter-spacing: -.025em; }
+.ag-names { --pitch: calc((100% - 1rem) / 7.7); position: absolute; left: var(--pad); top: 5.4rem; bottom: 5.4rem; width: 37%; }
+.ag-names li { position: absolute; left: 0; top: 0; width: 100%; height: 11.5%; transition: transform .45s var(--ease); }
+.ag-names button { display: flex; align-items: center; width: 100%; height: 100%; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; }
+.ag-names span { font: 600 clamp(3rem, 5.75vw, 10.5rem)/1 var(--display); letter-spacing: -.045em; margin-left: -.03em; transform-origin: 0 50%; transform: scale(.6); color: color-mix(in srgb, var(--ink) 52%, var(--white)); transition: transform .45s var(--ease), color .25s; white-space: nowrap; }
+.ag-names button:hover span { color: var(--ink); }
+.ag-names [aria-current] span { transform: none; color: var(--cobalt); }
+.ag-stage { position: absolute; left: 42%; right: 0; top: 0; bottom: 18.25rem; }
+.ag-tag { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 1.0625rem; line-height: 1.25; font-weight: 500; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .15s; }
+.ag-tag b { display: block; font: 600 clamp(1.375rem, 1.9vw, 3rem)/1.05 var(--display); letter-spacing: -.03em; }
+.ag-tag.on { opacity: 1; transition: opacity .35s .4s; }
+.ag-tag.right { text-align: right; } .ag-tag.mid { text-align: center; }
+.ag-tag.rule { height: 0; border-top: 4px solid var(--ink); }
+.ag-tag.span { height: 14px; border: solid var(--ink); border-width: 0 3px; }
+.ag-tag.span::before { content: ""; position: absolute; left: 0; right: 0; top: 5.5px; height: 3px; background: var(--ink); }
+.ag-tag.ring { border: 10px solid var(--ink); border-radius: 50%; }
+.ag-panels { display: grid; }
+.js .ag-panels { position: absolute; left: 42%; right: var(--pad); bottom: 0; height: 16.5rem; }
+.js .ag-panels li { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+.js .ag-panels li.on { visibility: visible; opacity: 1; transition: opacity .3s .12s; }
+.ag-panels li { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto 1fr; gap: .9rem clamp(24px, 3vw, 80px); align-items: start; }
+.ag-panels h3 { grid-column: 1 / -1; }
+.js .ag-panels h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ag-gives { grid-column: 1 / -1; font: 600 clamp(1.75rem, 2.9vw, 4.8rem)/1 var(--display); letter-spacing: -.035em; }
+.ag-does, .ag-you { font-size: 1.125rem; line-height: 1.45; }
+.ag-panels a { display: block; width: max-content; min-height: 44px; padding-top: .5rem; font-weight: 500; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.ag-panels a:hover { text-decoration-thickness: 3px; }
+.ag-you b { font-weight: 600; }
+.js .ag-example { position: absolute; left: var(--pad); bottom: 1.25rem; width: 34%; min-height: 3.1rem; }
+html:not(.js) .ag-pin { padding: var(--gap) var(--pad); }
+html:not(.js) .ag-pin h2 { position: static; font-size: clamp(2.5rem, 5.3vw, 8.5rem); margin-bottom: 2.5rem; }
+html:not(.js) .ag-panels li { padding: 1.75rem 0; border-top: 1px solid var(--line); }
+
+/* 3 The record: one sheet, one proposal kept, one ruled out */
+.ag-record { padding: calc(var(--gap) * .85) 0 0; overflow: clip; }
+.ag-record-head { padding: 0 var(--pad); }
+.ag-record h2 { max-width: 10.5em; font-size: clamp(2.6rem, 6.2vw, 11rem); line-height: .95; letter-spacing: -.045em; margin-left: -.04em; }
+.ag-record-head .lede { margin-top: clamp(1.1rem, 1.5vw, 2.4rem); }
+.ag-file { margin: clamp(32px, 3.6vw, 90px) 0 0 var(--pad); padding: clamp(24px, 2.4vw, 60px) var(--pad) calc(var(--gap) * .8) clamp(24px, 3.2vw, 80px); }
+.ag-pick { display: grid; grid-template-columns: 1.9fr 1fr; gap: 1rem var(--gutter); align-items: end; margin-top: 1rem; }
+.ag-choice { max-width: 11em; font: 600 clamp(2.5rem, 4.9vw, 9rem)/.98 var(--display); letter-spacing: -.04em; margin-left: -.03em; text-wrap: balance; color: var(--cobalt); }
+.ag-file h3, .ag-terms dt { font: 600 1.375rem/1.15 var(--display); letter-spacing: -.02em; margin-bottom: .4rem; }
+.ag-out { align-items: last baseline; margin-top: clamp(28px, 2.8vw, 64px); padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.ag-idea { display: grid; grid-template-columns: auto 1fr; gap: 0 clamp(20px, 2.2vw, 56px); align-items: baseline; }
+.ag-idea h3 { margin: 0; }
+.ag-idea p { font: 500 clamp(1.5rem, 2.3vw, 4rem)/1.2 var(--display); letter-spacing: -.025em; color: var(--soft); }
+.ag-idea s { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-skip-ink: none; }
+.ag-terms { display: grid; grid-template-columns: 1fr .9fr 1fr; gap: 2rem var(--gutter); margin-top: clamp(28px, 2.8vw, 64px); padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+.ag-terms dd { max-width: 22rem; }
+.ag-terms .t-big { font-size: clamp(2.75rem, 5vw, 9rem); margin-bottom: .4rem; }
+
+/* 4 One sentence with five endings */
+.ag-never { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1fr 1.5fr; column-gap: var(--gutter); }
+.ag-never h2 { position: sticky; top: 5rem; align-self: start; font-size: clamp(3.25rem, 7.6vw, 13rem); line-height: .92; letter-spacing: -.045em; max-width: 5em; margin-left: -.04em; }
+.ag-never li { font: 500 clamp(1.75rem, 3.15vw, 5.6rem)/1.08 var(--display); letter-spacing: -.03em; padding: clamp(14px, 1.5vw, 36px) 0; border-top: 1px solid var(--line); text-wrap: balance; }
+.ag-never li:first-child { border-top: 0; padding-top: .35rem; }
+.ag-never div p { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
+
+/* 5 In development */
+.ag-dev { padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1.55fr 1fr; column-gap: var(--gutter); }
+.ag-dev-head { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.ag-dev h2 { font-size: clamp(2.25rem, 4vw, 7rem); }
+.ag-dev dl div { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: baseline; padding: clamp(18px, 1.9vw, 44px) 0; border-bottom: 1px solid var(--line); }
+.ag-dev dl div:first-child { padding-top: 0; } .ag-dev dl div:last-child { border: 0; padding-bottom: 0; }
+.ag-dev dt { font: 600 clamp(1.625rem, 2.3vw, 4rem)/1.05 var(--display); letter-spacing: -.03em; }
+
+/* 6 Closing: the visitor answers the question from the opening */
+.ag-end { padding: var(--gap) 0; display: grid; grid-template-columns: 1.9fr 1fr; column-gap: var(--gutter); align-items: end; overflow: clip; }
+.ag-say { --r: clamp(28px, 4.8vw, 70px); position: relative; padding: clamp(36px, 4.6vw, 110px) clamp(28px, 4vw, 96px) clamp(40px, 5vw, 120px) var(--pad); border-radius: 0 var(--r) var(--r) 0; margin-bottom: clamp(36px, 4.4vw, 100px); }
+.ag-say::after { content: ""; position: absolute; right: 12%; top: calc(100% - 1px); width: clamp(48px, 5.6vw, 130px); height: clamp(36px, 4.4vw, 100px); background: inherit; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.ag-say h2 { font-size: clamp(2.6rem, 6.6vw, 11.5rem); line-height: .96; letter-spacing: -.045em; }
+.ag-end-words { padding-right: var(--pad); margin-bottom: clamp(36px, 4.4vw, 100px); }
+.ag-end-words .actions { margin-top: 1.5rem; }
+
+@media (max-width: 1080px) {
+  .ag-end { grid-template-columns: 1fr; } .ag-say { margin-right: var(--pad); }
+  .ag-end-words { margin: 1.5rem 0 0; padding-left: var(--pad); }
+}
+@media (max-width: 1000px) {
+  .ag-pick { grid-template-columns: 1.5fr 1fr; }
+  .ag-panels li { column-gap: 24px; }
+}
+@media (max-width: 800px) {
+  .ag-open { display: flex; flex-direction: column; min-height: 0; max-height: none; padding-top: 6rem; row-gap: 1.5rem; }
+  .ag-open-words { align-self: auto; }
+  .ag-ask { margin-left: calc(var(--pad) * -1); min-height: 17.5rem; height: 66vw; margin-top: .5rem; }
+  .ag-ask p { left: 9%; max-width: 8em; font-size: clamp(1.75rem, 9vw, 4rem); }
+
+  .js .ag-pin, .js .pinned .ag-pin { display: flex; flex-direction: column; padding: 0 0 .5rem; }
+  .js .ag-pin { height: auto; }
+  .js .ag-pin h2 { position: static; order: 0; padding: .9rem var(--pad) .5rem; font-size: 1.25rem; }
+  .ag-stage { position: relative; order: 1; left: 0; right: auto; bottom: auto; width: 100%; height: 38svh; min-height: 15rem; flex: 0 1 auto; }
+  .js .pinned .ag-stage { flex: 1 1 0; height: auto; min-height: 0; }
+  .js .ag-panels { position: static; order: 2; height: auto; padding: .75rem var(--pad) 0; }
+  .ag-panels li { display: block; }
+  .js .ag-panels h3 { position: static; width: auto; height: auto; clip-path: none; overflow: visible; font-size: clamp(2.5rem, 14.6vw, 6.5rem); line-height: 1; letter-spacing: -.045em; color: var(--cobalt); margin-left: -.03em; }
+  .ag-gives { font-size: 1.375rem; margin: .4rem 0 .6rem; letter-spacing: -.02em; }
+  .ag-does, .ag-you { font-size: 1.0625rem; line-height: 1.4; }
+  .ag-panels a { padding-top: .6rem; }
+  .ag-you { margin-top: .1rem; }
+  .ag-names { order: 3; position: static; width: auto; display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 calc(var(--pad) - 3px); margin-top: .5rem; }
+  .ag-names li { position: static; height: auto; transform: none !important; }
+  .ag-names button { position: relative; min-height: 44px; }
+  .ag-names button::after { content: ""; position: absolute; left: 3px; right: 3px; top: 19px; height: 6px; background: color-mix(in srgb, var(--ink) 22%, var(--white)); }
+  .ag-names [aria-current]::after { background: var(--cobalt); height: 12px; top: 16px; }
+  .ag-names span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .js .ag-example { position: static; order: 4; width: auto; min-height: 2.9em; padding: 0 var(--pad); }
+  .ag-tag b { font-size: 1.25rem; } .ag-tag { font-size: .9375rem; }
+  .ag-tag.ring { border-width: 6px; }
+
+  .ag-pick, .ag-terms, .ag-never, .ag-dev { grid-template-columns: 1fr; }
+  .ag-file { margin-left: 0; padding-inline: var(--pad); }
+  .ag-pick { gap: 1.25rem; } .ag-choice { font-size: clamp(2.35rem, 10.8vw, 5rem); }
+  .ag-out { gap: .5rem; } .ag-idea { grid-template-columns: 1fr; row-gap: .3rem; }
+  .ag-terms { gap: 1.75rem; }
+  .ag-never { row-gap: 1.75rem; } .ag-never h2 { position: static; font-size: 17vw; }
+  .ag-dev { row-gap: 2.5rem; } .ag-dev-head { order: -1; gap: 1rem; }
+  .ag-dev dl div { grid-template-columns: 1fr; gap: .4rem; }
+}
+@media (max-width: 360px) { .ag-names { padding: 0 6px; } }

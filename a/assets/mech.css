@@ -1,0 +1,4 @@
+/* Shared by mechanics.html and the twelve detail pages (front matter: css: mech.css, js: mech-art.js).
+   <span class="mech-pic" data-art="wheel"></span>  is filled from MECH_ART by the page script, or paste the svg yourself. */
+.mech-pic { display: inline-block; width: 1em; height: 1em; flex: none; }
+.mech-pic svg, svg.mech-pic { display: block; width: 100%; height: 100%; fill: currentColor; fill-rule: evenodd; overflow: visible; }

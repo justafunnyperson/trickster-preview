@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jackpots with a shared, visible pot</title>
+<meta name="claude:search" content="What the jackpots mechanic is, who it is for, a playable example with example data, where it appears on the site, what to test first and which metric decides.">
+<meta name="description" content="A shared pot that is drawn at a stated hour. Let the evening pass, hold the draw, see the real chance and split the pot in four.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0F2C">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/mechanic.css?v=07e112f3">
+</head>
+<body class="page-mechanic-jackpots">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="ink">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html" aria-current="true">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- Written by src/mechanics.mjs. Change src/mechanics-data.mjs, not this file. -->
+<svg class="md-sprite" aria-hidden="true"><symbol id="md-g-slots" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1f3dff" d="M0 0h160v120H0z"/><path fill="#fff" d="M8-6h44v132H8zM58-6h44v132H58zM108-6h44v132h-44z"/><circle cx="30" cy="60" r="15" fill="#1f3dff"/><path d="M80 42l16 18-16 18-16-18z" fill="#0a0f2c"/><path d="M115 48h30v9h-30zM115 63h30v9h-30z" fill="#1f3dff"/><path d="M80-14l16 18-16 18-16-18zM80 98l16 18-16 18-16-18zM15-6h30v9H15zM15 9h30v9H15zM15 104h30v9H15zM15 119h30v9H15z" fill="#c3ccff"/><circle cx="130" cy="6" r="15" fill="#c3ccff"/><circle cx="130" cy="114" r="15" fill="#c3ccff"/></symbol><symbol id="md-g-roulette" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#232c63" d="M0 0h160v120H0z"/><circle cx="80" cy="112" r="72" fill="none" stroke="#fff" stroke-width="32"/><circle cx="80" cy="112" r="72" fill="none" stroke="#5067ff" stroke-width="32" stroke-dasharray="25.13 25.13" transform="rotate(-90 80 112)"/><circle cx="80" cy="112" r="48" fill="#0a0f2c"/><circle cx="80" cy="112" r="14" fill="#8f9eff"/><circle cx="108" cy="73" r="6" fill="#fff"/></symbol><symbol id="md-g-crash" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#c3ccff" d="M0 0h160v120H0z"/><path fill="#1f3dff" d="M0 120V108C52 106 96 88 122 30V120Z"/><path fill="none" stroke="#0a0f2c" stroke-width="5" d="M0 106C52 104 96 86 122 28"/><circle cx="122" cy="28" r="8" fill="#0a0f2c"/><path stroke="#fff" stroke-width="2" d="M0 30h160M0 60h160M0 90h160" opacity=".7"/></symbol><symbol id="md-g-blackjack" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#b8c3ff" d="M0 0h160v120H0z"/><rect x="24" y="22" width="66" height="96" rx="7" fill="#0a0f2c" transform="rotate(-9 60 80)"/><circle cx="54" cy="66" r="13" fill="#8f9eff"/><g transform="rotate(8 100 80)"><rect x="70" y="18" width="68" height="104" rx="7" fill="#1f3dff"/><path fill="#fff" d="M104 40c5 12 22 19 22 32a11 11 0 0 1-19 8c0 7 2 11 6 14H95c4-3 6-7 6-14a11 11 0 0 1-19-8c0-13 17-20 22-32z"/></g></symbol><symbol id="md-g-bingo" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#5067ff" d="M0 0h160v120H0z"/><path stroke="#fff" stroke-width="23" stroke-linecap="round" d="M20 15h0m60 0h0m30 0h0m30 0h0M50 45h0m90 0h0M20 75h0m30 0h0m60 0h0M20 105h0m30 0h0m30 0h0m30 0h0m30 0h0"/><path stroke="#0a0f2c" stroke-width="23" stroke-linecap="round" d="M50 15h0M20 45h0m60 0h0m30 0h0M80 75h0m60 0h0"/></symbol><symbol id="md-g-football" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#8f9eff" d="M0 0h160v120H0z"/><path fill="none" stroke="#fff" stroke-width="4" d="M80 0v120M160 26h-34v68h34M0 26h34v68H0"/><circle cx="80" cy="60" r="33" fill="none" stroke="#fff" stroke-width="4"/><circle cx="96" cy="50" r="15" fill="#0a0f2c"/><path fill="#fff" d="M96 43l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z"/></symbol><symbol id="md-g-baccarat" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#1731d6" d="M0 0h160v120H0z"/><g stroke-width="7" stroke-dasharray="11 9"><circle cx="52" cy="78" r="31" fill="#8f9eff" stroke="#fff"/><circle cx="108" cy="78" r="31" fill="#fff" stroke="#0a0f2c"/><circle cx="80" cy="36" r="31" fill="#0a0f2c" stroke="#c3ccff"/></g></symbol><symbol id="md-g-live" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path fill="#0a0f2c" d="M0 0h160v120H0z"/><path fill="#5067ff" d="M0 82c50 14 110 14 160 0v38H0z"/><circle cx="80" cy="36" r="17" fill="#fff"/><path fill="#fff" d="M46 91c0-24 13-35 34-35s34 11 34 35c-22 5-46 5-68 0z"/><path fill="#1f3dff" d="M71 63l9 5 9-5v11l-9-5-9 5z"/><path fill="#c3ccff" d="M20 97l20 4-3 16-20-4zM121 101l20-4 3 16-20 4z"/></symbol></svg>
+<section class="md-open md-jackpots on-ink" data-play="jackpots" aria-labelledby="md-h1">
+  <div class="md-words">
+    <h1 id="md-h1">Jackpots</h1>
+    <p class="lede">A shared pot that grows with play and pays out by stated rules.</p>
+    <p class="md-for"><b>Built</b>, ready for its first live launch. For active players.</p>
+  </div>
+  <div class="md-pot"><canvas class="dots" id="md-pot" aria-hidden="true"></canvas><i class="no-js-only md-still"></i><p class="md-pot-sum num" id="md-pot-sum"><b class="t-big">$1,000</b><span>in the pot at 18:00</span></p></div>
+  <div class="md-bar">
+    <h2 class="md-title">Tonight’s jackpot</h2><p class="md-now t-mid" id="md-now">Draw at 22:00. The casino opens the pot with $1,000.</p>
+    <div class="actions"><button class="button solid js-only" type="button" id="md-go">Let an hour pass</button><button class="quiet js-only" type="button" id="md-again" style="visibility:hidden">Start again</button></div>
+    <fieldset class="seg js-only" id="md-split"><legend class="label">Pay it out as</legend><div class="seg-row"><label><input type="radio" name="md-split" value="one" checked><span>One large pot</span></label><label><input type="radio" name="md-split" value="four"><span>Four small pots</span></label></div></fieldset>
+    <ul class="md-key md-terms"><li>$1,000 from the casino at the start</li><li>$1 from the casino for each round</li></ul>
+    <p class="md-terms">Example data. One dot is $1. Every round has the same chance, whatever the stake.</p>
+  </div>
+</section>
+
+<section class="md-view md-wide on-cobalt" aria-labelledby="md-v">
+  <div class="md-view-words">
+    <h2 id="md-v">The pot comes with its rules.</h2>
+    <div class="md-place">
+      <fieldset class="seg js-only" id="md-place"><legend class="label">Where it appears</legend><div class="seg-row"><label><input type="radio" name="md-place" value="block" checked><span>Block</span></label><label><input type="radio" name="md-place" value="page"><span>Page</span></label></div></fieldset>
+      <p data-place="block" class="on"><b class="no-js-only">Block. </b>The pot and the draw time, among the games. A good first place.</p>
+      <p data-place="page"><b class="no-js-only">Page. </b>Room for the full rules of the draw. The player leaves the lobby to read them.</p>
+      <p class="md-ex">Example screens. <a class="quiet" href="preview.html">See it on your site</a></p>
+    </div>
+  </div>
+  <figure class="md-before"><div class="md-screen" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+    </div><figcaption><b>Without it</b> A draw is announced, and its rules are somewhere else.</figcaption></figure>
+  <figure class="md-after"><div class="md-screen with" id="md-screen" data-place="block" aria-hidden="true">
+      <p class="md-top"><b>Your casino</b><span class="num">$24.50</span></p>
+      
+      <div class="md-tiles"><span><svg aria-hidden="true"><use href="#md-g-slots"/></svg><b>Slots</b></span><span><svg aria-hidden="true"><use href="#md-g-roulette"/></svg><b>Roulette</b></span><span><svg aria-hidden="true"><use href="#md-g-crash"/></svg><b>Crash</b></span><span><svg aria-hidden="true"><use href="#md-g-blackjack"/></svg><b>Blackjack</b></span><span><svg aria-hidden="true"><use href="#md-g-bingo"/></svg><b>Bingo</b></span><span><svg aria-hidden="true"><use href="#md-g-football"/></svg><b>Football</b></span><span><svg aria-hidden="true"><use href="#md-g-baccarat"/></svg><b>Baccarat</b></span><span><svg aria-hidden="true"><use href="#md-g-live"/></svg><b>Live</b></span></div>
+      <div class="md-offer"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M4 49A5 5 0 0 1 9 44L91 44A5 5 0 0 1 96 49L96 51.5A5 5 0 0 1 91 56.5L9 56.5A5 5 0 0 1 4 51.5ZM12.5 61H87.5C89 61 90 62 89.8 63.5C88.5 73.5 82.5 81.5 74 86L78 92.5C79 94.3 78 96 76 96H69C67.5 96 66.3 95.3 65.5 94L63 90C59 91 54.5 91.5 50 91.5C45.5 91.5 41 91 37 90L34.5 94C33.7 95.3 32.5 96 31 96H24C22 96 21 94.3 22 92.5L26 86C17.5 81.5 11.5 73.5 10.2 63.5C10 62 11 61 12.5 61ZM17.3 30a9.2 9.2 0 1 0 18.4 0a9.2 9.2 0 1 0 -18.4 0ZM40.8 30a9.2 9.2 0 1 0 18.4 0a9.2 9.2 0 1 0 -18.4 0ZM64.3 30a9.2 9.2 0 1 0 18.4 0a9.2 9.2 0 1 0 -18.4 0ZM29 11.5a9.2 9.2 0 1 0 18.4 0a9.2 9.2 0 1 0 -18.4 0ZM52.6 11.5a9.2 9.2 0 1 0 18.4 0a9.2 9.2 0 1 0 -18.4 0Z"/></svg><div><b>Tonight’s jackpot: $1,600</b><span>Draw at 22:00. Every round has the same chance.</span></div><em>Read the rules</em></div>
+    </div><figcaption><b>With it</b> The pot, the draw time and the rules are on the screen at every visit.</figcaption></figure>
+</section>
+
+<section class="band md-rule md-draw on-white" aria-labelledby="md-r">
+  <p class="t-big num" aria-hidden="true">22:00</p>
+  <div><h2 id="md-r">One draw, with the rules on the screen before it.</h2>
+  <dl>
+    <div><dt>Who pays</dt><dd>In this example the casino pays the whole pot: $1,000 at the start and $1 for each round.</dd></div>
+    <div><dt>Who can win</dt><dd>Every round has the same chance, whatever the stake. The winner is drawn automatically.</dd></div>
+    <div><dt>Who is left out</dt><dd>Players on a break or self-exclusion. A player’s own limits apply to every round. 18+.</dd></div>
+  </dl>
+  <p class="md-terms">Example data.</p></div>
+</section>
+
+<section class="band md-test md-t-side on-tint" aria-labelledby="md-t">
+  <div class="md-head"><h2 id="md-t">Test one large pot against several small ones.</h2>
+    <p>12,400 active players, split at random. The same money is paid out in both versions. The control group does not see the jackpot. Players on a break or self-exclusion are left out before the split.</p></div>
+  <div class="md-groups" id="md-groups" data-key="jackpots" data-split="45,45,10" data-players="12400">
+    <div class="md-stage js-only"><canvas class="dots" id="md-test-dots" aria-hidden="true"></canvas></div>
+    <ol><li><b>One large pot</b><span class="num">5,580 players</span></li><li><b>Several small pots</b><span class="num">5,580 players</span></li><li style="--r:0.222"><b>No jackpot</b><span class="num">1,240 players</span><span>Control group</span></li></ol>
+    <p class="md-terms">Example data. <span class="js-only" id="md-unit"></span></p>
+  </div>
+  <dl class="md-decide">
+    <div><dt>Decides</dt><dd>Net revenue per player after rewards, compared with the control group</dd></div>
+    <div><dt>Also watched</dt><dd>Rounds per player, as a safety signal. <span class="md-event">Your data receives jackpot_<wbr>contribution.</span></dd></div>
+    <div><dt>Main risk</dt><dd>The pot costs more than it brings. Its amount is part of the budget cap you set.</dd></div>
+    <div><dt>Stops at</dt><dd>A player-safety rule, the budget cap or the agreed revenue limit. <a class="quiet" href="experiments.html">See how a test runs</a></dd></div>
+  </dl>
+</section>
+
+<nav class="md-near" aria-label="Other mechanics">
+  <a class="md-next on-cobalt" href="mechanic-coinflip.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M47.4 6.75A2.39 2.39 0 0 0 44.74 4.38L42.08 4.69L36.87 5.91L31.83 7.74L27.04 10.14L22.57 13.07L18.46 16.51L14.78 20.41L11.58 24.7L8.9 29.33L6.78 34.25L5.24 39.38L4.31 44.65L4 50L4.31 55.35L5.24 60.62L6.78 65.75L8.9 70.67L11.58 75.3L14.78 79.59L18.46 83.49L22.57 86.93L27.04 89.86L31.83 92.26L36.87 94.09L42.08 95.31L44.74 95.62A2.39 2.39 0 0 0 47.4 93.25L47.4 65.29A1.2 1.2 0 0 0 45.56 64.27L37.23 69.47A1.2 1.2 0 0 1 35.43 68.16L38.88 54.28A1.2 1.2 0 0 0 38.49 53.07L27.54 43.87A1.2 1.2 0 0 1 28.23 41.76L42.49 40.75A1.2 1.2 0 0 0 43.52 40L47.31 30.64A1.2 1.2 0 0 0 47.4 30.19ZM52.6 6.75A2.39 2.39 0 0 1 55.26 4.38L57.92 4.69L63.13 5.91L68.17 7.74L72.96 10.14L77.43 13.07L81.54 16.51L85.22 20.41L88.42 24.7L91.1 29.33L93.22 34.25L94.76 39.38L95.69 44.65L96 50L95.69 55.35L94.76 60.62L93.22 65.75L91.1 70.67L88.42 75.3L85.22 79.59L81.54 83.49L77.43 86.93L72.96 89.86L68.17 92.26L63.13 94.09L57.92 95.31L55.26 95.62A2.39 2.39 0 0 1 52.6 93.25L52.6 89.17A2 2 0 0 1 54.35 87.19L56.89 86.86L61.1 85.82L65.15 84.3L69 82.33L72.6 79.92L75.9 77.12L78.85 73.96L81.42 70.47L83.57 66.71L85.27 62.73L86.5 58.59L87.25 54.32L87.5 50L87.25 45.68L86.5 41.41L85.27 37.27L83.57 33.29L81.42 29.53L78.85 26.04L75.9 22.88L72.6 20.08L69 17.67L65.15 15.7L61.1 14.18L56.89 13.14L54.35 12.81A2 2 0 0 1 52.6 10.83ZM52.6 35.96A1.08 1.08 0 0 1 54.68 35.56L56.48 40A1.2 1.2 0 0 0 57.51 40.75L71.77 41.76A1.2 1.2 0 0 1 72.46 43.87L61.51 53.07A1.2 1.2 0 0 0 61.12 54.28L64.57 68.16A1.2 1.2 0 0 1 62.77 69.47L53.16 63.47A1.2 1.2 0 0 1 52.6 62.46Z"/></svg><span>Previous mechanic</span><b>Coin flip</b></a>
+  <a class="md-next on-ink" href="mechanic-lock.html"><svg class="md-art " viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M22 44V32C22 16.5 34.5 4 50 4C65.5 4 78 16.5 78 32V44H83C86.9 44 90 47.1 90 51V89C90 92.9 86.9 96 83 96H17C13.1 96 10 92.9 10 89V51C10 47.1 13.1 44 17 44ZM35 44H65V32C65 23.7 58.3 17 50 17C41.7 17 35 23.7 35 32ZM50 56C44.5 56 40.5 60 40.5 65C40.5 68.3 42.3 71 45 72.8L43 82.5C42.7 84 43.6 85 45 85H55C56.4 85 57.3 84 57 82.5L55 72.8C57.7 71 59.5 68.3 59.5 65C59.5 60 55.5 56 50 56Z"/></svg><span>Next mechanic</span><b>Lock</b></a>
+  <p><a class="quiet" href="mechanics.html">All twelve mechanics</a></p>
+</nav>
+
+<section class="closing on-cobalt" aria-labelledby="md-end">
+  <h2 id="md-end">One pot or several? Let us plan the test.</h2>
+  <div><p>In 30 minutes we set the pot, the hour of the draw and the rules. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="studio.html">Try the agent</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/dots.js?v=4782d991" defer></script>
+<script src="assets/mech-art.js?v=3375fd43" defer></script>
+<script src="assets/mechanic.js?v=9a5ccad8" defer></script>
+</body>
+</html>

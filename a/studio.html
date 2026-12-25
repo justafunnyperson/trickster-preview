@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Try the agent: give it a goal and watch the plan appear</title>
+<meta name="claude:search" content="A working example of the Trickster agent for a casino CRM team: choose or write a goal, see the gap, the hypothesis and break-even, two designed versions, the audience, the control group and the budget cap, change them, sign the launch and read a verdict of keep, not proven yet or stop.">
+<meta name="description" content="Give the Trickster agent a goal and watch seven specialists fill in a full test plan. Edit it, sign it and read the result. A scripted example with example data.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3DFF">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/studio.css?v=06561975">
+</head>
+<body class="page-studio">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="cobalt">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html">What you can do</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="st-ask on-cobalt" id="st-ask" aria-labelledby="st-h1">
+  <div class="st-ask-words">
+    <h1 id="st-h1">Give the agent a goal</h1>
+    <p class="lede js-only">Seven specialists turn it into a test plan. You edit it, sign it and see how it ends. This is a scripted example with example data. Nothing goes live.</p>
+    <p class="lede no-js-only">Below is one finished plan, written by seven specialists for the first of these goals. It is a scripted example with example data.</p>
+  </div>
+  <ul class="st-goals">
+    <li><button type="button" data-goal="new"><span>Give new players a reason to come back in their first week.</span></button></li>
+    <li><button type="button" data-goal="quiet"><span>Bring back players who have been quiet for two weeks.</span></button></li>
+    <li><button type="button" data-goal="race"><span>Run a weekend race for regular players.</span></button></li>
+  </ul>
+  <form class="st-own on-white js-only" id="st-form" novalidate>
+    <label class="label" for="st-text">Or write your own goal</label>
+    <input class="st-text" id="st-text" type="text" maxlength="140" autocomplete="off" placeholder="What should change, for whom?" aria-describedby="st-err st-reply st-hint">
+    <button class="button" type="submit">Start the agent</button>
+    <p class="error" id="st-err" hidden>Write a goal first, or choose one of the three above.</p>
+    <p class="error" id="st-reply" hidden></p>
+    <p class="note soft" id="st-hint">Please do not enter personal data. Your words stay on this page.</p>
+  </form>
+</section>
+
+<section class="st-desk" id="st-desk" aria-labelledby="st-goal" data-goal="new">
+  <div class="st-head on-cobalt">
+    <h2 id="st-goal" tabindex="-1">Give new players a reason to come back in their first week.</h2>
+    <div class="st-head-side">
+      <p id="st-match" class="note" hidden></p>
+      <p class="note" id="st-example">Example data in the whole plan.</p>
+      <button class="quiet js-only" type="button" id="st-other">Choose another goal</button>
+    </div>
+  </div>
+  <div class="st-strip on-white js-only" id="st-strip">
+    <div class="st-said"><p id="st-now">The agent is ready</p><p class="st-ex">Example data</p></div>
+    <ol class="st-crew" id="st-crew" aria-hidden="true"><li>Analyst</li><li>Strategist</li><li>Designer</li><li>Builder</li><li>Experimenter</li><li>Guardian</li><li>Controller</li></ol>
+    <div class="st-strip-act"><button class="quiet" type="button" id="st-skip">Show the whole plan</button><button class="quiet" type="button" id="st-back" hidden>Undo my changes</button><a class="button solid small" id="st-jump" href="#st-sign" hidden>Go to the signature</a></div>
+  </div>
+
+  <div class="st-plan">
+    <article class="st-f st-gap on-ink" data-by="Analyst">
+      <p class="st-by">Analyst</p>
+      <h3 id="st-gap-h">They leave between the first visit and the second.</h3>
+      <div class="st-pic" id="st-gap-pic"><svg viewBox="0 0 500 232" aria-hidden="true"><text x="0" y="16">First visit</text><circle cx="6.0" cy="32.0" r="5"/><circle cx="6.0" cy="46.0" r="5"/><circle cx="6.0" cy="60.0" r="5"/><circle cx="22.8" cy="32.0" r="5"/><circle cx="22.8" cy="46.0" r="5"/><circle cx="22.8" cy="60.0" r="5"/><circle cx="39.6" cy="32.0" r="5"/><circle cx="39.6" cy="46.0" r="5"/><circle cx="39.6" cy="60.0" r="5"/><circle cx="56.4" cy="32.0" r="5"/><circle cx="56.4" cy="46.0" r="5"/><circle cx="56.4" cy="60.0" r="5"/><circle cx="73.2" cy="32.0" r="5"/><circle cx="73.2" cy="46.0" r="5"/><circle cx="73.2" cy="60.0" r="5"/><circle cx="90.0" cy="32.0" r="5"/><circle cx="90.0" cy="46.0" r="5"/><circle cx="90.0" cy="60.0" r="5"/><circle cx="106.8" cy="32.0" r="5"/><circle cx="106.8" cy="46.0" r="5"/><circle cx="106.8" cy="60.0" r="5"/><circle cx="123.6" cy="32.0" r="5"/><circle cx="123.6" cy="46.0" r="5"/><circle cx="123.6" cy="60.0" r="5"/><circle cx="140.4" cy="32.0" r="5"/><circle cx="140.4" cy="46.0" r="5"/><circle cx="140.4" cy="60.0" r="5"/><circle cx="157.2" cy="32.0" r="5"/><circle cx="157.2" cy="46.0" r="5"/><circle cx="157.2" cy="60.0" r="5"/><circle cx="174.0" cy="32.0" r="5"/><circle cx="174.0" cy="46.0" r="5"/><circle cx="174.0" cy="60.0" r="5"/><circle cx="190.8" cy="32.0" r="5"/><circle cx="190.8" cy="46.0" r="5"/><circle cx="190.8" cy="60.0" r="5"/><circle cx="207.6" cy="32.0" r="5"/><circle cx="207.6" cy="46.0" r="5"/><circle cx="207.6" cy="60.0" r="5"/><circle cx="224.4" cy="32.0" r="5"/><circle cx="224.4" cy="46.0" r="5"/><circle cx="224.4" cy="60.0" r="5"/><circle cx="241.2" cy="32.0" r="5"/><circle cx="241.2" cy="46.0" r="5"/><circle cx="241.2" cy="60.0" r="5"/><circle cx="258.0" cy="32.0" r="5"/><circle cx="258.0" cy="46.0" r="5"/><circle cx="258.0" cy="60.0" r="5"/><circle cx="274.8" cy="32.0" r="5"/><circle cx="274.8" cy="46.0" r="5"/><circle cx="274.8" cy="60.0" r="5"/><circle cx="291.6" cy="32.0" r="5"/><circle cx="291.6" cy="46.0" r="5"/><circle cx="291.6" cy="60.0" r="5"/><circle cx="308.4" cy="32.0" r="5"/><circle cx="308.4" cy="46.0" r="5"/><circle cx="308.4" cy="60.0" r="5"/><circle cx="325.2" cy="32.0" r="5"/><circle cx="325.2" cy="46.0" r="5"/><circle cx="325.2" cy="60.0" r="5"/><circle cx="342.0" cy="32.0" r="5"/><circle cx="342.0" cy="46.0" r="5"/><circle cx="342.0" cy="60.0" r="5"/><circle cx="358.8" cy="32.0" r="5"/><circle cx="358.8" cy="46.0" r="5"/><circle cx="358.8" cy="60.0" r="5"/><circle cx="375.6" cy="32.0" r="5"/><circle cx="375.6" cy="46.0" r="5"/><circle cx="375.6" cy="60.0" r="5"/><circle cx="392.4" cy="32.0" r="5"/><circle cx="392.4" cy="46.0" r="5"/><circle cx="392.4" cy="60.0" r="5"/><circle cx="409.2" cy="32.0" r="5"/><circle cx="409.2" cy="46.0" r="5"/><circle cx="409.2" cy="60.0" r="5"/><circle cx="426.0" cy="32.0" r="5"/><circle cx="426.0" cy="46.0" r="5"/><circle cx="426.0" cy="60.0" r="5"/><circle cx="442.8" cy="32.0" r="5"/><circle cx="442.8" cy="46.0" r="5"/><circle cx="442.8" cy="60.0" r="5"/><circle cx="459.6" cy="32.0" r="5"/><circle cx="459.6" cy="46.0" r="5"/><circle cx="459.6" cy="60.0" r="5"/><circle cx="476.4" cy="32.0" r="5"/><circle cx="476.4" cy="46.0" r="5"/><circle cx="476.4" cy="60.0" r="5"/><circle cx="493.2" cy="32.0" r="5"/><circle cx="493.2" cy="46.0" r="5"/><circle cx="493.2" cy="60.0" r="5"/><text x="0" y="98">Second visit</text><circle cx="6.0" cy="114.0" r="5"/><circle cx="6.0" cy="128.0" r="5"/><circle cx="6.0" cy="142.0" r="5"/><circle cx="22.8" cy="114.0" r="5"/><circle cx="22.8" cy="128.0" r="5"/><circle cx="22.8" cy="142.0" r="5"/><circle cx="39.6" cy="114.0" r="5"/><circle cx="39.6" cy="128.0" r="5"/><circle cx="39.6" cy="142.0" r="5"/><circle cx="56.4" cy="114.0" r="5"/><circle cx="56.4" cy="128.0" r="5"/><circle cx="56.4" cy="142.0" r="5"/><circle cx="73.2" cy="114.0" r="5"/><circle cx="73.2" cy="128.0" r="5"/><circle cx="73.2" cy="142.0" r="5"/><circle cx="90.0" cy="114.0" r="5"/><circle cx="90.0" cy="128.0" r="5"/><circle cx="90.0" cy="142.0" r="5"/><circle cx="106.8" cy="114.0" r="5"/><circle cx="106.8" cy="128.0" r="5"/><circle cx="106.8" cy="142.0" r="5"/><circle cx="123.6" cy="114.0" r="5"/><circle cx="123.6" cy="128.0" r="5"/><circle cx="123.6" cy="142.0" r="5"/><circle cx="140.4" cy="114.0" r="5"/><circle cx="140.4" cy="128.0" r="5"/><circle cx="140.4" cy="142.0" r="5"/><circle cx="157.2" cy="114.0" r="5"/><circle cx="157.2" cy="128.0" r="5"/><circle cx="157.2" cy="142.0" r="5"/><circle cx="174.0" cy="114.0" r="5"/><circle cx="174.0" cy="128.0" r="5"/><circle cx="174.0" cy="142.0" r="5"/><circle cx="190.8" cy="114.0" r="5"/><circle cx="190.8" cy="128.0" r="5"/><circle cx="190.8" cy="142.0" r="5"/><circle cx="207.6" cy="114.0" r="4.4" class="o"/><circle cx="207.6" cy="128.0" r="4.4" class="o"/><circle cx="207.6" cy="142.0" r="4.4" class="o"/><circle cx="224.4" cy="114.0" r="4.4" class="o"/><circle cx="224.4" cy="128.0" r="4.4" class="o"/><circle cx="224.4" cy="142.0" r="4.4" class="o"/><circle cx="241.2" cy="114.0" r="4.4" class="o"/><circle cx="241.2" cy="128.0" r="4.4" class="o"/><circle cx="241.2" cy="142.0" r="4.4" class="o"/><circle cx="258.0" cy="114.0" r="4.4" class="o"/><circle cx="258.0" cy="128.0" r="4.4" class="o"/><circle cx="258.0" cy="142.0" r="4.4" class="o"/><circle cx="274.8" cy="114.0" r="4.4" class="o"/><circle cx="274.8" cy="128.0" r="4.4" class="o"/><circle cx="274.8" cy="142.0" r="4.4" class="o"/><circle cx="291.6" cy="114.0" r="4.4" class="o"/><circle cx="291.6" cy="128.0" r="4.4" class="o"/><circle cx="291.6" cy="142.0" r="4.4" class="o"/><circle cx="308.4" cy="114.0" r="4.4" class="o"/><circle cx="308.4" cy="128.0" r="4.4" class="o"/><circle cx="308.4" cy="142.0" r="4.4" class="o"/><circle cx="325.2" cy="114.0" r="4.4" class="o"/><circle cx="325.2" cy="128.0" r="4.4" class="o"/><circle cx="325.2" cy="142.0" r="4.4" class="o"/><circle cx="342.0" cy="114.0" r="4.4" class="o"/><circle cx="342.0" cy="128.0" r="4.4" class="o"/><circle cx="342.0" cy="142.0" r="4.4" class="o"/><circle cx="358.8" cy="114.0" r="4.4" class="o"/><circle cx="358.8" cy="128.0" r="4.4" class="o"/><circle cx="358.8" cy="142.0" r="4.4" class="o"/><circle cx="375.6" cy="114.0" r="4.4" class="o"/><circle cx="375.6" cy="128.0" r="4.4" class="o"/><circle cx="375.6" cy="142.0" r="4.4" class="o"/><circle cx="392.4" cy="114.0" r="4.4" class="o"/><circle cx="392.4" cy="128.0" r="4.4" class="o"/><circle cx="392.4" cy="142.0" r="4.4" class="o"/><circle cx="409.2" cy="114.0" r="4.4" class="o"/><circle cx="409.2" cy="128.0" r="4.4" class="o"/><circle cx="409.2" cy="142.0" r="4.4" class="o"/><circle cx="426.0" cy="114.0" r="4.4" class="o"/><circle cx="426.0" cy="128.0" r="4.4" class="o"/><circle cx="426.0" cy="142.0" r="4.4" class="o"/><circle cx="442.8" cy="114.0" r="4.4" class="o"/><circle cx="442.8" cy="128.0" r="4.4" class="o"/><circle cx="442.8" cy="142.0" r="4.4" class="o"/><circle cx="459.6" cy="114.0" r="4.4" class="o"/><circle cx="459.6" cy="128.0" r="4.4" class="o"/><circle cx="459.6" cy="142.0" r="4.4" class="o"/><circle cx="476.4" cy="114.0" r="4.4" class="o"/><circle cx="476.4" cy="128.0" r="4.4" class="o"/><circle cx="476.4" cy="142.0" r="4.4" class="o"/><circle cx="493.2" cy="114.0" r="4.4" class="o"/><circle cx="493.2" cy="128.0" r="4.4" class="o"/><circle cx="493.2" cy="142.0" r="4.4" class="o"/><text x="0" y="180">Third visit</text><circle cx="6.0" cy="196.0" r="5"/><circle cx="6.0" cy="210.0" r="5"/><circle cx="6.0" cy="224.0" r="5"/><circle cx="22.8" cy="196.0" r="5"/><circle cx="22.8" cy="210.0" r="5"/><circle cx="22.8" cy="224.0" r="5"/><circle cx="39.6" cy="196.0" r="5"/><circle cx="39.6" cy="210.0" r="5"/><circle cx="39.6" cy="224.0" r="5"/><circle cx="56.4" cy="196.0" r="5"/><circle cx="56.4" cy="210.0" r="5"/><circle cx="56.4" cy="224.0" r="5"/><circle cx="73.2" cy="196.0" r="5"/><circle cx="73.2" cy="210.0" r="5"/><circle cx="73.2" cy="224.0" r="5"/><circle cx="90.0" cy="196.0" r="5"/><circle cx="90.0" cy="210.0" r="5"/><circle cx="90.0" cy="224.0" r="5"/><circle cx="106.8" cy="196.0" r="5"/><circle cx="106.8" cy="210.0" r="5"/><circle cx="106.8" cy="224.0" r="5"/><circle cx="123.6" cy="196.0" r="5"/><circle cx="123.6" cy="210.0" r="5"/><circle cx="123.6" cy="224.0" r="5"/><circle cx="140.4" cy="196.0" r="5"/><circle cx="140.4" cy="210.0" r="5"/><circle cx="140.4" cy="224.0" r="5"/><circle cx="157.2" cy="196.0" r="4.4" class="o"/><circle cx="157.2" cy="210.0" r="4.4" class="o"/><circle cx="157.2" cy="224.0" r="4.4" class="o"/><circle cx="174.0" cy="196.0" r="4.4" class="o"/><circle cx="174.0" cy="210.0" r="4.4" class="o"/><circle cx="174.0" cy="224.0" r="4.4" class="o"/><circle cx="190.8" cy="196.0" r="4.4" class="o"/><circle cx="190.8" cy="210.0" r="4.4" class="o"/><circle cx="190.8" cy="224.0" r="4.4" class="o"/><circle cx="207.6" cy="196.0" r="4.4" class="o"/><circle cx="207.6" cy="210.0" r="4.4" class="o"/><circle cx="207.6" cy="224.0" r="4.4" class="o"/><circle cx="224.4" cy="196.0" r="4.4" class="o"/><circle cx="224.4" cy="210.0" r="4.4" class="o"/><circle cx="224.4" cy="224.0" r="4.4" class="o"/><circle cx="241.2" cy="196.0" r="4.4" class="o"/><circle cx="241.2" cy="210.0" r="4.4" class="o"/><circle cx="241.2" cy="224.0" r="4.4" class="o"/><circle cx="258.0" cy="196.0" r="4.4" class="o"/><circle cx="258.0" cy="210.0" r="4.4" class="o"/><circle cx="258.0" cy="224.0" r="4.4" class="o"/><circle cx="274.8" cy="196.0" r="4.4" class="o"/><circle cx="274.8" cy="210.0" r="4.4" class="o"/><circle cx="274.8" cy="224.0" r="4.4" class="o"/><circle cx="291.6" cy="196.0" r="4.4" class="o"/><circle cx="291.6" cy="210.0" r="4.4" class="o"/><circle cx="291.6" cy="224.0" r="4.4" class="o"/><circle cx="308.4" cy="196.0" r="4.4" class="o"/><circle cx="308.4" cy="210.0" r="4.4" class="o"/><circle cx="308.4" cy="224.0" r="4.4" class="o"/><circle cx="325.2" cy="196.0" r="4.4" class="o"/><circle cx="325.2" cy="210.0" r="4.4" class="o"/><circle cx="325.2" cy="224.0" r="4.4" class="o"/><circle cx="342.0" cy="196.0" r="4.4" class="o"/><circle cx="342.0" cy="210.0" r="4.4" class="o"/><circle cx="342.0" cy="224.0" r="4.4" class="o"/><circle cx="358.8" cy="196.0" r="4.4" class="o"/><circle cx="358.8" cy="210.0" r="4.4" class="o"/><circle cx="358.8" cy="224.0" r="4.4" class="o"/><circle cx="375.6" cy="196.0" r="4.4" class="o"/><circle cx="375.6" cy="210.0" r="4.4" class="o"/><circle cx="375.6" cy="224.0" r="4.4" class="o"/><circle cx="392.4" cy="196.0" r="4.4" class="o"/><circle cx="392.4" cy="210.0" r="4.4" class="o"/><circle cx="392.4" cy="224.0" r="4.4" class="o"/><circle cx="409.2" cy="196.0" r="4.4" class="o"/><circle cx="409.2" cy="210.0" r="4.4" class="o"/><circle cx="409.2" cy="224.0" r="4.4" class="o"/><circle cx="426.0" cy="196.0" r="4.4" class="o"/><circle cx="426.0" cy="210.0" r="4.4" class="o"/><circle cx="426.0" cy="224.0" r="4.4" class="o"/><circle cx="442.8" cy="196.0" r="4.4" class="o"/><circle cx="442.8" cy="210.0" r="4.4" class="o"/><circle cx="442.8" cy="224.0" r="4.4" class="o"/><circle cx="459.6" cy="196.0" r="4.4" class="o"/><circle cx="459.6" cy="210.0" r="4.4" class="o"/><circle cx="459.6" cy="224.0" r="4.4" class="o"/><circle cx="476.4" cy="196.0" r="4.4" class="o"/><circle cx="476.4" cy="210.0" r="4.4" class="o"/><circle cx="476.4" cy="224.0" r="4.4" class="o"/><circle cx="493.2" cy="196.0" r="4.4" class="o"/><circle cx="493.2" cy="210.0" r="4.4" class="o"/><circle cx="493.2" cy="224.0" r="4.4" class="o"/></svg></div>
+      <p class="note soft" id="st-gap-p">12,400 new players fit the goal. The gap is drawn to show the idea. It is not a measured share.</p>
+    </article>
+
+    <article class="st-f st-hyp on-white" data-by="Strategist">
+      <p class="st-by">Strategist</p>
+      <h3 class="sr">The hypothesis</h3>
+      <p class="st-claim"><span id="st-if">If new players get</span> <span class="st-pick"><span id="st-mech-t">a three-day mission</span><select id="st-mech" class="js-only" aria-label="Mechanic"><option value="missions">a three-day mission</option><option value="claimer">a five-day claim</option><option value="wheel">a fortune wheel</option><option value="race">a weekend race</option></select></span> with <span id="st-rew-t">10 free spins</span>, <span id="st-then">more of them come back in their first week.</span></p>
+      <p class="note soft js-only" id="st-hyp-hint">Change the underlined words. The reward and the rest of the plan follow.</p>
+      <div class="st-hyp-why">
+        <div class="st-even" id="st-even-box"><p class="st-fig num" id="st-even">$0.39</p><p class="note" id="st-even-p">more per player, before rewards, is the break-even. It covers $4,310 of expected rewards for 11,160 players.</p><p class="note soft no-js-only">Example data</p></div>
+        <div class="st-why"><p class="note"><b>Why this mechanic.</b> <span id="st-why">At our first operator, new players who played on two or more days in a week were more likely to become regulars.</span></p><p class="note" id="st-ruled-p"><b>Ruled out.</b> <span id="st-ruled">A larger first bonus. A big first deposit did not predict a regular player.</span></p></div>
+      </div>
+    </article>
+
+    <article class="st-f st-two on-tint" data-by="Designer">
+      <p class="st-by">Designer</p>
+      <h3>Two versions, as the player sees them</h3>
+      <div class="st-screens">
+        <figure><div class="st-screen st-a" id="st-a"><p class="t">Play on three days</p><p class="s">Reward: 10 free spins</p><div class="mid"><div class="days3"><i class="on">Day 1</i><i>Day 2</i><i>Day 3</i></div></div><div class="foot-row"><button class="st-play js-only" type="button" data-v="a">Play on day 2</button><small>18+. Terms are shown before you join.</small></div></div><figcaption class="note"><b>Version A</b> <span id="st-a-t">puts the days first.</span></figcaption></figure>
+        <figure><div class="st-screen st-b" id="st-b"><p class="big">10</p><p class="t">free spins</p><p class="s">for playing on three days</p><div class="mid"><div class="bars"><i class="on">Day 1</i><i>Day 2</i><i>Day 3</i></div></div><div class="foot-row"><button class="st-play js-only" type="button" data-v="b">Play on day 2</button><small>18+. Terms are shown before you join.</small></div></div><figcaption class="note"><b>Version B</b> <span id="st-b-t">puts the reward first.</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="st-f st-who on-white" data-by="Builder">
+      <p class="st-by">Builder</p>
+      <h3 id="st-who-h">12,400 players match</h3>
+      <p id="st-who-p">New players who made a first deposit.</p>
+      <h4>Left out of every offer</h4>
+      <ul class="st-out" id="st-out"><li>Players on a break</li><li>Self-excluded players</li></ul>
+      <h4>Ready to send</h4>
+      <p class="note">Rules, screens, one email and one banner. Your CRM sends the email.</p>
+    </article>
+
+    <article class="st-f st-split on-cobalt" data-by="Experimenter">
+      <p class="st-by">Experimenter</p>
+      <div class="st-split-top">
+        <h3>Split at random, for 14 days</h3>
+        <div class="st-ctl js-only"><div class="range-head"><label class="label" for="st-ctl">Control group</label><output for="st-ctl"></output></div><input class="range" type="range" id="st-ctl" min="2" max="50" value="10"></div>
+      </div>
+      <div class="st-band js-only"><canvas class="dots" id="st-dots" aria-hidden="true"></canvas></div>
+      <div class="st-groups" id="st-groups" style="--c:10">
+        <p><b class="num" id="st-na">5,580</b><span>version A</span></p>
+        <p><b class="num" id="st-nb">5,580</b><span>version B</span></p>
+        <p class="st-none"><b class="num" id="st-nc">1,240</b><span>control group, no offer</span></p>
+      </div>
+      <p class="note st-split-note"><span id="st-unit"></span> A bigger control group gives a surer answer and costs more reach.<span class="no-js-only"> Example data</span></p>
+    </article>
+
+    <article class="st-f st-limits on-white" data-by="Guardian">
+      <p class="st-by">Guardian</p>
+      <h3>The most it can cost</h3>
+      <p class="st-cap num" id="st-cap-t">$5,000</p>
+      <div class="js-only"><label class="sr" for="st-cap">Budget cap</label><input class="range" type="range" id="st-cap" min="1000" max="20000" step="500" value="5000"></div>
+      <p class="note" id="st-cap-p">At this cost the campaign stops at once. The agent cannot raise the cap.<span class="no-js-only"> Example data</span></p>
+      <p class="note">It also stops if a player-safety rule fires or net revenue falls below the limit you agreed.</p>
+    </article>
+
+    <article class="st-f st-sign on-tint" id="st-sign" aria-labelledby="st-sign-h">
+      <h3 id="st-sign-h" tabindex="-1">Nothing starts until you sign.</h3>
+      <p id="st-sign-p">Your signature covers the offer, the players, the split and the cap. After it, the terms cannot change.</p>
+      <div class="st-pad js-only" id="st-pad"><svg aria-hidden="true"><path/></svg><span class="note soft" id="st-pad-hint">Draw a line here, or only press the button</span></div>
+      <div class="actions"><button class="button js-only" type="button" id="st-go">Sign the launch</button><p class="note" id="st-sign-n">The example does not keep or send your signature.</p></div>
+    </article>
+
+    <article class="st-f st-answer on-ink" id="st-answer" data-by="Controller" aria-labelledby="st-verdict">
+      <p class="st-by">Controller</p>
+      <div class="st-run js-only" id="st-run">
+        <p class="st-day" id="st-day">Day 1 of 14</p>
+        <ol class="st-days" id="st-days" aria-hidden="true"></ol>
+        <p class="note num" id="st-spent"></p>
+        <button class="button line small" type="button" id="st-stop">Stop the test</button>
+      </div>
+      <div class="st-end" id="st-end">
+        <h3 class="st-verdict" id="st-verdict" tabindex="-1">Keep</h3>
+        <div class="st-end-p"><p id="st-end-1">With the mission a player brought $18.40 in net revenue, and $17.78 in the control group. The difference is +$0.62, likely between +$0.20 and +$1.04. For 11,160 players that is +$6,919 after rewards.</p>
+        <p id="st-end-2" class="soft">The agent proposes a wider launch, in steps. You sign that too.</p>
+        <div class="actions js-only"><button class="button solid" type="button" id="st-again">Change the plan</button><button class="quiet" type="button" id="st-next">Try another goal</button></div></div>
+      </div>
+      <div class="st-scale" id="st-scale" style="--l:40%;--w:28%">
+        <div class="st-line"><i class="st-zero"></i><i class="st-bar"></i><b class="num st-lo" id="st-lo">+$0.20</b><b class="num st-hi" id="st-hi">+$1.04</b></div>
+        <div class="st-ends"><span>earns less</span><span class="st-same"><span class="st-wide">same as the </span>control group</span><span>earns more</span></div>
+        <p class="note soft" id="st-scale-p">Net revenue per player, compared with the control group. Rewards are already taken off, so anything above $0 pays. Example data</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="closing st-close on-cobalt" aria-labelledby="st-end-h">
+  <h2 id="st-end-h">Now give it a goal from your casino.</h2>
+  <div><p>In 30 minutes we look at one live promotion, sketch a fair test and work out what it must earn. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="preview.html">See it on your site</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html" aria-current="page">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/dots.js?v=4782d991" defer></script>
+<script src="assets/studio.js?v=9ed3df12" defer></script>
+</body>
+</html>

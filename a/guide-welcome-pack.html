@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome pack guide: test it before you pay for everyone</title>
+<meta name="claude:search" content="How to test a casino welcome pack against a control group: hypothesis, audience, limits, break-even formula and calculator, how to read 28% against 25% second deposits, what to check before launch and when to keep, change or stop.">
+<meta name="description" content="A worked example for casino teams: the problem, the hypothesis, who gets the welcome pack, the limits, a break-even calculator and the numbers you need for a decision.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="webfonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css?v=91545df0">
+<link rel="stylesheet" href="assets/guide-welcome-pack.css?v=3095767d">
+</head>
+<body class="page-guide-welcome-pack">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar" data-ground="white">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="what-you-can-do.html" aria-current="true">What you can do</a>
+      <a href="mechanics.html">Mechanics</a>
+      <a href="proof.html">Proof</a>
+      <a href="trust.html">Trust</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
+    <a class="button small" href="book.html">Book a review</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="gw-open on-white" aria-labelledby="gw-h1">
+  <h1 id="gw-h1">Does your welcome pack pay for itself?</h1>
+  <div class="gw-open-words">
+    <p class="lede">A pack for every new depositor also pays the players who would have stayed anyway. This guide takes one pack from the problem to the numbers you need for a decision.</p>
+    <div class="actions"><a class="button" href="#break-even">Find your break-even</a> <a class="quiet" href="#result">Read the result</a></div>
+  </div>
+  <div class="gw-hundred">
+    <p class="gw-read"><span>Of 100 new depositors with the pack</span> <span class="soft">Example data</span></p>
+    <ul class="gw-keys">
+      <li class="a"><b>25</b> make a second deposit, and would have without the pack</li>
+      <li class="p"><b>3</b> make one because of the pack</li>
+      <li class="n"><b>72</b> do not make one</li>
+    </ul>
+    <div class="gw-dots" aria-hidden="true"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="gw-problem on-ink" aria-labelledby="gw-h-problem">
+  <div class="gw-talk">
+    <p class="gw-q"><span>You</span>Where do we lose new depositors?</p>
+    <p class="gw-a"><span>The agent</span>Between the first and the second visit. 75 of 100 new depositors do not deposit again within 28 days.</p>
+    <p class="example soft">Example data</p>
+  </div>
+  <div class="gw-text">
+    <h2 id="gw-h-problem">You pay everyone to change a few.</h2>
+    <p>The usual welcome pack goes to every new player and is judged by how many bonuses were claimed. That count goes up whether or not the pack changed anything. The cost is checked at the end of the month, and the pack is then repeated or replaced without evidence.</p>
+    <p>To see what the pack changes, some new depositors have to go without it. Then there is a number to compare with, and you can see whether the pack earned its cost.</p>
+    <p>Before you go on, decide one thing: is this the problem you want to solve first? The agent proposes it. You choose it.</p>
+  </div>
+</section>
+
+<section class="gw-plan on-white" aria-labelledby="gw-h-plan">
+  <div class="gw-plan-top">
+    <h2 id="gw-h-plan">Write the test down before the first bonus.</h2>
+    <div>
+      <h3>Hypothesis</h3>
+      <p class="t-mid">If new depositors get the pack as a mission, more of them will make a second deposit within 28 days, and they will bring more than the pack costs.</p>
+    </div>
+  </div>
+  <figure class="gw-fields">
+    <div class="gw-with"><p><b>10,000</b> get the pack</p></div>
+    <div class="gw-without"><p><b>10,000</b> get your usual experience</p></div>
+    <figcaption class="example soft">Example data. One dot is 10 players.</figcaption>
+  </figure>
+  <div class="gw-plan-text">
+    <div>
+      <h3>Who gets it</h3>
+      <p>New depositors, assigned to one of the two groups at random. They stay in that group for all 28 days. Players on a break or self-exclusion are left out before the split. Players in the control group lose nothing they were promised.</p>
+    </div>
+    <div>
+      <h3>Limits</h3>
+      <p>You agree a cost cap with finance. At the cap, or at a player-safety limit, the campaign stops at once. You can stop it on any day. A named person signs the launch, and the terms cannot change after that.</p>
+    </div>
+    <div>
+      <h3>What decides</h3>
+      <p>One number: net revenue per player after rewards, compared with the control group. Second deposits explain the result. They do not decide it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gw-calc on-cobalt" id="break-even" data-hold-header aria-labelledby="gw-h-calc">
+  <div class="gw-calc-words">
+    <h2 id="gw-h-calc">What must the pack earn?</h2>
+    <p class="lede js-only">Set your own numbers. The answer is a threshold. It does not predict your result.</p>
+    <p class="lede no-js-only">An example with a $6 reward. The answer is a threshold. It does not predict a result.</p>
+  </div>
+  <div class="gw-answer">
+    <p class="gw-answer-line">Revenue per player must rise by at least</p>
+    <p class="gw-pct num" id="gw-pct">6.0%</p>
+    <div class="gw-bar" aria-hidden="true"><i class="gw-usual" id="gw-usual"></i><i class="gw-more" id="gw-more"></i></div>
+    <p class="gw-bar-key num"><span><b id="gw-base">$40.00</b> usual revenue</span> <span><b id="gw-add">+$2.40</b> to pay for the pack</span></p>
+  </div>
+  <div class="gw-set">
+    <div class="js-only">
+      <div class="range-head"><label class="label" for="gw-cost">Reward cost per player who takes it</label><output for="gw-cost"></output></div>
+      <input class="range" type="range" id="gw-cost" min="1" max="30" value="6">
+    </div>
+    <div class="js-only">
+      <div class="range-head"><label class="label" for="gw-take">Players who take the reward</label><output for="gw-take"></output></div>
+      <input class="range" type="range" id="gw-take" min="5" max="100" step="5" value="40">
+    </div>
+    <div class="js-only">
+      <div class="range-head"><label class="label" for="gw-rev">Usual revenue per player</label><output for="gw-rev"></output></div>
+      <input class="range" type="range" id="gw-rev" min="10" max="200" step="5" value="40">
+    </div>
+    <div class="gw-formula">
+      <p>Reward cost × share who take it ÷ usual revenue</p>
+      <p class="num" id="gw-sum">$6 × 40% ÷ $40 = 6.0%</p>
+      <p>Usual revenue is per player over the same 28 days, before reward costs. The numbers you start with are example data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gw-result on-white" id="result" aria-labelledby="gw-h-result">
+  <div class="gw-result-top">
+    <h2 id="gw-h-result">After 28 days, the pack added 3 points.</h2>
+    <p>Players who made a second deposit, out of 10,000 in each group. <span class="example soft">Example data</span></p>
+  </div>
+  <figure class="gw-chart" id="gw-chart">
+    <div class="gw-row gw-r1"><i></i><p><b>28%</b> with the pack</p></div>
+    <div class="gw-row gw-r2"><i></i><p><b>25%</b> control group</p></div>
+    <div class="gw-likely"><i></i></div>
+    <figcaption>The real effect is likely between <b>+1.8</b> and <b>+4.2</b> points.</figcaption>
+  </figure>
+  <div class="gw-result-text">
+    <p class="t-mid">About 300 more players came back with a deposit. The other 2,500 would have done so without the pack.</p>
+    <p>The whole likely range is above zero, so the pack most likely changed what players do. It says nothing yet about money: every player who took the reward was paid, including those who would have come back anyway.</p>
+  </div>
+</section>
+
+<section class="gw-money on-tint" aria-labelledby="gw-h-money">
+  <h2 id="gw-h-money">Check net revenue next. More deposits can still cost more than they bring.</h2>
+  <div class="gw-sum">
+    <p><b>$24,000</b> 10,000 players, 40% of them take a $6 reward</p>
+    <p><b>300</b> more players who came back</p>
+    <p class="gw-each"><b>$80</b> in rewards for each of them</p>
+    <p class="example soft">Worked out from the example data above</p>
+  </div>
+  <div class="gw-ends">
+    <h3>The decision waits for net revenue</h3>
+    <p>In this example the pack must bring at least <b class="num">$2.40</b> more revenue per player to pay for its rewards. Second deposits cannot show that. So the last number to read is net revenue per player after rewards, compared with the control group.</p>
+    <dl>
+      <div><dt>Keep</dt><dd>The whole likely range is above the control group. Widen the pack in steps.</dd></div>
+      <div><dt>Change</dt><dd>The likely range still includes zero. Not proven yet is a result: wait for more data or test a new version.</dd></div>
+      <div><dt>Stop</dt><dd>The pack earns less than it pays out. The reason stays on record for the next hypothesis.</dd></div>
+    </dl>
+    <p class="gw-real">At one live operator, the best of three welcome packs gave 43% more play time in the first 24 hours, against a randomised control group. It is an early result and does not show net revenue. <a href="proof.html">Read the proof</a></p>
+  </div>
+</section>
+
+<section class="gw-checks on-ink" data-hold-header aria-labelledby="gw-h-checks">
+  <div class="gw-checks-head">
+    <h2 id="gw-h-checks">Before you launch</h2>
+    <p class="gw-count js-only" id="gw-count"><b class="num">0 of 5</b> <span>done</span></p>
+  </div>
+  <div class="gw-list" id="gw-list">
+    <label class="check"><input type="checkbox"><span>Player groups are assigned at random</span></label>
+    <label class="check"><input type="checkbox"><span>Exclusions are applied</span></label>
+    <label class="check"><input type="checkbox"><span>Terms are visible to players</span></label>
+    <label class="check"><input type="checkbox"><span>The cost cap is agreed with finance</span></label>
+    <label class="check"><input type="checkbox"><span>One metric decides the result</span></label>
+  </div>
+</section>
+
+<section class="gw-questions on-white" aria-labelledby="gw-h-questions">
+  <h2 id="gw-h-questions">Questions teams ask</h2>
+  <div>
+    <details class="fold" open><summary>Is it fair to leave out half the players?</summary><p>The control group gets your usual experience. Nobody loses anything they were promised. After the test, everyone can receive the better version.</p></details>
+    <details class="fold"><summary>How many players do we need?</summary><p>It depends on how small a change you want to see. The agent shows the number before launch and says when a test is too small.</p></details>
+    <details class="fold"><summary>Can we stop early?</summary><p>Yes, at any time. Safety and cost rules stop the test automatically. A result read too early is marked as not final.</p></details>
+    <details class="fold"><summary>What if the pack does not work?</summary><p>You keep a written record of what was tested and why it stopped. That is cheaper than running the pack for a year.</p></details>
+  </div>
+</section>
+
+<section class="closing on-cobalt" aria-labelledby="gw-end">
+  <h2 id="gw-end">Run this with your own welcome pack.</h2>
+  <div>
+    <p>In 30 minutes we look at your offer, set up the comparison with you and work out what it must earn. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="what-you-can-do.html">See other problems</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Product</li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The agents</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html" aria-current="page">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a review</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=256b053c" defer></script>
+<script src="assets/guide-welcome-pack.js?v=4b1a98a6" defer></script>
+</body>
+</html>
