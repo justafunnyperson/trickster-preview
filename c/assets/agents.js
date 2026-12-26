@@ -23,7 +23,7 @@
   /* ---------- Experimenter: the groups follow the sentence ---------- */
   const ink = $('#ag-ink'), signBtn = $('#ag-sign'), NOT = $('.sig-by', ink).textContent;
   let signed = false;
-  const write = (on) => { signed = on; T.sign(ink, on, on ? 'Signed by you. In a real test, the launch starts now.' : NOT); signBtn.textContent = on ? 'Remove the signature' : 'Sign the launch'; signBtn.classList.toggle('line', on); };
+  const write = (on) => { signed = on; T.sign(ink, on, on ? 'Signed by you. In a real test, the launch can go ahead now.' : NOT); signBtn.textContent = on ? 'Remove the signature' : 'Sign the launch'; signBtn.classList.toggle('line', on); };
   T.press(signBtn, () => { write(!signed); say($('.sig-by', ink).textContent); });
   const split = $('#ag-split'), parts = $$('.ag-g', split), ALL = 12400;
   T.brief($('#ag-brief'), (w, changed, byUser) => {

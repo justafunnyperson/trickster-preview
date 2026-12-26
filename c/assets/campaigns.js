@@ -82,7 +82,7 @@
       T.sign(ink, signed, signed ? 'Signed by you, in this example' : 'A named person on your team signs here');
       go.textContent = signed ? 'Remove the signature' : 'Sign the launch'; go.classList.toggle('line', signed);
       go.setAttribute('aria-disabled', String(!signed && todo > 0));
-      left.textContent = signed ? `In a real campaign, ${T.num(offered)} players would now get screen A or B, and ${T.num(g.sizes[2])} would get nothing. This is an example, so nothing was sent.` : LEFT[todo];
+      left.textContent = signed ? `In a real campaign, ${T.num(offered)} players would get screen A or B, and ${T.num(g.sizes[2])} would get nothing. This is an example, so nothing was sent.` : LEFT[todo];
     }
     /* the look is part of what was signed */
     skins.disabled = signed; $('legend', skins).textContent = signed ? 'Casino style, closed after your signature' : 'Casino style';

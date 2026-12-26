@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       kit: 'new', who: 'new players', players: 12400, mech: 'mission', ctl: 10, min: 2, max: 50, step: 1, cap: 5000,
       say: (how) => ['Bring back ', ['gap', 'new players after the first visit'], ' with ', ['plan', how]],
       then: 'more of them come back in their first week.', line: 'new players match. They leave between the first visit and the second.',
-      why: 'At our first operator, new players who played on two or more days in a week were more likely to become regulars.', ruled: 'A larger first bonus. A big first deposit did not predict a regular player.',
+      why: 'In this example, new players leave between the first visit and the second. A task for three days gives them a reason to come back.', ruled: 'A larger first bonus. It is paid on the first visit, before the gap.',
       left: 'Players on a break or self-exclusion',
     },
     quiet: {
@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
     T.say('The agent’s campaign is back.'); if (refused()) S.kind = 'stop';
   });
 
-  /* ---------- the specialists at work ---------- */
+  /* ---------- the agents at work ---------- */
   const WORK = [
     ['Analyst', 'looks for the gap', ['gap'], 1250], ['Strategist', 'writes the hypothesis', ['plan'], 1350], ['Designer', 'draws two screens', ['a', 'b'], 1900],
     ['Builder', 'makes banner and email', ['banner', 'mail'], 1800], ['Experimenter', 'splits the players', ['split'], 1200], ['Guardian', 'sets the limit', ['cap'], 1100],

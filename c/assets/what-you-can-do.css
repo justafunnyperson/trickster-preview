@@ -13,7 +13,7 @@
 .wc-lede .quiet { flex: none; white-space: nowrap; margin-bottom: -8px; }
 
 .wc-out { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 24.6vw, 660px); gap: clamp(24px, 2.8vw, 80px); margin-top: clamp(24px, 2.4vw, 64px); align-items: start; }
-.wc-sheet { display: flex; flex-direction: column; padding: clamp(20px, 2.7vw, 76px); container: none; }
+.wc-sheet { --fg: var(--ink); display: flex; flex-direction: column; padding: clamp(20px, 2.7vw, 76px); container: none; }
 .wc-sheet .wc-if { font: 700 clamp(24px, 2.75vw, 74px)/1.1 var(--display); letter-spacing: -.022em; text-wrap: balance; min-height: 2.2em; }
 .wc-groups { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: clamp(16px, 1.7vw, 48px); }
 .wc-groups h2 { font-size: clamp(19px, 1.45vw, 38px); letter-spacing: -.01em; line-height: 1.2; }

@@ -119,3 +119,4 @@
   .bk-look .brief { line-height: 1.5; }
 }
 @media (max-width: 360px) { .bk-sheet-top h2 { font-size: 27px; } .bk-sheet-top p { font-size: 20px; } }
+.bk-other { margin-top: 1.4em; padding-top: 1em; border-top: 2px solid var(--fg); }

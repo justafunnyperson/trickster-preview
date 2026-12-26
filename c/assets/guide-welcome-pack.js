@@ -29,7 +29,7 @@
     if (!all && signed) { signed = false; T.sign(ink, false, FIRST); }
     button.setAttribute('aria-disabled', String(!all));
     button.textContent = signed ? 'Remove the signature' : 'Sign the example';
-    count.textContent = signed ? 'Signed. In a real test, the launch starts now and the terms cannot change.' : all ? 'All five checks are done. The plan is ready to sign.' : `Tick all five checks to sign. ${n} of ${boxes.length} done.`;
+    count.textContent = signed ? 'Signed. In a real test, the launch can go ahead now and the terms cannot change.' : all ? 'All five checks are done. The plan is ready to sign.' : `Tick all five checks to sign. ${n} of ${boxes.length} done.`;
     if (byUser) say(count.textContent);
   };
   boxes.forEach((b) => { b.checked = false; b.addEventListener('change', () => tally(true)); });

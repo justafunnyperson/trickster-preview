@@ -12,7 +12,7 @@
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/funneldisplay/v3/B50WF7FGv37QNVWgE0ga--4Pbb6dDYs0gnHA.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2">
-<link rel="stylesheet" href="assets/base.css?v=fbf3dc8b">
+<link rel="stylesheet" href="assets/base.css?v=059feb7d">
 <link rel="stylesheet" href="assets/pieces.css?v=69a4699b">
 <link rel="stylesheet" href="assets/mechanics.css?v=b66f00a7">
 <link rel="stylesheet" href="assets/screens.css?v=df791587">
@@ -146,15 +146,52 @@
   <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <div class="menu" id="menu">
     <nav aria-label="Main">
-      <a href="how-it-works.html">How it works</a>
-      <a href="what-you-can-do.html">What you can do</a>
-      <a href="mechanics.html" aria-current="page">Mechanics</a>
-      <a href="proof.html">Proof</a>
-      <a href="trust.html">Trust</a>
-      <a href="pricing.html">Pricing</a>
+      <ul class="mn">
+      <li><a class="mn-top no-js-only" href="how-it-works.html">Product</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-product">Product</button>
+      <div class="mn-panel" id="mn-product">
+        <div class="mn-group"><p class="mn-title" id="mn-product-0">The engine</p><ul class="mn-list" aria-labelledby="mn-product-0">
+          <li><a href="how-it-works.html"><b>How it works</b><span>From your goal to the report</span></a></li>
+          <li><a href="agents.html"><b>The seven agents</b><span>Who does what for you</span></a></li>
+          <li><a href="what-you-can-do.html"><b>What you can do</b><span>Six requests, six finished plans</span></a></li>
+          <li><a href="campaigns.html"><b>Campaigns</b><span>Screens, emails and banners</span></a></li>
+          <li><a href="predictions.html"><b>Predictions</b><span>Who may deposit again</span></a></li>
+        </ul></div>
+        <div class="mn-group"><p class="mn-title" id="mn-product-1">Why trust it</p><ul class="mn-list" aria-labelledby="mn-product-1">
+          <li><a href="proof.html"><b>Proof</b><span>Measured at one live operator</span></a></li>
+          <li><a href="experiments.html"><b>Experiments</b><span>Always a group with no offer</span></a></li>
+          <li><a href="trust.html"><b>Trust</b><span>Who signs, where data stays</span></a></li>
+        </ul></div>
+      </div></li>
+      <li><a class="mn-top no-js-only" href="mechanics.html" aria-current="true">Mechanics</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-mechanics" aria-current="true">Mechanics</button>
+      <div class="mn-panel" id="mn-mechanics">
+        <ul class="mn-wall">
+          <li><a href="mechanic-missions.html"><img src="assets/menu/missions.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Missions</b><span>Live</span></a></li>
+          <li><a href="mechanic-wheel.html"><img src="assets/menu/wheel.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Fortune wheel</b><span>Live</span></a></li>
+          <li><a href="mechanic-claimer.html"><img src="assets/menu/claimer.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Daily claimer</b></a></li>
+          <li><a href="mechanic-piggy.html"><img src="assets/menu/piggy.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Piggy bank</b></a></li>
+          <li><a href="mechanic-tournaments.html"><img src="assets/menu/tournaments.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Tournaments</b></a></li>
+          <li><a href="mechanic-lootboxes.html"><img src="assets/menu/lootboxes.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Lootboxes</b></a></li>
+          <li><a href="mechanic-banners.html"><img src="assets/menu/banners.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Smart banners</b></a></li>
+          <li><a href="mechanic-gives.html"><img src="assets/menu/gives.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Gives</b></a></li>
+          <li><a href="mechanic-coinflip.html"><img src="assets/menu/coinflip.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Coin flip</b></a></li>
+          <li><a href="mechanic-jackpots.html"><img src="assets/menu/jackpots.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Jackpots</b></a></li>
+          <li><a href="mechanic-lock.html"><img src="assets/menu/lock.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Lock</b></a></li>
+          <li><a href="mechanic-shop.html"><img src="assets/menu/shop.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Bonus shop</b></a></li>
+        </ul>
+        <p class="mn-more"><a class="quiet" href="mechanics.html" aria-current="page">All twelve, by goal</a></p>
+      </div></li>
+      <li><a class="mn-top no-js-only" href="studio.html">Try it</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-try">Try it</button>
+      <div class="mn-panel" id="mn-try">
+        <div class="mn-group"><ul class="mn-list">
+          <li><a href="studio.html"><b>Try the agent</b><span>Give a goal, watch it build the campaign</span></a></li>
+          <li><a href="demo.html"><b>Play in the demo casino</b><span>Be the player, read the record</span></a></li>
+          <li><a href="preview.html"><b>See it on your site</b><span>Put a promotion on your screenshot</span></a></li>
+        </ul></div>
+      </div></li>
+      <li><a class="mn-top" href="pricing.html">Pricing</a></li>
+      </ul>
     </nav>
-    <p class="menu-more"><a class="quiet" href="studio.html">Try the agent</a> <a class="quiet" href="demo.html">Demo casino</a></p>
-    <a class="button small" href="book.html">Book a review</a>
+    <p class="mn-act"><a class="mn-try" href="studio.html">Try the agent</a> <a class="button small" href="book.html">Book a demo</a></p>
   </div>
 </header>
 
@@ -162,7 +199,7 @@
 <section class="me-open on-steel" id="me-open" aria-labelledby="me-h1">
   <div class="me-ask">
     <h1 id="me-h1">Say the goal,<br>see the screen</h1>
-    <p class="lede">Twelve mechanics in your brand, shown as a player sees them.</p>
+    <p class="lede">Twelve mechanics that the agents build in your brand and test for you.</p>
     <p class="brief mid" id="me-brief">I want <span class="pick"><span class="pick-t">new players to come back</span><select name="goal" aria-label="What you want"><option value="new" selected>new players to come back</option><option value="regular">a goal for regular players</option><option value="quiet">quiet players to return</option></select></span> and a mechanic that is <span class="pick"><span class="pick-t">live today</span><select name="status" aria-label="Status of the mechanic"><option value="live" selected>live today</option><option value="built">built</option></select></span>.</p>
   </div>
   <div class="me-main">
@@ -308,19 +345,20 @@
 
 <section class="closing me-end on-steel" aria-labelledby="me-h-end">
   <div><h2 class="blank" id="me-h-end">I want <span class="gap"></span> and a mechanic that fits.</h2>
-    <p>In 30 minutes we look at one live promotion and which mechanic would fit its goal. No player data needed.</p>
-    <div class="actions"><a class="button" href="book.html">Book a review</a> <a class="quiet" href="demo.html">Open the demo casino</a></div></div>
+    <p>In a 30-minute demo we look at one promotion you run today and which mechanic would fit its goal. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a demo</a> <a class="quiet" href="demo.html">Open the demo casino</a></div></div>
   <div class="me-end-pic" id="me-end-pic" aria-hidden="true"><!--sx wheel night {"label":""}--><div class="sx sx-wheel fr" data-skin="night" aria-hidden="true"><div class="sx-s"><div class="sx-h"><p class="sx-t">One spin<br>a day</p></div><div class="sx-round"><svg class="" viewBox="0 0 390 444" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><circle cx="195" cy="222" r="222" fill="var(--o-gold-d)"/><circle cx="195.0" cy="13.0" r="4.6" fill="var(--o-gold-l)"/><circle cx="259.6" cy="23.2" r="4.6" fill="var(--o-gold-l)"/><circle cx="317.8" cy="52.9" r="4.6" fill="var(--o-gold-l)"/><circle cx="364.1" cy="99.2" r="4.6" fill="var(--o-gold-l)"/><circle cx="393.8" cy="157.4" r="4.6" fill="var(--o-gold-l)"/><circle cx="404.0" cy="222.0" r="4.6" fill="var(--o-gold-l)"/><circle cx="393.8" cy="286.6" r="4.6" fill="var(--o-gold-l)"/><circle cx="364.1" cy="344.8" r="4.6" fill="var(--o-gold-l)"/><circle cx="317.8" cy="391.1" r="4.6" fill="var(--o-gold-l)"/><circle cx="259.6" cy="420.8" r="4.6" fill="var(--o-gold-l)"/><circle cx="195.0" cy="431.0" r="4.6" fill="var(--o-gold-l)"/><circle cx="130.4" cy="420.8" r="4.6" fill="var(--o-gold-l)"/><circle cx="72.2" cy="391.1" r="4.6" fill="var(--o-gold-l)"/><circle cx="25.9" cy="344.8" r="4.6" fill="var(--o-gold-l)"/><circle cx="-3.8" cy="286.6" r="4.6" fill="var(--o-gold-l)"/><circle cx="-14.0" cy="222.0" r="4.6" fill="var(--o-gold-l)"/><circle cx="-3.8" cy="157.4" r="4.6" fill="var(--o-gold-l)"/><circle cx="25.9" cy="99.2" r="4.6" fill="var(--o-gold-l)"/><circle cx="72.2" cy="52.9" r="4.6" fill="var(--o-gold-l)"/><circle cx="130.4" cy="23.2" r="4.6" fill="var(--o-gold-l)"/><g class="sx-turn" data-mids="72.0 198.0 279.0 324.0 351.0" style="transform-origin:195px 222px;transform:rotate(36.0deg)"><path d="M195 222L195.0 26.0A196 196 0 0 1 310.2 380.6Z" fill="var(--o-red)"/><g transform="rotate(72 195 222)" class="num" text-anchor="middle" fill="#fff"><text x="195" y="122.18" font-size="62">5</text><text x="195" y="149.18" font-size="25">spins</text></g><path d="M195 222L310.2 380.6A196 196 0 0 1 8.6 282.6Z" fill="var(--o-card)"/><g transform="rotate(198 195 222)" class="num" text-anchor="middle" fill="#0F2036"><text x="195" y="122.18" font-size="62">$2</text></g><path d="M195 222L8.6 282.6A196 196 0 0 1 36.4 106.8Z" fill="var(--o-gold)"/><g transform="rotate(279 195 222)" class="num" text-anchor="middle" fill="#0F2036"><text x="195" y="84.37999999999998" font-size="38">Box</text></g><path d="M195 222L36.4 106.8A196 196 0 0 1 134.4 35.6Z" fill="var(--o-gem-d)"/><g transform="rotate(324 195 222)" class="num" text-anchor="middle" fill="#0F2036"><text x="195" y="82.97999999999999" font-size="34">10</text><text x="195" y="101.97999999999999" font-size="18">spins</text></g><path d="M195 222L134.4 35.6A196 196 0 0 1 195.0 26.0Z" fill="var(--o-card)"/><g transform="rotate(351 195 222)" class="num" text-anchor="middle" fill="#0F2036"><text x="195" y="79.82999999999998" font-size="25">$5</text></g></g><circle cx="195" cy="222" r="34" fill="var(--o-gold)"/><path d="M195 188a34 34 0 0 1 0 68z" fill="var(--o-gold-d)"/><path d="M170 -4h50l-25 58z" fill="var(--o-ink)" stroke="var(--o-card)" stroke-width="7" stroke-linejoin="round"/></svg></div><div class="sx-f"><dl class="sx-odds"><div><dt>5 spins</dt><dd>40%</dd></div><div><dt>$2</dt><dd>30%</dd></div><div><dt>Box</dt><dd>15%</dd></div><div><dt>10 spins</dt><dd>10%</dd></div><div><dt>$5</dt><dd>5%</dd></div></dl><p class="sx-b">Spin</p><p class="sx-c">18+. <span class="m">One spin per player per day.</span><span class="s">Terms apply.</span></p></div></div></div><!--/sx--></div>
 </section>
 </main>
 
 <footer class="foot">
-  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <div class="foot-who"><a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+    <p>The Agentic Retention Engine for online casinos. Agents do the work. You sign the launch.</p></div>
   <nav aria-label="Footer">
     <ul>
       <li>Product</li>
       <li><a href="how-it-works.html">How it works</a></li>
-      <li><a href="agents.html">The agents</a></li>
+      <li><a href="agents.html">The seven agents</a></li>
       <li><a href="campaigns.html">Campaigns</a></li>
       <li><a href="predictions.html">Predictions</a></li>
       <li><a href="what-you-can-do.html">What you can do</a></li>
@@ -347,7 +385,7 @@
       <li><a href="studio.html">Try the agent</a></li>
       <li><a href="demo.html">Demo casino</a></li>
       <li><a href="preview.html">See it on your site</a></li>
-      <li><a href="book.html">Book a review</a></li>
+      <li><a href="book.html">Book a demo</a></li>
     </ul>
   </nav>
   <div class="legal">
@@ -355,7 +393,7 @@
     <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
   </div>
 </footer>
-<script src="assets/core.js?v=a5d70ea2" defer></script>
+<script src="assets/core.js?v=93b7f973" defer></script>
 <script src="assets/pieces.js?v=10002e9d" defer></script>
 <script src="assets/screens.js?v=0a7e9576" defer></script>
 <script src="assets/mechanics.js?v=1fa52aac" defer></script>

@@ -171,9 +171,45 @@
   (() => {
     const bar = $('#bar'), button = $('#menu-button'), menu = $('#menu');
     if (!bar) return;
-    const small = matchMedia('(max-width: 1000px)');
+    const small = matchMedia('(max-width: 1000px)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
     const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    /* the entries with a panel: one is open at a time. On a wide screen it opens under the pointer, too. */
+    const tops = T.$$('button.mn-top', menu), panelOf = (b) => document.getElementById(b.getAttribute('aria-controls'));
+    let shownTop = null, timer = 0, byHover = false;
+    const show = (b) => {
+      clearTimeout(timer);
+      if (b === shownTop) return;
+      bar.classList.toggle('first', !shownTop && !!b);
+      if (shownTop) { shownTop.setAttribute('aria-expanded', 'false'); panelOf(shownTop).classList.remove('open'); }
+      shownTop = b;
+      if (b) {
+        b.setAttribute('aria-expanded', 'true'); const p = panelOf(b); p.classList.add('open'); p.scrollTop = 0;
+        /* a wide panel moves to the left until it is inside the window */
+        if (!small.matches) { p.style.setProperty('--shift', '0px'); p.style.setProperty('--shift', Math.min(0, document.documentElement.clientWidth - 20 - b.getBoundingClientRect().left - p.offsetWidth) + 'px'); }
+      }
+    };
+    const later = (b, ms) => { clearTimeout(timer); timer = setTimeout(() => show(b), ms); };
+    for (const b of tops) {
+      b.addEventListener('click', (e) => {
+        /* the pointer opened it: the first click on it does not close it again */
+        if (b === shownTop && byHover && !small.matches && e.detail) { byHover = false; return; }
+        byHover = false;
+        show(b === shownTop ? null : b);
+        if (small.matches && shownTop) b.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      });
+      b.parentElement.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || !fine.matches || small.matches) return;
+        clearTimeout(timer);
+        if (b !== shownTop) timer = setTimeout(() => { byHover = true; show(b); }, shownTop ? 130 : 90);
+      });
+    }
+    bar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !small.matches && !(shownTop && panelOf(shownTop).querySelector(':focus-visible'))) later(null, 260); });
+    /* a plain entry next to them closes the panel, as the logo does */
+    for (const e of T.$$('a.mn-top, .mn-act, .logo', bar)) e.addEventListener('pointerenter', (x) => { if (x.pointerType === 'mouse' && shownTop && !small.matches) later(null, 160); });
+    bar.addEventListener('focusout', (e) => { if (shownTop && !small.matches && e.relatedTarget && !bar.contains(e.relatedTarget)) show(null); });
+    document.addEventListener('pointerdown', (e) => { if (shownTop && !small.matches && !bar.contains(e.target)) show(null); });
     const toggle = (open, back) => {
+      show(null);
       menu.classList.toggle('open', open); bar.classList.toggle('open', open);
       button.setAttribute('aria-expanded', open); button.textContent = open ? 'Close' : 'Menu';
       document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -181,9 +217,12 @@
       if (back) button.focus();
     };
     button.addEventListener('click', () => toggle(!isOpen()));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) toggle(false, true); });
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
-    small.addEventListener('change', () => { if (isOpen()) toggle(false); });
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (shownTop) { const b = shownTop, inside = bar.contains(document.activeElement); show(null); if (inside) b.focus(); } else if (isOpen()) toggle(false, true);
+    });
+    menu.addEventListener('click', (e) => { if (!e.target.closest('a')) return; if (isOpen()) toggle(false); else show(null); });
+    small.addEventListener('change', () => { if (isOpen()) toggle(false); else show(null); });
     /* it comes back when the reader scrolls up; [data-hold-header] marks a picture that needs the top of a phone screen */
     const holds = T.$$('[data-hold-header]');
     let last = scrollY, floating = false, jump = 0;
@@ -193,6 +232,7 @@
     addEventListener('scroll', (e) => {
       const y = scrollY, far = y > innerHeight * .9;
       if (isOpen()) return;
+      if (shownTop && Math.abs(y - last) > 6) show(null);
       if (far && !floating) { floating = true; bar.classList.add('floating'); requestAnimationFrame(() => bar.classList.add('ready')); }
       else if (floating && y < 8) { floating = false; bar.classList.remove('floating', 'ready', 'shown'); }
       if (Math.abs(y - last) > 6) {
