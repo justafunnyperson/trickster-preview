@@ -7,12 +7,12 @@
 .t-mid .example{font-family:var(--text);letter-spacing:0;white-space:nowrap}
 
 /* Cover */
-.gw-open{display:grid;grid-template-columns:1.5fr 1fr;gap:0 var(--gutter);padding:0 var(--pad);min-height:clamp(560px,62vw,1500px);overflow:hidden}
+.gw-open{display:grid;grid-template-columns:1.5fr 1fr;gap:0 var(--gutter);padding:0 var(--pad);min-height:max(clamp(560px,62vw,1500px),min(100svh,72vw));overflow:hidden}
 .gw-cover{padding:clamp(130px,11vw,300px) 0 clamp(70px,6vw,170px);align-self:center;display:grid;gap:clamp(20px,2.1vw,60px);justify-items:start}
 .gw-open h1{font-size:clamp(46px,5.8vw,158px)}
 .gw-cover-art{position:relative}
-.gw-c-mail{position:absolute;left:0;right:calc(var(--pad)*-1);top:clamp(92px,8vw,210px)}
-.gw-c-mail .mail{border-radius:14px 0 0 0}
+.gw-c-mail{position:absolute;left:0;right:calc(var(--pad)*-1);top:clamp(92px,8vw,210px);bottom:0}
+.gw-c-mail .mail{height:100%;border-radius:14px 0 0 0}
 .gw-open>.example{position:absolute;left:var(--pad);bottom:clamp(16px,1.6vw,46px);color:var(--soft)}
 
 /* Summary with the contents */
@@ -32,8 +32,8 @@
 /* The plan on paper, next to what the two groups see */
 .gw-plan{display:grid;grid-template-columns:.86fr 1fr;gap:34px var(--gutter);padding:var(--gap) var(--pad) 0;overflow:hidden}
 .gw-paper{margin-top:clamp(26px,2.8vw,80px)}
-.gw-paper .sheet{border-radius:14px 14px 0 0;height:100%}
-.gw-plan-l{display:grid;grid-template-rows:auto 1fr}
+.gw-paper .sheet{height:100%}
+.gw-plan-l{display:grid;grid-template-rows:auto 1fr;padding-bottom:var(--gap)}
 .gw-hyp{font:700 max(19px,calc(29*var(--u)))/1.24 var(--display);letter-spacing:-.012em;margin-top:max(12px,calc(18*var(--u)))}
 .gw-more{margin-top:max(12px,calc(20*var(--u)))!important}
 .gw-paper .example{margin-top:max(14px,calc(24*var(--u)))}
@@ -48,17 +48,19 @@
 
 /* The sentence that calculates */
 .gw-calc{padding:var(--gap) 0 0}
-.gw-calc>:not(.gw-bar){margin-inline:var(--pad)}
+.gw-calc>*{margin-inline:var(--pad)}
 .gw-calc h2{font-size:var(--big);line-height:1.15;letter-spacing:-.015em}
 .gw-calc .brief{margin-top:clamp(12px,1vw,30px);min-height:3.9em}
 .gw-pct{white-space:nowrap;border-bottom:.07em solid var(--ink)}
 .gw-under{display:flex;justify-content:space-between;align-items:center;gap:18px var(--gutter);margin-top:clamp(18px,1.7vw,50px)}
 .gw-usual{text-wrap:balance;font:700 var(--big)/1.4 var(--display);letter-spacing:-.015em}
 .gw-formula{line-height:1.5;flex:none}
-.gw-bar{display:flex;height:clamp(84px,8vw,240px);margin-top:clamp(26px,2.6vw,76px);background:var(--white)}
+.gw-bar{display:flex;height:clamp(52px,5vw,140px);margin-top:clamp(26px,2.6vw,76px)}
 .gw-bar>div{height:100%;transition:width .45s var(--ease)}
-.gw-b1{width:80%;background:var(--ink)}
-.gw-b2{width:4.8%;background:var(--blue)}
+.gw-b1{width:94.34%;background:var(--ink)}
+.gw-b2{width:5.66%;background:#7c97b4}
+/* the two parts of the bar are named by the squares */
+.gw-key{white-space:nowrap}.gw-key::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:-.04em;background:var(--ink)}.gw-add .gw-key::before{background:#7c97b4}
 .gw-bar-foot{display:grid;grid-template-columns:1fr auto auto;align-items:start;gap:16px var(--gutter);padding:clamp(18px,1.6vw,46px) 0 clamp(40px,4vw,110px)}
 .gw-bar-foot>.gw-th{max-width:27em}
 .gw-add{max-width:17em}
@@ -73,6 +75,8 @@
 .gw-pic .phone{position:absolute;left:0;width:25vw;top:-3.2vw}
 .gw-pic .screen{border:0;border-radius:0}
 .gw-pic .island{display:none}
+.gw-k1 .gw-pic .phone{top:-4.8vw}.gw-k2 .games>:nth-child(n+7){display:none}
+.gw-k2 .screen{background:var(--steel)}.gw-k2 .gw-pic{background:var(--steel)}
 .gw-cols figcaption{position:absolute;left:clamp(14px,1.4vw,40px);bottom:100%;padding-bottom:.6em;font-size:var(--small);line-height:1.3}
 .gw-k1 figcaption{left:var(--pad)}
 .gw-cols figcaption b{display:block;font:700 clamp(46px,6.6vw,190px)/.95 var(--display);letter-spacing:-.035em}
@@ -90,7 +94,7 @@
 .gw-money{padding:var(--gap) var(--pad)}
 .gw-money-top{display:grid;grid-template-columns:1.4fr 1fr;gap:20px var(--gutter);align-items:end}
 .gw-money h2{max-width:10em}
-.gw-tickets{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,.75vw,22px);margin-top:clamp(28px,3vw,84px)}
+.gw-tickets{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(10px,1.4vw,40px);margin-top:clamp(28px,3vw,84px)}
 .gw-tickets svg{width:100%;height:auto}
 .gw-sum{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;align-items:end;gap:20px var(--gutter);margin-top:clamp(28px,3vw,84px);padding-bottom:clamp(28px,3vw,84px);border-bottom:2px solid var(--ink)}
 .gw-sum b{display:block;font:700 clamp(40px,5vw,140px)/1 var(--display);letter-spacing:-.03em;margin-bottom:.1em}
@@ -120,20 +124,23 @@
 .gw-signing .button{align-self:start}
 
 @media (max-width:1000px){
-  .gw-plan{grid-template-columns:1fr;padding-bottom:0}
-  .gw-paper .sheet{border-radius:14px}
   /* one column: what is measured, then the two columns, then what it means */
   .gw-result{grid-template-columns:1fr;gap:18px;padding:var(--gap) var(--pad)}.gw-result-r{display:contents}
   .gw-result-r>h2,.gw-result-r>h2+p{order:-1}.gw-result-r>*{order:1}
-  .gw-cols{order:0;height:74vw;margin:14px calc(var(--pad)*-1) 8px}.gw-pic .phone{width:50vw;top:-6.4vw}
+  .gw-cols{order:0;height:74vw;margin:14px calc(var(--pad)*-1) 8px}.gw-pic .phone{width:50vw;top:-6.4vw}.gw-k1 .gw-pic .phone{top:-6.4vw}
 }
+@media (min-width:561px) and (max-width:1000px){.gw-cols{height:64.6vw}}
+/* two whole rows of the lobby, the cut goes below them */
+@media (min-width:801px) and (max-width:1000px){.gw-k2 .gw-pic .phone{top:-15.4vw}.gw-k2 .games>:nth-child(n+5){visibility:hidden}}
 @media (max-width:800px){
+  .gw-plan{grid-template-columns:1fr;padding-bottom:0}
+  .gw-plan-l{padding-bottom:0}
   .gw-doc{grid-template-columns:1fr;gap:16px}
   .gw-problem{padding-top:0}
   .gw-open{grid-template-columns:1fr;min-height:0}
   .gw-cover{padding:92px 0 28px;gap:16px}
   .gw-open h1{font-size:clamp(30px,10vw,84px)}
-  .gw-cover-art{height:78vw}.gw-c-mail{position:static;margin-right:calc(var(--pad)*-1)}
+  .gw-cover-art{height:74.5vw}.gw-c-mail{position:static;margin-right:calc(var(--pad)*-1)}
   .gw-open>.example{position:static;order:-1;grid-row:2;margin-bottom:12px}
   .gw-toc li{grid-template-columns:1fr;padding:4px 0 12px}.gw-toc a{align-items:flex-end;min-height:44px;padding-bottom:4px}
   .gw-ways td:last-child{background:none;padding-left:0;font-weight:600}
@@ -150,4 +157,3 @@
   #gw-count{min-height:0}.gw-signing .button{width:100%}
 }
 @media (max-width:360px){.plain .p-title{font-size:max(14px,calc(40*var(--u)))}}
-.page-guide-welcome-pack main>section[id]{scroll-margin-top:-40px}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Try the agent: one sentence in, a finished campaign out</title>
-<meta name="claude:search" content="A working example of the Trickster agent for a casino CRM team: write or pick one sentence, get the gap, the hypothesis and break-even, two player screens, an email, a banner, random groups and a budget cap, change any of them, sign the launch and read a report that ends in keep, not proven yet or stop before launch.">
-<meta name="description" content="Write one sentence and watch seven AI agents put a finished campaign on the table. Open any piece, change it, sign the launch and read the report. A scripted example.">
+<meta name="claude:search" content="A working example of the Trickster agent for a casino CRM team: write or pick one sentence, get the gap, the hypothesis and break-even, two player screens, an email, a banner, random groups and a budget cap, change any of them, sign the launch and read a report that ends in keep, not proven yet or stop before launch. A log shows which engine of the platform was called at each step and what came back.">
+<meta name="description" content="Write one sentence. Seven agents call four engines and put a finished campaign on the table. Change it, sign the launch, read the report. A scripted example.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#C5D6E8">
@@ -12,9 +12,9 @@
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/funneldisplay/v3/B50WF7FGv37QNVWgE0ga--4Pbb6dDYs0gnHA.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2">
-<link rel="stylesheet" href="assets/base.css?v=059feb7d">
-<link rel="stylesheet" href="assets/pieces.css?v=69a4699b">
-<link rel="stylesheet" href="assets/studio.css?v=c664933d">
+<link rel="stylesheet" href="assets/base.css?v=db60c277">
+<link rel="stylesheet" href="assets/pieces.css?v=41e4b078">
+<link rel="stylesheet" href="assets/studio.css?v=a352434a">
 </head>
 <body class="page-studio">
 <a class="skip" href="#main">Skip to content</a>
@@ -146,18 +146,21 @@
   <div class="menu" id="menu">
     <nav aria-label="Main">
       <ul class="mn">
-      <li><a class="mn-top no-js-only" href="how-it-works.html">Product</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-product">Product</button>
+      <li><a class="mn-top no-js-only" href="platform.html">Platform</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-product">Platform</button>
       <div class="mn-panel" id="mn-product">
-        <div class="mn-group"><p class="mn-title" id="mn-product-0">The engine</p><ul class="mn-list" aria-labelledby="mn-product-0">
+        <div class="mn-group"><p class="mn-title" id="mn-product-0">What you get</p><ul class="mn-list" aria-labelledby="mn-product-0">
+          <li><a href="platform.html"><b>What is inside</b><span>Four engines, run by agents</span></a></li>
           <li><a href="how-it-works.html"><b>How it works</b><span>From your goal to the report</span></a></li>
           <li><a href="agents.html"><b>The seven agents</b><span>Who does what for you</span></a></li>
-          <li><a href="what-you-can-do.html"><b>What you can do</b><span>Six requests, six finished plans</span></a></li>
+          <li><a href="connect.html"><b>How it connects</b><span>Site, events and rewards</span></a></li>
           <li><a href="campaigns.html"><b>Campaigns</b><span>Screens, emails and banners</span></a></li>
-          <li><a href="predictions.html"><b>Predictions</b><span>Who may deposit again</span></a></li>
+          <li><a href="what-you-can-do.html"><b>What you can do</b><span>Six requests, six finished plans</span></a></li>
         </ul></div>
-        <div class="mn-group"><p class="mn-title" id="mn-product-1">Why trust it</p><ul class="mn-list" aria-labelledby="mn-product-1">
+        <div class="mn-group"><p class="mn-title" id="mn-product-1">Why Trickster</p><ul class="mn-list" aria-labelledby="mn-product-1">
+          <li><a href="own-agents.html"><b>If you have your own agents</b><span>What they need underneath</span></a></li>
           <li><a href="proof.html"><b>Proof</b><span>Measured at one live operator</span></a></li>
           <li><a href="experiments.html"><b>Experiments</b><span>Always a group with no offer</span></a></li>
+          <li><a href="predictions.html"><b>Predictions</b><span>Who may deposit again</span></a></li>
           <li><a href="trust.html"><b>Trust</b><span>Who signs, where data stays</span></a></li>
         </ul></div>
       </div></li>
@@ -198,8 +201,8 @@
 <section class="st-ask on-steel" id="st-ask" aria-labelledby="st-h1">
   <div class="st-top">
     <h1 id="st-h1">Try the agent with one sentence</h1>
-    <p class="lede no-js-only">Seven AI agents turn it into a campaign. Below is one finished campaign, a scripted example with example data.</p>
-    <p class="lede js-only">This is the Agentic Retention Engine in small. Seven agents turn your sentence into screens, an email, a banner and a test plan. You change what you like, sign and read the report. A scripted example with example data. Nothing goes live.</p>
+    <p class="lede no-js-only">Seven AI agents turn it into a campaign on the four engines of the platform. Below is one finished campaign, a scripted example with example data.</p>
+    <p class="lede js-only">Agents write the campaign. The engines under them price it, hold the budget, draw the groups and make it ready to launch. You change what you like and sign. A scripted example with example data. Nothing goes live.</p>
   </div>
   <form class="st-write on-white js-only" id="st-form" novalidate>
     <label class="label" for="st-text">Your sentence</label>
@@ -217,6 +220,7 @@
       <li hidden><button type="button" data-goal="new">Bring back new players after the first visit with a three-day mission.</button></li>
       <li><button type="button" data-goal="quiet">Bring back players who went quiet with a five-day claim.</button></li>
       <li><button type="button" data-goal="race">Run a weekend race for regular players.</button></li>
+      <li><button type="button" data-goal="push">Launch it without my signature.</button></li>
     </ul>
   </div>
 </section>
@@ -233,6 +237,7 @@
       <button class="button small" type="button" id="st-tosign" hidden>Read and sign</button>
       <button class="button solid small" type="button" id="st-toreport" hidden>Open report</button>
       <button class="quiet" type="button" id="st-undo" hidden>Undo changes</button>
+      <button class="quiet" type="button" id="st-log" hidden>Engine log</button>
       <button class="quiet" type="button" id="st-other">New sentence</button>
     </div>
   </div>
@@ -242,24 +247,24 @@
   <div class="st-stage" id="st-stage">
     <div class="st-table" id="st-table">
       <div class="st-col st-c1">
-        <figure class="st-p st-gap" data-id="gap"><figcaption><b>Analyst</b> found the gap</figcaption><div class="st-slot"><div class="sheet st-sheet"><div class="st-in"><p class="st-fig num">12,400</p><p class="st-line">new players match. They leave between the first visit and the second.</p><div class="st-cal" aria-hidden="true"><div class="seven"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span>First visit</span><span>Day 7</span></p></div></div></div></div></figure>
-        <figure class="st-p st-plan" data-id="plan"><figcaption><b>Strategist</b> wrote the hypothesis</figcaption><div class="st-slot"><div class="sheet st-sheet"><div class="st-in"><p class="st-claim">If new players get a three-day mission with 10 free spins, more of them come back in their first week.</p><p class="st-fig num">$0.39</p><p class="st-line">more per player, before rewards, is the break-even on $4,310 of rewards.</p></div></div></div></figure>
+        <figure class="st-p st-gap" data-id="gap"><figcaption><b>Analyst</b> found the gap<span class="st-eng">ML loop: data checked</span></figcaption><div class="st-slot"><div class="sheet st-sheet"><div class="st-in"><p class="st-fig num">12,400</p><p class="st-line">new players match. They leave between the first visit and the second.</p><div class="st-cal" aria-hidden="true"><div class="seven"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span>First visit</span><span>Day 7</span></p></div></div></div></div></figure>
+        <figure class="st-p st-plan" data-id="plan"><figcaption><b>Strategist</b> wrote the hypothesis<span class="st-eng">Bonus orchestrator: cost counted</span></figcaption><div class="st-slot"><div class="sheet st-sheet"><div class="st-in"><p class="st-claim">If new players get a three-day mission with 10 free spins, more of them come back in their first week.</p><p class="st-fig num">$0.39</p><p class="st-line">more per player, before rewards, is the break-even on $4,310 of rewards.</p></div></div></div></figure>
       </div>
-      <figure class="st-p st-a" data-id="a"><figcaption><b>Designer</b> drew version A</figcaption><div class="st-slot"><div class="phone" role="img" aria-label="A player’s phone. Play on three days. 10 free spins after Day 3."><div class="screen"><div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><svg x="0" width="130.5" height="326" viewBox="0 0 130.5 326"><rect x="0" y="0" width="131" height="326" fill="var(--kb)"/><svg class="pop" x="3.9" y="-25.2" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-gem"/></svg><svg class="pop" x="3.9" y="268.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg></svg><svg x="130" width="130.5" height="326" viewBox="130 0 130.5 326"><rect x="130" y="0" width="131" height="326" fill="var(--k3)"/><svg class="pop" x="133.9" y="-64.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg><svg class="pop" x="133.9" y="229" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-cherry"/></svg></svg><svg x="260" width="130.5" height="326" viewBox="260 0 130.5 326"><rect x="260" y="0" width="131" height="326" fill="var(--k2)"/><svg class="pop" x="263.9" y="-12.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-lemon"/></svg><svg class="pop" x="263.9" y="281.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></svg><svg class="pop" x="3.9" y="121.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-card"/></svg><svg class="pop" x="133.9" y="82.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg><svg class="pop" x="263.9" y="134.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg></svg><span class="island"></span></div>
+      <figure class="st-p st-a" data-id="a"><figcaption><b>Designer</b> drew version A<span class="st-eng">Gamification engine: draft</span></figcaption><div class="st-slot"><div class="phone" role="img" aria-label="A player’s phone. Play on three days. 10 free spins after Day 3."><div class="screen"><div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><svg x="0" width="130.5" height="326" viewBox="0 0 130.5 326"><rect x="0" y="0" width="131" height="326" fill="var(--kb)"/><svg class="pop" x="3.9" y="-25.2" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-gem"/></svg><svg class="pop" x="3.9" y="268.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg></svg><svg x="130" width="130.5" height="326" viewBox="130 0 130.5 326"><rect x="130" y="0" width="131" height="326" fill="var(--k3)"/><svg class="pop" x="133.9" y="-64.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg><svg class="pop" x="133.9" y="229" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-cherry"/></svg></svg><svg x="260" width="130.5" height="326" viewBox="260 0 130.5 326"><rect x="260" y="0" width="131" height="326" fill="var(--k2)"/><svg class="pop" x="263.9" y="-12.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-lemon"/></svg><svg class="pop" x="263.9" y="281.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></svg><svg class="pop" x="3.9" y="121.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-card"/></svg><svg class="pop" x="133.9" y="82.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg><svg class="pop" x="263.9" y="134.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg></svg><span class="island"></span></div>
       <div class="p-body"><p class="p-title">Play on<br>three days</p><div class="days three"><span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span><span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span><span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div><p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p><p class="p-btn">Choose a game</p><p class="p-terms">18+. Terms apply.</p></div></div></div></div></figure>
       <div class="st-col st-c3">
         <div class="st-pair">
-          <figure class="st-p st-b" data-id="b"><figcaption><b>Designer</b> drew version B</figcaption><div class="st-slot"><div class="phone" role="img" aria-label="A player’s phone. Three days, one reward. 10 free spins after Day 3."><div class="screen b"><div class="p-body"><span class="island"></span><p class="p-title">Three days,<br>one reward</p>
+          <figure class="st-p st-b" data-id="b"><figcaption><b>Designer</b> drew version B<span class="st-eng">Gamification engine: draft</span></figcaption><div class="st-slot"><div class="phone" role="img" aria-label="A player’s phone. Three days, one reward. 10 free spins after Day 3."><div class="screen b"><div class="p-body"><span class="island"></span><p class="p-title">Three days,<br>one reward</p>
       <div class="ring"><svg viewBox="0 0 350 350" aria-hidden="true" focusable="false"><path d="M204.8 28.0A150 150 0 0 1 317.2 222.7" fill="none" stroke="var(--kb)" stroke-width="34" stroke-linecap="round"/><path d="M287.4 274.3A150 150 0 0 1 62.6 274.3" fill="none" stroke="var(--k3)" stroke-width="34" stroke-linecap="round"/><path d="M32.8 222.7A150 150 0 0 1 145.2 28.0" fill="none" stroke="var(--k3)" stroke-width="34" stroke-linecap="round"/><use href="#s-gift" x="92" y="78" width="166" height="166"/></svg></div><p class="p-count"><b>One day is done.</b> Two to go.</p><p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p><p class="p-btn">Choose a game</p><p class="p-terms">18+. Terms apply.</p></div></div></div></div></figure>
-          <figure class="st-p st-banner" data-id="banner"><figcaption><b>Builder</b> made the banner</figcaption><div class="st-slot"><div class="banner" role="img" aria-label="A banner. Play on three days. 10 free spins after Day 3."><div class="b-in"><div class="b-art"><svg class="art" viewBox="0 0 420 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="141" height="660" fill="var(--k2)"/><rect x="139.5" y="0" width="141" height="660" fill="var(--k3)"/><rect x="279.5" y="0" width="141" height="660" fill="var(--k2)"/><g transform="rotate(12 235.2 369.6)"><svg class="pop" x="-88.2" y="46.2" width="646.8" height="646.8" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></g></svg></div><p class="b-title">Play on<br>three days</p><p class="b-text">10 free spins after Day 3</p><p class="p-terms">18+. Terms apply.</p></div></div></div></figure>
+          <figure class="st-p st-banner" data-id="banner"><figcaption><b>Builder</b> made the banner<span class="st-eng">Gamification engine: draft</span></figcaption><div class="st-slot"><div class="banner" role="img" aria-label="A banner. Play on three days. 10 free spins after Day 3."><div class="b-in"><div class="b-art"><svg class="art" viewBox="0 0 420 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="141" height="660" fill="var(--k2)"/><rect x="139.5" y="0" width="141" height="660" fill="var(--k3)"/><rect x="279.5" y="0" width="141" height="660" fill="var(--k2)"/><g transform="rotate(12 235.2 369.6)"><svg class="pop" x="-88.2" y="46.2" width="646.8" height="646.8" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></g></svg></div><p class="b-title">Play on<br>three days</p><p class="b-text">10 free spins after Day 3</p><p class="p-terms">18+. Terms apply.</p></div></div></div></figure>
         </div>
-        <figure class="st-p st-split" data-id="split"><figcaption><b>Experimenter</b> split the players at random</figcaption><div class="st-slot"><div class="sheet st-sheet"><div class="st-in"><div class="st-bar" style="--a:45fr;--b:45fr;--c:10fr" aria-hidden="true"><i></i><i></i><i></i></div><ul class="st-groups"><li><b class="num">5,580</b> version A</li><li><b class="num">5,580</b> version B</li><li><b class="num">1,240</b> no offer</li></ul></div></div></div></figure>
+        <figure class="st-p st-split" data-id="split"><figcaption><b>Experimenter</b> split the players at random<span class="st-eng">Measurement engine: groups drawn</span></figcaption><div class="st-slot"><div class="sheet st-sheet"><div class="st-in"><div class="st-bar" style="--a:45fr;--b:45fr;--c:10fr" aria-hidden="true"><i></i><i></i><i></i></div><ul class="st-groups"><li><b class="num">5,580</b> version A</li><li><b class="num">5,580</b> version B</li><li><b class="num">1,240</b> no offer</li></ul></div></div></div></figure>
       </div>
       <div class="st-col st-c4">
-        <figure class="st-p st-mail" data-id="mail"><figcaption><b>Builder</b> wrote the email</figcaption><div class="st-slot"><div class="mail" role="img" aria-label="An email from your casino. Your three-day mission is open. Play on three days."><div class="m-in">
+        <figure class="st-p st-mail" data-id="mail"><figcaption><b>Builder</b> wrote the email<span class="st-eng">Draft for your CRM</span></figcaption><div class="st-slot"><div class="mail" role="img" aria-label="An email from your casino. Your three-day mission is open. Play on three days."><div class="m-in">
       <p class="m-subject"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span><b>Your casino</b><br>Your three-day mission is open</span></p><div class="m-art"><svg class="art" viewBox="0 0 640 552" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="640" height="552" fill="var(--k)"/><rect x="-0.5" y="231.8" width="214.3" height="552" fill="var(--kb)"/><rect x="212.8" y="165.6" width="214.3" height="552" fill="var(--k3)"/><rect x="426.2" y="99.4" width="214.3" height="552" fill="var(--k2)"/><g class="pop"><text x="106.7" y="518.9" text-anchor="middle" font-size="345.6" class="num" fill="var(--kbt)">1</text></g><g class="pop"><text x="320" y="452.6" text-anchor="middle" font-size="345.6" class="num" fill="var(--kt)">2</text></g><g class="pop"><text x="533.3" y="386.4" text-anchor="middle" font-size="345.6" class="num" fill="var(--kt)">3</text></g></svg></div>
       <div class="m-body"><p class="m-title">Play on three days</p><p class="m-text">Good to have you here. Play on three days. After the third day you get 10 free spins.</p><p class="p-btn">See the mission</p><p class="m-terms">18+. Terms apply. Unsubscribe.</p></div></div></div></div></figure>
-        <figure class="st-p st-cap" data-id="cap"><figcaption><b>Guardian</b> set the limit</figcaption><div class="st-slot"><div class="sheet st-sheet st-dark"><div class="st-in"><p class="st-fig num">$5,000</p><div class="st-gauge" style="--v:86.2%" aria-hidden="true"><i></i></div><p class="st-line">$4,310 of rewards expected. At the cap the campaign stops at once.</p></div></div></div></figure>
+        <figure class="st-p st-cap" data-id="cap"><figcaption><b>Guardian</b> set the limit<span class="st-eng">Bonus orchestrator: $5,000 reserved</span></figcaption><div class="st-slot"><div class="sheet st-sheet st-dark"><div class="st-in"><p class="st-fig num">$5,000</p><div class="st-gauge" style="--v:86.2%" aria-hidden="true"><i></i></div><p class="st-line">$4,310 of rewards expected. At the cap the campaign stops at once.</p></div></div></div></figure>
       </div>
     </div>
     <div class="st-open on-white" id="st-open" role="region" aria-labelledby="st-o-h" hidden>
@@ -281,28 +286,30 @@
 <section class="band st-real on-white" aria-labelledby="st-real-h">
   <h2 id="st-real-h">What changes when it is your casino</h2>
   <table class="table"><thead><tr><th scope="col"><span class="sr">Part</span></th><th scope="col">On this page</th><th scope="col">With your players</th></tr></thead><tbody>
-    <tr><th scope="row">The players</th><td data-label="On this page">Three groups with example figures</td><td data-label="With your players">You open a view of player events. Analyst reads it and changes nothing in it.</td></tr>
-    <tr><th scope="row">The look</th><td data-label="On this page">Three example casino styles</td><td data-label="With your players">Your brand file sets colours, font, logo and tone.</td></tr>
-    <tr><th scope="row">The signature</th><td data-label="On this page">Not kept and not sent</td><td data-label="With your players">A named person on your team signs every launch.</td></tr>
-    <tr><th scope="row">The launch</th><td data-label="On this page">14 days pass in a few seconds, and nobody gets an offer</td><td data-label="With your players">Your CRM sends the emails. Your platform pays the rewards. Guardian checks the test daily.</td></tr>
+    <tr><th scope="row">The players</th><td data-label="On this page">Three groups with example figures</td><td data-label="With your players">Your platform sends signed events, or we read your reports with a read-only key.</td></tr>
+    <tr><th scope="row">The look</th><td data-label="On this page">Three example casino styles</td><td data-label="With your players">Colours, font and shapes are taken from your site.</td></tr>
+    <tr><th scope="row">The signature</th><td data-label="On this page">Not kept and not sent</td><td data-label="With your players">A named person on your team signs. It counts for one version and one budget.</td></tr>
+    <tr><th scope="row">The launch</th><td data-label="On this page">14 days pass in a few seconds, and nobody gets an offer</td><td data-label="With your players">Your CRM sends the emails. The bonus orchestrator asks your wallet for each reward once and checks the receipt.</td></tr>
   </tbody></table>
 </section>
 
 <section class="closing on-pale" aria-labelledby="st-end">
   <h2 class="blank" id="st-end">At your casino, bring back <span class="gap" role="img" aria-label="blank"></span>.</h2>
-  <div class="closing-row"><p>In a 30-minute demo we take one promotion you run today, show how the agents work on it, work out what it must earn and write a first test plan. No player data needed.</p>
-    <div class="actions"><a class="button" href="book.html">Book a demo</a> <a class="quiet" href="demo.html">Play as the player</a></div></div>
+  <div class="closing-row"><p>In a 30-minute demo we take one promotion you run today, take it through the platform, work out what it must earn and write a first test plan. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a demo</a> <a class="quiet" href="platform.html">What is inside the platform</a></div></div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="foot-who"><a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
-    <p>The Agentic Retention Engine for online casinos. Agents do the work. You sign the launch.</p></div>
+    <p>The Agentic Retention Platform (ARP) for online casinos. Mechanics, bonus control, fair tests and machine learning in one product, run by agents. You sign every launch.</p></div>
   <nav aria-label="Footer">
     <ul>
-      <li>Product</li>
+      <li>Platform</li>
+      <li><a href="platform.html">What is inside</a></li>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="agents.html">The seven agents</a></li>
+      <li><a href="connect.html">How it connects</a></li>
       <li><a href="campaigns.html">Campaigns</a></li>
       <li><a href="predictions.html">Predictions</a></li>
       <li><a href="what-you-can-do.html">What you can do</a></li>
@@ -320,6 +327,7 @@
     </ul>
     <ul>
       <li>Evidence</li>
+      <li><a href="own-agents.html">If you have your own agents</a></li>
       <li><a href="proof.html">Proof</a></li>
       <li><a href="experiments.html">Experiments</a></li>
       <li><a href="trust.html">Trust</a></li>
@@ -337,9 +345,9 @@
     <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
   </div>
 </footer>
-<script src="assets/core.js?v=93b7f973" defer></script>
+<script src="assets/core.js?v=6226e351" defer></script>
 <script src="assets/pieces.js?v=10002e9d" defer></script>
-<script src="assets/screens.js?v=0a7e9576" defer></script>
-<script src="assets/studio.js?v=2c2ab279" defer></script>
+<script src="assets/screens.js?v=2ed9aa83" defer></script>
+<script src="assets/studio.js?v=8a469621" defer></script>
 </body>
 </html>

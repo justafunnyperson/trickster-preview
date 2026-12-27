@@ -5,24 +5,36 @@
 .pr-intro .actions { margin-top: clamp(22px, 2vw, 50px); }
 .pr-say { position: sticky; top: clamp(90px, 9vw, 200px); margin-top: clamp(44px, 4.8vw, 134px); }
 .pr-say h2 { font-size: var(--big); letter-spacing: -.015em; line-height: 1.15; margin-bottom: .7em; }
-.pr-say .brief { min-height: 5.2em; }
+.pr-say .brief { min-height: 6.5em; }
+#pr-tell { margin-top: 1em; min-height: 2.9em; font-weight: 600; }
 
-.pr-doc { align-self: start; border-radius: 0; overflow: hidden; }
+.pr-doc { align-self: start; overflow: hidden; }
 .pr-doc .sh-in { padding: max(20px, calc(34 * var(--u))) max(18px, calc(36 * var(--u))) max(22px, calc(34 * var(--u))); font-size: max(16px, calc(14.6 * var(--u))); line-height: 1.35; }
 .pr-doc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .pr-doc-name { font: 700 max(44px, calc(62 * var(--u)))/1 var(--display); letter-spacing: -.035em; }
-.pr-doc .pr-doc-set { display: grid; grid-template-columns: 1fr 1fr; gap: 14px max(16px, calc(20 * var(--u))); margin-top: max(18px, calc(20 * var(--u))); }
+.pr-doc .pr-doc-set { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 14px max(16px, calc(20 * var(--u))); margin-top: max(18px, calc(20 * var(--u))); }
 .pr-doc .pr-doc-set dt { font-size: inherit; font-weight: 400; }
-.pr-doc .pr-doc-set dd { font: 700 max(19px, calc(21 * var(--u)))/1.3 var(--display); letter-spacing: -.01em; }
+.pr-doc .pr-doc-set dd { font: 700 max(18px, calc(18.5 * var(--u)))/1.3 var(--display); letter-spacing: -.01em; }
 .pr-doc mark { display: inline-block; color: inherit; background: var(--steel); border-radius: .16em; padding: .06em .28em .1em; margin-left: -.02em; }
+.pr-doc mark { white-space: nowrap; }
+@media (max-width: 1200px) { .pr-doc .pr-doc-set { grid-template-columns: auto auto; } .pr-doc-set > :nth-child(2) { order: 1; } }
+@media (max-width: 1000px) and (min-width: 600px) { .pr-doc .pr-doc-set { grid-template-columns: auto auto auto; } .pr-doc-set > :nth-child(2) { order: 0; } }
+@media (max-width: 599px) { .pr-doc .pr-doc-set { align-items: end; } .pr-doc-set dt { text-wrap: balance; } .pr-doc-set > :nth-child(2) { grid-column: 1 / -1; } }
 .pr-doc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: max(26px, calc(28 * var(--u))); padding-bottom: .5em; border-bottom: 2px solid var(--ink); }
 .pr-doc-head h3 { font-size: max(19px, calc(21 * var(--u))); }
-.pr-doc-head p { width: 24%; font-weight: 600; }
+.pr-doc-head p { width: 14%; font-weight: 600; }
 .pr-lines { display: none; }
 .pr-lines.on { display: block; }
 .pr-none { margin-top: 1.6em; padding-top: 1em; border-top: 2px solid var(--ink); font-weight: 600; }
-ul.pr-lines li, .pr-own li { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; min-height: 2.75em; padding: .55em 0 .5em; }
-ul.pr-lines li::after { content: ""; flex: none; width: 24%; height: 0; border-bottom: 2px solid var(--line); }
+/* six lines, always the same ones. A line that is not switched on yet stays in the quote, without a price */
+.pr-items li { display: grid; grid-template-columns: 37% minmax(0, 1fr) 14%; column-gap: max(14px, calc(18 * var(--u))); align-items: start; padding: max(9px, calc(10 * var(--u))) 0; border-bottom: 1px solid #7c97b4; }
+.pr-items h4 { font-size: max(17px, calc(18 * var(--u))); line-height: 1.2; }
+.pr-items h4 span { display: block; margin-top: .15em; font: 400 max(14px, calc(13 * var(--u)))/1.35 var(--text); letter-spacing: 0; color: var(--ink-soft); }
+.pr-items div { min-height: 2.7em; }
+.pr-items i { align-self: end; margin-bottom: .3em; border-bottom: 2px solid var(--ink); }
+.pr-items .later { color: var(--ink-soft); }
+.pr-items li:has(.later.on) i { visibility: hidden; }
+.pr-own li { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: .5em 0; }
 .pr-own li { border-bottom: 1px solid #7c97b4; align-items: baseline; min-height: 0; }
 .pr-own span { text-align: right; font-weight: 600; }
 .pr-doc-end { display: grid; grid-template-columns: 1fr 1fr; gap: 12px max(16px, calc(24 * var(--u))); margin-top: max(20px, calc(22 * var(--u))); }
@@ -30,23 +42,26 @@ ul.pr-lines li::after { content: ""; flex: none; width: 24%; height: 0; border-b
 /* Three ways to start: the fields widen with the stage */
 .pr-ways { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding-top: var(--gap); }
 .pr-ways-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 20px 60px; padding: 0 var(--pad) clamp(30px, 3.4vw, 90px); }
-.pr-way { position: relative; padding: clamp(28px, 2.8vw, 76px) var(--pad) 0; }
+.pr-way { position: relative; padding: clamp(28px, 2.8vw, 76px) var(--pad) clamp(44px, 4vw, 110px); display: flex; flex-direction: column; }
 .pr-way h3 { font-size: clamp(30px, 3.1vw, 84px); letter-spacing: -.02em; line-height: 1.05; margin-bottom: .4em; }
 .pr-way > div > p { max-width: 29em; }
 .pr-way .quiet { margin-top: .4em; }
 .pr-way > .example { position: absolute; right: var(--pad); top: clamp(34px, 3.3vw, 88px); }
-.pr-crop { height: clamp(300px, 31.5vw, 850px); margin-top: clamp(24px, 2.4vw, 64px); overflow: hidden; }
-.pr-crop-a .sheet { min-height: 100%; border-radius: 14px 14px 0 0; }
-.pr-crop-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(16px, 2vw, 54px); }
-.pr-report { padding-top: clamp(20px, 3vw, 80px); }
-.pr-way-c { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 28px var(--gutter); padding-block: clamp(44px, 4.6vw, 124px) clamp(48px, 5vw, 134px); }
+/* the finished pieces stand whole, with ground under them; the two sheets are as tall as the phone */
+.pr-crop { flex: 1; display: grid; margin-top: clamp(24px, 2.4vw, 64px); }
+.pr-crop .sheet { height: 100%; }
+.pr-crop-b { grid-template-columns: clamp(200px, 17vw, 480px) minmax(0, 1fr); gap: clamp(16px, 2vw, 54px); }
+.pr-report .r-table tr:last-child { display: none; }
+@media (min-width: 1164px) and (max-width: 1430px) { .pr-report .r-table { display: none; } }
+.pr-way-c { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); align-items: start; gap: 28px var(--gutter); padding-block: clamp(44px, 4.6vw, 124px) clamp(48px, 5vw, 134px); }
 .pr-all { font: 700 clamp(25px, 3.1vw, 84px)/1.42 var(--display); letter-spacing: -.02em; }
 .pr-way-c > .pr-all { max-width: none; margin-top: -.16em; }
 .pr-all a { text-decoration-thickness: 2px; text-underline-offset: .16em; text-decoration-color: var(--line); padding-block: .12em; }
+.pr-all span { display: block; margin-top: .8em; font: 400 var(--t)/1.45 var(--text); letter-spacing: 0; color: var(--soft); }
 .pr-all a:hover { text-decoration-color: currentColor; }
 
 /* The calculator is a sentence */
-.pr-pay { padding: var(--gap) 0 0; scroll-margin-top: 0; }
+.pr-pay { padding: var(--gap) 0 0; min-height: min(100svh, 68vw); }
 .pr-pay > :not(.pr-scale) { margin-inline: var(--pad); }
 .pr-pay h2 { font-size: var(--big); letter-spacing: -.015em; line-height: 1.15; margin-bottom: .8em; }
 .pr-pay .brief { font-size: clamp(29px, 4vw, 108px); line-height: 1.36; }
@@ -66,9 +81,12 @@ html:not(.js) .pr-in input { display: none; } html:not(.js) .pr-in::after { visi
 .pr-out .t-mid + p { margin-top: .7em; }
 .pr-scale { margin-top: clamp(34px, 3.6vw, 96px); }
 .pr-scale-text { display: flex; justify-content: space-between; gap: 20px; padding: 0 var(--pad) .7em; }
-.pr-scale-text p + p { text-align: right; }
-.pr-bar { height: clamp(56px, 6vw, 160px); background: var(--ink); overflow: hidden; }
-.pr-bar i { display: block; height: 100%; background: var(--white); transform-origin: 100% 50%; transition: transform .35s var(--ease); }
+.pr-scale-text p + p { flex: none; text-align: right; }
+/* the two parts of the bar are named by the squares */
+.pr-scale-text p::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .45em; vertical-align: -.04em; background: var(--ink); }
+.pr-scale-text p + p::before { background: #7c97b4; }
+.pr-bar { height: clamp(44px, 4.4vw, 118px); margin-inline: var(--pad); background: var(--ink); overflow: hidden; }
+.pr-bar i { display: block; height: 100%; background: #7c97b4; transform-origin: 100% 50%; transition: transform .35s var(--ease); }
 .pr-sum { display: flex; justify-content: space-between; gap: 6px 48px; padding: 1em var(--pad) 1.3em; }
 
 /* Rewards and their cap */
@@ -89,13 +107,12 @@ html:not(.js) .pr-in input { display: none; } html:not(.js) .pr-in::after { visi
 .pr-ask dd a { font-weight: 600; text-underline-offset: .24em; }
 
 html, body { overflow-anchor: none; }      /* pricing.js keeps the place itself when the sheet above changes */
-/* The end: the same sentence, and the sheet it fills rises from the edge */
-.pr-end { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 var(--gutter); padding-bottom: 0; }
-.pr-end-words { padding-bottom: calc(var(--gap) * 1.05); }
+/* The end: the same sentence, and the sheet it fills */
+.pr-end { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px var(--gutter); align-items: center; }
 .pr-end .brief { font-size: clamp(31px, 5vw, 136px); line-height: 1.26; }
 .pr-end .lede { margin-top: 1.4em; }
 .pr-end .actions { margin-top: clamp(20px, 1.9vw, 52px); }
-.pr-end-doc { align-self: end; color: var(--ink); background: var(--white); padding: clamp(24px, 2.4vw, 66px) clamp(20px, 2.4vw, 66px) clamp(40px, 4.4vw, 120px); }
+.pr-end-doc { border-radius: 14px; color: var(--ink); background: var(--white); padding: clamp(24px, 2.4vw, 66px) clamp(20px, 2.4vw, 66px) clamp(40px, 4.4vw, 120px); }
 .pr-end-doc .pr-doc-name { font: 700 clamp(40px, 4.4vw, 120px)/1 var(--display); letter-spacing: -.035em; }
 .pr-end-doc p + p { display: grid; gap: .25em; margin-top: clamp(16px, 1.5vw, 42px); }
 .pr-end-doc b { justify-self: start; font: 700 clamp(20px, 1.7vw, 46px)/1.3 var(--display); letter-spacing: -.01em; background: var(--steel); border-radius: .16em; padding: .06em .28em .1em; }
@@ -106,23 +123,23 @@ html, body { overflow-anchor: none; }      /* pricing.js keeps the place itself 
   .pr-say { position: static; margin: 48px 0 28px; }
   .pr-say .brief { min-height: 0; }
   .pr-ways, .pr-end { grid-template-columns: minmax(0, 1fr); }
-  .pr-crop { height: clamp(300px, 60vw, 520px); }
   .pr-crop-a .sheet { max-width: 560px; }
+  .pr-crop-b { grid-template-columns: 30vw minmax(0, 1fr); }
   .pr-way-c { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 800px) {
   .pr-open { padding-top: 92px; } .pr-say .brief, .pr-end .brief { line-height: 1.6; }
   .pr-ways-head { display: block; } .pr-ways-head p { margin-top: 12px; }
   .pr-doc-end { grid-template-columns: minmax(0, 1fr); }
+  /* the name with its price beside it, the words under both */
+  .pr-items li { grid-template-columns: minmax(0, 1fr) 72px; } .pr-items h4 { grid-area: 1 / 1; } .pr-items i { grid-area: 1 / 2; } .pr-items div { grid-area: 2 / 1 / auto / -1; min-height: 0; margin-top: 4px; } .pr-doc-head p { width: 72px; }
   .pr-own li { flex-direction: column; gap: 0; } .pr-own span { text-align: left; }
-  .pr-doc-set { grid-template-columns: minmax(0, 1fr) !important; }
   .pr-way > .example { position: static; margin: 18px 0 -12px; }
-  .pr-way { display: flex; flex-direction: column; } .pr-way > .example { order: 1; } .pr-crop { order: 2; }
+  .pr-way > .example { order: 1; } .pr-crop { order: 2; }
   .pr-way-c { display: grid; }
   .pr-all { line-height: 1.72; }
-  .pr-crop-b { grid-template-columns: minmax(140px, 1fr) minmax(0, 1.15fr); gap: 12px; height: 380px; }
-  .pr-crop-a { height: auto; }
-  .pr-report { padding-top: 28px; } .pr-report .sheet { min-height: 100%; } .pr-report .r-table { display: none; }
+  .pr-crop-b { grid-template-columns: minmax(140px, 1fr) minmax(0, 1.15fr); gap: 12px; }
+  .pr-report .r-table { display: none; }
   .pr-pay .brief { line-height: 1.5; }
   .pr-hint { margin-top: .7em; }
   .pr-out { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
@@ -135,6 +152,5 @@ html, body { overflow-anchor: none; }      /* pricing.js keeps the place itself 
   .pr-ask dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 801px) and (max-width: 1000px) { .pr-cap-text { padding-left: 32px; } }
-@media (min-width: 1600px) { .pr-report { padding-top: 0; } .pr-report .r-table tr:last-child { display: none; } .pr-report .sheet { min-height: 100%; } }
 /* a finger needs 44px, also where the word is smaller */
 @media (max-width: 800px) { .js main .pick select { inset: 50% 0 auto; height: max(46px, 100%); transform: translateY(-50%); } }

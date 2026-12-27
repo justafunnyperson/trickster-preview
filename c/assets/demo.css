@@ -1,15 +1,15 @@
 /* Demo casino. Prefix dm-. The player's phone stands on steel, the operator's record is the white page beside it. */
-/* The header has one ground; the three fields start under it. --s grows with the smaller side of the window, so everything stays above the fold. */
-.dm-tool { --s: min(1vw, 1.6svh); display: grid; grid-template-columns: minmax(0, 38.5fr) minmax(0, 27.5fr) minmax(0, 34fr); grid-template-rows: auto 1fr; padding-top: clamp(68px, 5.3vw, 150px); min-height: min(100svh, 66vw); }
-.dm-words { padding: calc(1.5 * var(--s)) clamp(24px, 2.4vw, 70px) calc(2.2 * var(--s)) var(--pad); display: flex; flex-direction: column; }
+/* The three fields reach the top of the window, the header lies on them. --s grows with the smaller side of the window, so everything stays above the fold. */
+.dm-tool { --s: min(1vw, 1.6svh); display: grid; grid-template-columns: minmax(0, 38.5fr) minmax(0, 27.5fr) minmax(0, 34fr); grid-template-rows: auto 1fr; --head: clamp(68px, 5.3vw, 150px); min-height: min(100svh, 76vw); }
+.dm-words { padding: calc(var(--head) + 1.5 * var(--s)) clamp(24px, 2.4vw, 70px) calc(2.2 * var(--s)) var(--pad); display: flex; flex-direction: column; }
 .dm-words h1 { font-size: clamp(40px, 4.5 * var(--s), 126px); }
 .dm-tool .dm-you { margin-top: calc(1.9 * var(--s)); font-size: clamp(24px, 2.45 * var(--s), 70px); line-height: 1.34; order: 1; }
 .dm-words .lede { margin-top: calc(1.5 * var(--s)); font-size: clamp(17px, 1.4 * var(--s), 36px); order: 2; }
 .dm-guide { grid-column: 1; grid-row: 2; padding: calc(2.6 * var(--s)) clamp(24px, 2.4vw, 70px) max(24px, calc(2.6 * var(--s))) var(--pad); display: grid; justify-items: start; align-content: space-between; gap: 16px; }
 .dm-next { font: 700 clamp(25px, 3.1 * var(--s), 88px)/1.12 var(--display); letter-spacing: -.02em; text-wrap: balance; max-width: 13em; }
 .dm-peek { display: none; }
-.dm-side { grid-column: 2; grid-row: 1 / 3; display: grid; justify-items: center; align-items: end; padding: calc(1.3 * var(--s)) 16px calc(1.6 * var(--s)); }
-.dm-rec { grid-column: 3; grid-row: 1 / 3; padding: calc(2.1 * var(--s)) var(--pad) calc(1.6 * var(--s)) clamp(24px, 2.6vw, 76px); }
+.dm-side { grid-column: 2; grid-row: 1 / 3; display: grid; justify-items: center; align-items: end; padding: calc(var(--head) + 1.3 * var(--s)) 16px calc(1.6 * var(--s)); }
+.dm-rec { grid-column: 3; grid-row: 1 / 3; padding: calc(var(--head) + 2.1 * var(--s)) var(--pad) calc(1.6 * var(--s)) clamp(24px, 2.6vw, 76px); }
 
 /* ---------- the phone: a real one, everything in it can be pressed ---------- */
 .dm-phone { width: min(100%, clamp(286px, 25.4 * var(--s), 680px)); }
@@ -29,8 +29,8 @@
 .dm-b2 { background: none; color: var(--kt); box-shadow: inset 0 0 0 2px currentColor; }
 .dm-b:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .dm-phone :is(:focus-visible, .dm-ring) { outline: 3px solid var(--kt); outline-offset: 3px; }
-.dm-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(9 * var(--u)); margin-block: auto; padding-top: calc(12 * var(--u)); }
-.dm-game { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: center; }
+.dm-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(9 * var(--u)); margin-block: auto; padding-top: calc(12 * var(--u)); }
+.dm-game { border-radius: 8px; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: center; }
 .dm-art { display: block; overflow: hidden; border-radius: calc(16 * var(--u)); aspect-ratio: 1; } .dm-art svg { width: 100%; height: 100%; }
 .dm-name { display: block; padding: calc(5 * var(--u)) 0 calc(2 * var(--u)); font-size: max(14px, calc(15.5 * var(--u))); font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .dm-game:hover .dm-art, .dm-game.just .dm-art { box-shadow: 0 0 0 3px var(--kb); }
@@ -54,25 +54,43 @@
 .dm-why { margin-top: calc(1 * var(--s)); max-width: 32em; min-height: 4.35em; }
 .dm-log { margin-top: calc(.8 * var(--s)); border-top: 2px solid var(--ink); }
 .dm-log li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: clamp(6px, .72 * var(--s), 22px) 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 1.12 * var(--s), 30px); line-height: 1.35; }
+.dm-log small { display: block; margin-top: 1px; font-size: max(14px, .84em); line-height: 1.3; font-weight: 400; color: var(--soft); }
 .dm-log b { white-space: nowrap; } .dm-log .more { color: var(--soft); }
 .dm-log .paid, .dm-log .again { padding-inline: 12px; margin-inline: -12px; background: var(--pale); font-weight: 600; }
 
 /* ---------- one player of 12,400: the field is divided as the players are ---------- */
 .dm-one { padding-top: var(--gap); }
 .dm-one-t { padding: 0 var(--pad); display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px var(--gutter); align-items: end; } .dm-one-t h2:focus-visible { outline: 0; } .dm-one-t .example { margin-top: .6em; }
-.dm-field { display: grid; grid-template-columns: 90fr 10fr; margin-top: clamp(28px, 3vw, 84px); height: clamp(420px, 34vw, 920px); overflow: hidden; }
-.dm-field > div { min-width: 0; padding: clamp(18px, 1.7vw, 48px) clamp(12px, 1.2vw, 34px) 0; display: flex; flex-direction: column; overflow: hidden; }
+.dm-field { display: grid; grid-template-columns: 90fr 10fr; margin-top: clamp(28px, 3vw, 84px); }
+.dm-field > div { min-width: 0; padding: clamp(18px, 1.7vw, 48px) clamp(12px, 1.2vw, 34px) clamp(44px, 3.8vw, 106px); display: flex; flex-direction: column; }
 .dm-f-a { background: var(--k3); color: #fff; } .dm-field > .dm-f-a { padding-left: var(--pad); }
 .dm-field > div > p { font-size: clamp(15px, 1.2vw, 30px); line-height: 1.3; } .dm-field > div > p b { font: 700 clamp(30px, 3.6vw, 100px)/1 var(--display); letter-spacing: -.03em; margin-right: .1em; }
 .dm-field > .dm-f-b > p b { display: block; font-size: clamp(24px, 2.5vw, 70px); margin: 0 0 .15em; }
-.dm-f-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.2vw, 64px); margin-top: clamp(18px, 1.8vw, 50px); padding-right: 2vw; }
-.dm-f-b .dm-f-row { grid-template-columns: clamp(150px, 15vw, 400px); padding: 0; }
-.dm-f-a .dm-f-row > :nth-child(even) { margin-top: clamp(16px, 3vw, 84px); }
+/* the phones stand whole, with ground under them */
+.dm-f-row { display: grid; grid-template-columns: repeat(4, clamp(150px, 15.8vw, 440px)); justify-content: space-between; margin-top: clamp(18px, 1.8vw, 50px); padding-right: 2vw; }
+.dm-f-b .dm-f-row { grid-template-columns: 100%; padding: 0; }
+.dm-f-a .dm-f-row > :nth-child(even) { margin-top: clamp(16px, 2.2vw, 62px); }
 .dm-here { display: none; font-weight: 700; } [data-group="promo"] .dm-f-a .dm-here, [data-group="control"] .dm-f-b .dm-here { display: inline-block; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; }
 .dm-f-a .dm-here { margin-left: 1.2em; } .dm-f-b .dm-here { display: none; }
 
+/* the edge between the pale and the steel field falls into a gap of the header menu, never through a word: before Try it, on wider screens after it.
+   The record keeps its width, so its lines do not push the phone down while you play. */
+@media (min-width: 1440px) and (max-width: 1560px) { .dm-tool { grid-template-columns: calc(38.5vw + 14px) calc(27.5vw - 14px) minmax(0, 1fr); } .dm-side { padding-inline: 8px; } }
+@media (min-width: 1921px) and (max-width: 2240px) { .dm-tool { grid-template-columns: calc(31vw + 132px) 27.5vw minmax(0, 1fr); } }
+@media (max-width: 1439px) {
+  /* the label keeps its own line, so "Start again" does not push the record down when it appears */
+  .dm-rec-h { display: grid; grid-template: 44px auto / 1fr auto; gap: 0 14px; } .dm-rec-h .example { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+}
+@media (min-width: 1001px) and (max-width: 1439px) {
+  .dm-tool { grid-template-columns: calc(352px + 7.8vw) calc(27.5vw - 16px) minmax(0, 1fr); } .dm-side { padding-inline: 8px; }
+  .dm-rec { padding-left: calc(5vw - 32px); } 
+}
+@media (min-width: 1001px) and (max-width: 1099px) { .dm-b2 { font-size: 15px; letter-spacing: -.02em; padding: 0 4px; } .dm-log li { gap: 8px; padding-block: 5px; font-size: 15px; } .dm-sum { font-size: 23px; } }
+@media (min-width: 1201px) and (max-width: 1320px) { .dm-words h1 { font-size: min(4.5 * var(--s), 4.2vw); } .dm-tool .dm-you { font-size: min(2.45 * var(--s), 2.28vw); } }
+@media (min-width: 1321px) and (max-width: 1439px) { .dm-tool { grid-template-columns: calc(324px + 17vw) calc(27.5vw - 16px) minmax(0, 1fr); } }
+
 @media (max-width: 1000px) {
-  .dm-tool { grid-template-columns: 1fr 1fr; grid-template-rows: auto; min-height: 0; }
+  .dm-tool { grid-template-columns: 1fr 1fr; grid-template-rows: auto; min-height: 0; padding-top: var(--head); }
   .dm-words { grid-column: 1 / -1; padding: 16px var(--pad) 24px; }
   .dm-side { grid-column: 1; grid-row: 2; padding: 24px 12px; align-items: start; } .dm-rec { grid-column: 2; grid-row: 2; padding: 24px var(--pad) 24px 20px; min-height: 0; }
   .dm-guide { grid-column: 1 / -1; grid-row: 3; position: sticky; bottom: 0; z-index: 20; grid-template-columns: 1fr auto; align-items: center; padding: 10px var(--pad) max(12px, env(safe-area-inset-bottom)); gap: 4px 14px; }
@@ -88,7 +106,8 @@
   .dm-side { padding: 20px 14px; } .dm-phone { width: min(100%, 390px); }
   .dm-sum { min-height: 0; font-size: 28px; } .dm-why { min-height: 0; }
   .dm-one-t { grid-template-columns: 1fr; }
-  .dm-field { grid-template-columns: 1fr; height: auto; } .dm-field > div { padding: 18px var(--pad) 0; } .dm-f-row { grid-template-columns: 1fr 1fr; height: 250px; overflow: hidden; } .dm-f-a .dm-f-row > :nth-child(n+3) { display: none; }
-  .dm-f-b .dm-f-row { grid-template-columns: 1fr 1fr; height: 190px; } .dm-field > .dm-f-b > p b { display: inline; font-size: 30px; }
+  .dm-field { grid-template-columns: 1fr; } .dm-field > div { padding: 18px var(--pad) 44px; } .dm-f-row { grid-template-columns: 1fr 1fr; gap: 14px; padding: 0; } .dm-f-a .dm-f-row > :nth-child(n+3) { display: none; }
+  /* the usual lobby: the words on the left, the phone under the second one above */
+  .dm-field > .dm-f-b { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; padding-top: 44px; } .dm-f-b .dm-f-row { margin: 0; } .dm-field > .dm-f-b > p { font-size: 18px; } .dm-field > .dm-f-b > p b { font-size: clamp(44px, 13vw, 90px); }
   .dm-here { display: none !important; }
 }

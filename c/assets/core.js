@@ -229,17 +229,36 @@
     /* a link or a script that scrolls after a click does not bring the header back over the place it leads to */
     addEventListener('click', (e) => { if (!bar.contains(e.target)) jump = e.timeStamp + 1200; }, true);
     for (const type of ['wheel', 'touchmove']) addEventListener(type, () => { jump = 0; }, { passive: true });
+    /* a page pulled down past its top shows the colour of the first section */
+    const top = $('main > section'), topColour = top && getComputedStyle(top).backgroundColor;
+    let atTop = null;
+    const edge = (y) => { const t = y < innerHeight; if (t === atTop) return; atTop = t; document.documentElement.style.backgroundColor = t && topColour && !/, 0\)$/.test(topColour) ? topColour : getComputedStyle($('.foot')).backgroundColor; };
+    edge(scrollY);
+    /* the floating header wears the colour of the ground under it, so it never lies on the page as a strip of its own */
+    const wear = () => {
+      let c = '';
+      for (const el of document.elementsFromPoint(3, bar.offsetHeight * .6)) {
+        if (bar.contains(el) || el.offsetWidth < innerWidth * .9) continue;
+        const b = getComputedStyle(el).backgroundColor;
+        if (!/, 0\)$|transparent/.test(b)) { c = b; break; }
+      }
+      if (!/^rgb\(/.test(c)) c = 'rgb(255, 255, 255)';
+      const [r, g, b] = c.match(/[\d.]+/g).map(Number);
+      bar.style.setProperty('--under', c); bar.classList.toggle('dark', r * .3 + g * .59 + b * .11 < 120);
+    };
     addEventListener('scroll', (e) => {
       const y = scrollY, far = y > innerHeight * .9;
+      edge(y);
       if (isOpen()) return;
       if (shownTop && Math.abs(y - last) > 6) show(null);
-      if (far && !floating) { floating = true; bar.classList.add('floating'); requestAnimationFrame(() => bar.classList.add('ready')); }
-      else if (floating && y < 8) { floating = false; bar.classList.remove('floating', 'ready', 'shown'); }
+      if (far && !floating) { floating = true; bar.classList.add('floating'); wear(); requestAnimationFrame(() => bar.classList.add('ready')); }
+      else if (floating && y < 8) { floating = false; bar.classList.remove('floating', 'ready', 'shown', 'dark'); }
       if (Math.abs(y - last) > 6) {
         const busy = T.phone.matches && holds.some((h) => { const b = h.getBoundingClientRect(); return b.top < 60 && b.bottom > innerHeight * .56; });
         if (floating) bar.classList.toggle('shown', y < last && !busy && e.timeStamp > jump);
         last = y;
       }
+      if (floating) wear();
     }, { passive: true });
   })();
 })();

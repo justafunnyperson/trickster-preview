@@ -176,6 +176,102 @@
       <div class="sx3-f"><dl>${o.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="sx3-b">${o.b[i]}</p><p class="sx3-c">18+. ${o.c}</p></div></div>`).join('')}</div></div>`;
   } };
 
+  /* ---------- Nine mechanics without a page of their own (mechanics.html). live: true = real buttons (data-act), otherwise a picture.
+     Rules and sums are one example. The page keeps the state; these only draw it.
+       welcome    at: offer, cash, paid, none; sum 10, 20, 50        cashback  at: off, on, paid, none; bets, wins
+       calendar   at: ready, open, paid, missed; hint                leagues   at: off, on, paid, none; bets
+     Boards, 300 to 1000px wide:
+       team       at: before, on, end; you (rounds)                  levels    at: off, on; n (rounds)
+       season     at: on, end; w: 110 (weeks visited)                collection  n 0-4, today: card taken
+       quiz       pick 3-5, sent                                     racepage: a leaderboard as a page of its own  */
+  const cash = (n) => '$' + n.toFixed(2);
+  const act = (s, text, a, cls = 'sx-b') => s.live ? `<button type="button" class="${cls}" data-act="${a}">${text}</button>` : `<p class="${cls}">${text}</p>`;
+  const lines = (all) => `<dl class="sx-sum">${all.map(([a, b, on]) => `<div${on ? ' class="on"' : ''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const hold = (key, skin, s, name, says, inner) => s.live ? `<div class="sx sx-${key}${s.frame === false ? '' : ' fr'}" data-skin="${skin}" role="group" aria-label="${name}, the player’s screen" tabindex="-1"><div class="sx-s">${inner}</div></div>` : wrap(key, skin, s, says, inner);
+
+  MORE.welcome = { name: 'Welcome bonus', skin: 'night', draw(skin, s) {
+    const at = s.at || 'offer', sum = +(s.sum ?? 20), fits = sum >= 20, plus = fits ? 2.5 : 0;
+    const total = lines([['Deposit', cash(sum)], ['First deposit bonus', plus ? '+' + cash(plus) : cash(0)], ['New balance', cash(sum + plus), true]]);
+    const ticket = `<div class="sx-tkt">${svg(390, 270, `<g transform="translate(195 134) rotate(-7) scale(.9)"><g class="pop"><path d="M-190-92H74a24 24 0 0 0 48 0H176a14 14 0 0 1 14 14V78a14 14 0 0 1-14 14H122a24 24 0 0 0-48 0H-176a14 14 0 0 1-14-14V-78Z" fill="var(--o-gold-l)"/><path d="M122-92H176a14 14 0 0 1 14 14V78a14 14 0 0 1-14 14H122a24 24 0 0 0-24-24V-68a24 24 0 0 0 24-24Z" fill="var(--o-red)"/><text x="-46" y="30" text-anchor="middle" font-size="84" class="num" fill="#0F2036">+$2.50</text></g></g>${obj('coin', 286, 146, 104, 12)}`)}</div>`;
+    const inner = at === 'offer' ? `<div class="sx-h"><p class="sx-t">Your first<br>deposit<br>brings more</p></div>${ticket}<div class="sx-f">${lines([['Deposit from', '$20.00'], ['Bonus', '+$2.50'], ['Until', '1 Jan, 14:30 UTC']])}${act(s, 'View welcome offer', 'view')}${terms('First payment only.')}</div>`
+      : at === 'cash' ? `<div class="sx-h"><p class="sx-t">First<br>deposit</p><p class="sx-p">How much do you pay in?</p></div><div class="sx-pay">${[10, 20, 50].map((v) => s.live ? `<button type="button" data-act="sum-${v}" aria-pressed="${v === sum}">$${v}</button>` : `<span${v === sum ? ' class="on"' : ''}>$${v}</span>`).join('')}</div><p class="sx-p sx-say">${fits ? 'From $20.00 the bonus is added at once.' : 'Below $20.00 there is no bonus, and a second payment does not count.'}</p><div class="sx-f">${total}${act(s, `Pay ${cash(sum)}`, 'pay')}${terms('First payment only.')}</div>`
+      : at === 'paid' ? `<div class="sx-h"><p class="sx-t">The bonus<br>is added</p></div>${ticket}<div class="sx-f">${total}<p class="sx-c">Payment receipt. 18+.</p></div>`
+      : `<div class="sx-h"><p class="sx-t">No bonus<br>this time</p><p class="sx-p">The first payment was below $20.00. A second payment does not count.</p></div><div class="sx-tkt off">${svg(390, 270, `<g transform="translate(195 138) rotate(-7)"><path d="M-190-92H74a24 24 0 0 0 48 0H176a14 14 0 0 1 14 14V78a14 14 0 0 1-14 14H122a24 24 0 0 0-48 0H-176a14 14 0 0 1-14-14V-78Z" fill="none" stroke="var(--kline)" stroke-width="4" stroke-dasharray="12 10"/><text x="-46" y="30" text-anchor="middle" font-size="84" class="num" fill="var(--kline)">$0.00</text></g>`)}</div><div class="sx-f">${total}<p class="sx-c">Payment receipt. 18+.</p></div>`;
+    return hold('welcome', skin, s, 'Welcome bonus', { offer: 'Deposit from $20.00, bonus $2.50. First payment only.', cash: `First deposit of ${cash(sum)}. New balance ${cash(sum + plus)}.`, paid: 'Deposit $20.00, bonus $2.50, new balance $22.50.', none: 'No bonus. The first payment was below $20.00.' }[at], inner);
+  } };
+
+  MORE.cashback = { name: 'Cashback', skin: 'mint', draw(skin, s) {
+    const at = s.at || 'on', bets = +(s.bets ?? 40), wins = +(s.wins ?? 20), loss = Math.max(0, bets - wins), back = Math.min(2.5, Math.floor(loss * 5) / 100), shut = at === 'paid' || at === 'none';
+    const y = (v) => 296 - v * 236 / Math.max(50, bets, wins), tall = (v) => 296 - y(v) > 62, col = (x, v, fill, ink, t) => `<rect x="${x}" y="${y(v)}" width="159" height="${296 - y(v)}" fill="var(${fill})"/><text x="${x + 14}" y="${tall(v) ? y(v) + 44 : y(v) - 12}" font-size="38" class="num" fill="var(${tall(v) ? ink : '--kt'})">$${v}</text><text x="${x + 14}" y="282" font-size="20" fill="var(${ink})" font-weight="600">${296 - y(v) > 90 ? t : ''}</text>`;
+    const art = svg(390, 300, `${col(24, bets, '--kb', '--kbt', 'Bets')}${col(207, wins, '--k3', '--kt', 'Winnings')}${loss > 0 ? `<rect x="209" y="${y(bets) + 2}" width="155" height="${Math.max(1, y(wins) - y(bets) - 4)}" fill="none" stroke="var(--kt)" stroke-width="4" stroke-dasharray="12 9"/>` : ''}<path d="M0 298H390" stroke="var(--kt)" stroke-width="4"/>`, '', 'xMidYMax meet');
+    return hold('cashback', skin, s, 'Cashback', `Bets $${bets}, winnings $${wins}, net loss $${loss}. ${shut ? 'Return' : 'Estimated return'} ${cash(back)}.`, `<div class="sx-h"><p class="sx-t">Daily<br>cashback</p><p class="sx-p">5% of net losses,<br>$2.50 at most</p></div><div class="sx-cols">${art}</div>
+      <div class="sx-f">${lines([['Total bets', cash(bets)], ['Winnings', cash(wins)], ['Net loss', cash(loss)], [shut ? 'Return' : 'Estimated return', cash(back), true]])}${at === 'off' ? act(s, 'Activate for today', 'on') : `<p class="sx-st">${at === 'on' ? 'Active. The day closes at 00:00 UTC.' : at === 'paid' ? `${cash(back)} is on your balance.` : 'No net loss, so nothing is returned.'}</p>`}${terms('Settled rounds only.')}</div>`);
+  } };
+
+  MORE.calendar = { name: 'Weekly calendar', skin: 'coral', draw(skin, s) {
+    const at = s.at || 'ready', over = at === 'missed', got = at === 'open' || at === 'paid';
+    const cell = (d, name) => { const today = d === (over ? 27 : 26), big = d === 26, word = d < (over ? 27 : 26) ? 'Past' : today ? 'Today' : 'Next';
+      const in_ = big && got ? `<span>${name} 26</span><b>$0.50</b>${ico('coin', 'pop')}` : `<span>${name}</span><b>${d}</b><span>${word}</span>${big && !over ? ico('gift', 'pop') : ''}`;
+      const cls = `${word.toLowerCase()}${big ? ' big' : ''}${big && got ? ' got' : ''}${d === 27 ? ' wide' : d === 25 ? ' fri' : ''}`;
+      return s.live ? `<button type="button" class="${cls}" data-act="day-${d}">${in_}</button>` : `<div class="${cls}">${in_}</div>`; };
+    return hold('calendar', skin, s, 'Weekly calendar', `21 to 27 December. ${over ? '26 December is past and stays closed.' : got ? 'Today’s tile is open: $0.50.' : 'Today, 26 December, one tile can be opened: $0.50.'}`, `<div class="sx-h"><p class="sx-t">Weekly calendar</p><p class="sx-p">21 to 27 December</p></div>
+      <div class="sx-week">${[[21, 'Mon'], [22, 'Tue'], [23, 'Wed'], [24, 'Thu'], [25, 'Fri'], [26, 'Sat'], [27, 'Sun']].map(([d, n]) => cell(d, n)).join('')}</div>
+      <div class="sx-f"><p class="sx-st">${s.hint ? s.hint : at === 'ready' ? 'Open once by 23:59 UTC.' : at === 'open' ? 'Opened. The credit is on its way.' : at === 'paid' ? '$0.50 is on your balance.' : 'A missed date stays closed.'}</p>${at === 'ready' ? act(s, 'Open 26 Dec', 'day-26') : ''}${terms()}</div>`);
+  } };
+
+  MORE.leagues = { name: 'Leagues', skin: 'night', draw(skin, s) {
+    const at = s.at || 'on', bets = at === 'off' ? 0 : +(s.bets ?? 8000), h = Math.max(1.5, bets / 12500 * 76), inside = h > 24, there = bets >= 12500;
+    return hold('leagues', skin, s, 'Gold league', `Gold league. ${usd(bets)} of $12,500 in confirmed bets. Prize $2.25 after the week closes.`, `<div class="sx-h"><p class="sx-t">Gold League</p><p class="sx-p">21 to 27 December</p></div>
+      <div class="sx-tank"><i class="fill" style="height:${h.toFixed(1)}%"></i><div class="goal${there ? ' there' : ''}">${ico('cup', 'pop')}<p><b>$12,500</b><span>brings $2.25</span></p></div><p class="lvl${inside ? ' in' : ''}" style="bottom:${h.toFixed(1)}%"><b>${usd(bets)}</b><span>confirmed bets</span></p></div>
+      <div class="sx-f">${at === 'off' ? act(s, 'Join the league', 'on') : `<p class="sx-st">${at === 'on' ? 'Joined. One reward after 27 Dec, 23:59 UTC.' : at === 'paid' ? 'The week is closed. $2.25 is on your balance.' : 'The week closed below $12,500. No prize.'}</p>`}${terms('Real-money bets only.')}</div>`);
+  } };
+
+  /* Boards: a field without a phone. One unit = 1/600 of the width */
+  const board = (key, skin, s, name, says, inner) => `<div class="bx bx-${key}" data-skin="${skin}"${s.live ? ` role="group" aria-label="${name}, the player’s screen" tabindex="-1"` : ` role="img" aria-label="${`${name}. ${says}`.replace(/"/g, '&quot;')}"`}>${inner}</div>`;
+
+  /* the three best results of a team count; everybody with three rounds shares the prize */
+  const TEAM = [['Lux', 7], ['Echo', 5], ['Ray', 4], ['Dash', 1], ['You', 4]];
+  MORE.team = { name: 'Team tournament', skin: 'night', draw(skin, s) {
+    const at = s.at || 'on', you = at === 'before' ? 0 : +(s.you ?? 4), all = TEAM.map(([n, p], i) => ({ n, p: at === 'before' ? 0 : n === 'You' ? you : p, i }));
+    const top = [...all].sort((a, b) => b.p - a.p || a.i - b.i).slice(0, 3), sum = top.reduce((a, b) => a + b.p, 0), share = all.filter((x) => x.p >= 3);
+    const rank = [['Tide', 17, 0], ['Ember', sum, 9], ['Halo', 15, 1], ['Mist', 13, 2]].map((t) => at === 'before' ? [t[0], 0, t[2]] : t).sort((a, b) => b[1] - a[1] || a[2] - b[2]), place = rank.findIndex((t) => t[0] === 'Ember') + 1, won = at === 'end' && place === 1;
+    return board('team', skin, s, 'Team tournament', `Your team Ember has ${sum} points and place ${place} of 4.`, `<div class="bx-l"><p class="bx-t">${at === 'before' ? 'Choose a team<br>before the start' : at === 'end' ? (won ? `Ember wins.<br>${cash(Math.floor(1000 / share.length) / 100)} each` : `Ember is ${['first', 'second', 'third', 'fourth'][place - 1]}.<br>No prize`) : `Ember has<br>${sum} points`}</p>
+      <ol class="bx-rank">${rank.map(([n, p], i) => `<li class="${n === 'Ember' ? (at === 'before' ? 'yours' : 'me') : ''}" style="--w:${at === 'before' ? 0 : Math.round(p / 24 * 100)}%"><b>${at === 'before' ? '' : i + 1}</b><span>${n}</span><b>${at === 'before' ? 'Open' : p}</b></li>`).join('')}</ol></div>
+      <div class="bx-r"><p class="bx-p">Your team, best three count</p><ul class="bx-five">${all.map((x) => `<li class="${top.includes(x) && at !== 'before' ? 'top' : ''}${x.n === 'You' ? ' me' : ''}"><b>${x.p}</b><span>${at === 'before' && x.n === 'You' ? 'Your place' : x.n}</span><em>${at === 'before' ? '' : x.p < 3 ? 'Under 3 rounds' : at !== 'end' ? 'Can share the prize' : won ? 'Shares the prize' : 'No share'}</em></li>`).join('')}</ul>
+      <div class="bx-do">${at === 'before' ? act(s, 'Join Ember', 'join') : at === 'on' ? act(s, 'Play a round', 'round') + act(s, 'Finish', 'end', 'sx-b two') : `<p class="bx-say">${won ? `$10.00 is split equally between the ${WORD[share.length].toLowerCase()} players with three rounds or more.` : 'The whole prize goes to the first team. A team without a win gets nothing.'}</p>`}</div></div>`);
+  } };
+
+  MORE.levels = { name: 'Levels', skin: 'mint', draw(skin, s) {
+    const on = s.at !== 'off', n = on ? +(s.n ?? 6) : 0, L = ['Scout', 'Ranger', 'Ace'];
+    return board('levels', skin, s, 'Levels', `${n} of 9 rounds.`, `<p class="bx-t">${n >= 9 ? 'Ace.<br>30 points' : `${n} of 9<br>rounds`}</p>
+      <ol class="bx-steps">${L.map((l, i) => `<li class="${n >= (i + 1) * 3 ? 'done' : ''}">${n >= (i + 1) * 3 ? ico(['clover', 'star', 'cup'][i], 'pop') : ''}<b>${l}</b><span>${(i + 1) * 3} rounds</span><i style="width:${Math.max(0, Math.min(1, (n - i * 3) / 3)) * 100}%"></i></li>`).join('')}</ol>
+      <div class="bx-do">${!on ? act(s, 'Join', 'join') : n < 9 ? act(s, 'Play a round', 'round') : '<p class="bx-say">Paid once. The points stay in the profile.</p>'}</div>`);
+  } };
+
+  const SUIT = { Heart: ['M100 172C48 128 22 100 22 66 22 38 42 22 62 22 78 22 92 32 100 46 108 32 122 22 138 22 158 22 178 38 178 66 178 100 152 128 100 172Z', '--o-red'], Club: ['M100 24a37 37 0 0 1 34 52 37 37 0 1 1-24 62l10 40H80l10-40a37 37 0 1 1-24-62 37 37 0 0 1 34-52Z', '--o-ink'], Diamond: ['M100 16 164 100 100 184 36 100Z', '--o-red'], Spade: ['M100 18C140 62 172 86 172 118 172 142 154 156 136 156 124 156 114 150 108 142L118 182H82L92 142C86 150 76 156 64 156 46 156 28 142 28 118 28 86 60 62 100 18Z', '--o-ink'] };
+  MORE.collection = { name: 'Collection', skin: 'coral', draw(skin, s) {
+    const n = +(s.n ?? 3), names = Object.keys(SUIT);
+    return board('collection', skin, s, 'Collection', `${n} of four suits collected.`, `<p class="bx-t">${n >= 4 ? 'Full album.<br>20 points' : n ? `${WORD[n]} suit${n === 1 ? '' : 's'}<br>of four` : 'Collect<br>four suits'}</p>
+      <ul class="bx-cards">${names.map((k, i) => `<li class="${i < n ? 'on' : i === n ? 'next' : ''}">${svg(200, 200, `<g class="${i < n ? 'pop' : ''}"><path d="${SUIT[k][0]}" ${i < n ? `fill="var(${SUIT[k][1]})"` : 'fill="none" stroke="var(--kt)" stroke-width="6" stroke-dasharray="14 11"'}/></g>`)}<span>${k}</span></li>`).join('')}</ul>
+      <div class="bx-do">${n >= 4 ? '<p class="bx-say">Paid once for the full album.</p>' : s.today ? act(s, 'Go to the next day', 'next') : act(s, n === 3 ? 'Take the last card' : 'Take today’s card', 'take')}</div>`);
+  } };
+
+  MORE.season = { name: 'Season', skin: 'night', draw(skin, s) {
+    const w = String(s.w ?? '100').split('').map(Number), n = w.reduce((a, b) => a + b, 0), end = s.at === 'end';
+    return board('season', skin, s, 'Season', `Visits in ${n} of 3 weeks. Two bring 40 points after the season.`, `<p class="bx-t">${end ? (n >= 2 ? 'Winter season:<br>40 points' : 'Season over.<br>No prize') : 'Winter season:<br>any two weeks'}</p>
+      <ol class="bx-weeks">${['7 to 13', '14 to 20', '21 to 27'].map((d, i) => { const in_ = `${w[i] ? ico(['bell', 'star', 'gift'][i], 'pop') : ''}<b>Week ${i + 1}</b><span>${d} Dec</span><em>${w[i] ? 'Visited' : end ? 'No visit' : 'Not yet'}</em>`; return `<li class="${w[i] ? 'on' : ''}">${s.live && !end ? `<button type="button" data-act="week-${i}" aria-pressed="${!!w[i]}">${in_}</button>` : `<div>${in_}</div>`}</li>`; }).join('')}</ol>
+      <div class="bx-do">${end ? `<p class="bx-say">${n >= 2 ? 'Paid once, after 27 December, 23:59 UTC.' : 'One week with a visit is not enough.'}</p>` : act(s, 'End the season', 'end')}</div>`);
+  } };
+
+  MORE.quiz = { name: 'Quiz', skin: 'mint', draw(skin, s) {
+    const p = +(s.pick || 0), sent = !!s.sent;
+    return board('quiz', skin, s, 'Quiz', 'How many suits are in a standard deck of cards? 3, 4 or 5.', `<p class="bx-t">${sent ? (p === 4 ? 'Right.<br>10 points' : 'Not this time.<br>No points') : 'How many suits are in a standard deck?'}</p>
+      <div class="bx-ans">${[3, 4, 5].map((v) => { const cls = sent ? (v === 4 ? 'right' : v === p ? 'wrong' : 'rest') : v === p ? 'on' : ''; const in_ = `<b>${v}</b><span>${sent && v === 4 ? 'Correct' : sent && v === p ? 'Your answer' : 'suits'}</span>`; return s.live && !sent ? `<button type="button" class="${cls}" data-act="pick-${v}" aria-pressed="${v === p}">${in_}</button>` : `<div class="${cls}">${in_}</div>`; }).join('')}</div>
+      <div class="bx-do">${sent ? '<p class="bx-say">A standard deck has four suits: hearts, clubs, diamonds and spades.</p>' : p ? act(s, 'Send the answer', 'send') : '<p class="bx-say">Choose an answer. You can change it before you send it.</p>'}</div>`);
+  } };
+
+  MORE.racepage = { name: 'Race page', skin: 'coral', draw: (skin, s) => `<div class="wx wx-race" data-skin="${skin}"${s.label === '' ? ' aria-hidden="true"' : ' role="img" aria-label="A casino page of its own for a tournament, with the leaderboard."'}><div class="wx-s"><div class="wx-top"><b>Your casino</b><span>Slots</span><span>Live tables</span><span>Races</span><b>$24.50</b></div><div class="wx-two"><div>${ico('cup', 'pop')}<p class="sx-t">Weekend<br>race</p><p class="sx-p m">Best win multiplier counts, whatever the stake.</p>${btn('Join the race')}${terms()}</div><div class="sx-rows">${[...RACE.filter((r) => r[1] !== 'You'), ['', 'Player E', 9]].map(([, who, x], i) => `<div style="--w:${Math.round(34 + Math.log(x) / Math.log(120) * 62)}%"><i></i><b>${i + 1}</b><span>${who}</span><b>x${x}</b></div>`).join('')}</div></div></div></div>` };
+
   const ready = (all) => Object.fromEntries(Object.entries(all).map(([k, v]) => [k, { key: k, file: `mechanic-${k}.html`, ...v, html: (skin, state) => v.draw(skin || v.skin, state || {}) }]));
   globalThis.SCREENS = ready(S);
   globalThis.SCREENS_MORE = ready(MORE);

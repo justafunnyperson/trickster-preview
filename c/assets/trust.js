@@ -1,4 +1,4 @@
-/* Trust: 1 the signature, 2 one player and five facts, 3 the budget cap, 4 what the compliance team wants to check. */
+/* Trust: 1 the signature, 2 one player and five facts, 3 the budget cap, 4 what the compliance team wants to check, 5 a signed plan that changes. */
 (() => {
   'use strict';
   const T = window.T, $ = T.$;
@@ -13,9 +13,9 @@
   const answer = (w) => {
     if (w.brk !== 'no') return ['no', 'No', `The player is ${w.brk === 'yes' ? 'on a break' : 'self-excluded'}. No offer, no message and no promotional banner, whatever the other answers are.`];
     const why = [];
-    if (w.list === 'no') why.push('The player is not on the approved list for this campaign.');
-    if (w.paid === 'yes') why.push('One decision pays one reward, so a second request is refused.');
-    if (w.cap === 'yes') why.push('The campaign stopped at its cap. The agent cannot raise it.');
+    if (w.list === 'no') why.push('The player is not on the approved list.');
+    if (w.paid === 'yes') why.push('The player already had this reward.');
+    if (w.cap === 'yes') why.push('The campaign is at its budget cap.');
     if (why.length) return ['no', 'No', why.join(' ')];
     if (w.mail === 'no') return ['site', 'On the site only', 'The player did not agree to messages. The offer can appear on the site, but no email is sent.'];
     return ['yes', 'Yes', 'On the site and by email, with the terms shown first.'];
@@ -46,12 +46,29 @@
     if (!byUser) return;
     const v = +ask, paid = Math.min(v, CAP), over = v > CAP, rest = Math.abs(CAP - v);
     bar.dataset.v = over ? 'over' : rest ? 'under' : 'at';
-    bar.style.setProperty('--paid', paid); bar.style.setProperty('--no', rest);
+    bar.style.setProperty('--paid', paid); bar.style.setProperty('--all', Math.max(v, CAP));   /* the bar always fills the row */
     $('#tr-paid').textContent = T.usd(paid); $('#tr-no').textContent = T.usd(rest); $('#tr-no-t').textContent = over ? 'not offered' : 'left';
     const text = v < CAP ? 'The campaign is still running.' : 'The campaign has stopped.';
     $('#tr-state').textContent = text;
     T.say(`${T.usd(paid)} paid.${rest ? ` ${T.usd(rest)} ${over ? 'not offered' : 'left'}.` : ''} ${text}`);
   });
+
+  /* ---------- 5 One signature belongs to one version: any change removes it, and a word in a chat does not bring it back ---------- */
+  const pen = $('#tr-pen'), said = $('#tr-said'), act = $('#tr-do'), signit = $('#tr-signit'), wait = $('#tr-wait');
+  let version = 1;
+  const state = (text, by, signed) => {
+    T.sign(pen, signed, by); act.hidden = signed; said.textContent = text;
+    $('#tr-ver').textContent = `Version ${version}`; wait.textContent = `Version ${version} ${signed ? 'can start' : 'waits here'}.`; signit.textContent = `Sign version ${version}`;
+    rise([said]); T.say(text);
+  };
+  const terms = T.brief($('#tr-terms'), (w, changed, byUser) => {
+    if (!byUser) return;
+    version += 1;
+    const what = changed === 'cap' ? `The cap is now ${T.usd(+w.cap)}` : `The reward is now ${w.gift} free spins`;
+    state(`${what}, so the signature is cancelled. Version ${version} needs its own.`, `Not signed: version ${version}`, false);
+  });
+  T.press(signit, () => { state(`You approved ${terms.words.gift} free spins and a cap of ${T.usd(+terms.words.cap)}. The next change cancels this signature too.`, `Signed by you, as an example, for version ${version}`, true); said.tabIndex = -1; said.focus({ preventScroll: true }); });
+  T.press($('#tr-yes'), () => { state('The agent answers: “A message is not a signature. Open the approval card and sign it there.”', `Not signed: version ${version}`, false); });
 
   /* ---------- 4 The choice goes along to the form ---------- */
   const topics = T.$$('#tr-agenda ul');

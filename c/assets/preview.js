@@ -106,7 +106,7 @@ if (typeof document !== 'undefined') addEventListener('DOMContentLoaded', () => 
   };
   function fit() {
     const phone = S.shot ? S.tall : S.phone; stage.classList.toggle('phone', phone); tool.classList.toggle('beside', phone && wide.matches); size.hidden = S.shot || small.matches;
-    tool.style.minHeight = stage.style.height = stage.style.flex = view.style.height = img.style.width = '';
+    tool.style.minHeight = stage.style.minHeight = stage.style.height = stage.style.flex = view.style.height = img.style.width = '';
     const edge = view.offsetHeight - view.clientHeight, full = view.clientHeight, least = need(), H = Math.max(full, least);
     let h = H;
     if (S.shot) {
@@ -114,7 +114,7 @@ if (typeof document !== 'undefined') addEventListener('DOMContentLoaded', () => 
       h = Math.round(clamp(W / r, Math.max(least, Math.min(H, 460)), H));
       if (W / r < h) img.style.width = Math.ceil(h * r) + 'px';
     }
-    if (h !== full) { view.style.height = h + edge + 'px'; if (!tool.classList.contains('beside')) { tool.style.minHeight = '0'; stage.style.flex = 'none'; stage.style.height = h + edge + (edge ? 52 : 0) + 'px'; } }
+    if (h !== full) { view.style.height = h + edge + 'px'; if (!tool.classList.contains('beside')) { tool.style.minHeight = '0'; stage.style.flex = 'none'; stage.style.minHeight = '0'; stage.style.height = h + edge + (edge ? 52 : 0) + 'px'; } }
     picture();
   }
   addEventListener('resize', fit); T.ready(fit);
@@ -141,8 +141,8 @@ if (typeof document !== 'undefined') addEventListener('DOMContentLoaded', () => 
   const bad = (yes) => { err.hidden = !yes; stay.classList.toggle('off', yes); };
   async function take(f) {
     if (!f) return;
-    const id = ++turn, next = URL.createObjectURL(f), test = new Image(); test.src = next;
-    try { if (!/^image\/(png|jpeg|webp)$/.test(f.type)) throw 0; await test.decode(); } catch { URL.revokeObjectURL(next); if (id === turn) { bad(true); T.say(err.textContent); if (err.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' }); } return; }
+    const id = ++turn, next = URL.createObjectURL(f), test = new Image();
+    try { if (!/^image\/(png|jpeg|webp)$/.test(f.type)) throw 0; test.src = next; await test.decode(); } catch { URL.revokeObjectURL(next); if (id === turn) { bad(true); T.say(err.textContent); if (err.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' }); } return; }
     if (id !== turn) return URL.revokeObjectURL(next);
     bad(false); img.src = next; await img.decode().catch(() => {});
     if (url) URL.revokeObjectURL(url); url = next;

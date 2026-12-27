@@ -32,6 +32,7 @@
     T.pop($('.hw-piece', li));
     const top = table.getBoundingClientRect().top;
     if (T.phone.matches && (top < 0 || top > innerHeight * .3)) table.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else if (top < 0) $('#hw-desk').scrollIntoView({ block: 'start', behavior: 'instant' });   /* a button low in one piece leads to the top of the next */
     T.say(`Piece ${at + 1} of 8. ${$('h3', li).textContent}.`);
   };
   /* The record and the report exist after the signature: a press on them leads to it and says why. */
@@ -45,6 +46,17 @@
   T.press(next, () => show(order[(at + 1) % order.length]));
   next.addEventListener('click', () => { if (next.getAttribute('aria-disabled') === 'true') toSign(); });
 
+  /* ---------- what runs underneath: one switch for all eight pieces ---------- */
+  const unders = $$('[data-under]');
+  const under = (on) => unders.forEach((b) => { b.setAttribute('aria-expanded', on); b.textContent = on ? 'Hide what runs underneath' : 'Show what runs underneath'; b.nextElementSibling.hidden = !on; });
+  unders.forEach((b) => T.press(b, () => {
+    const on = b.getAttribute('aria-expanded') !== 'true', box = b.nextElementSibling; under(on); if (!on) return;
+    if (!T.reduced.matches) $$('li', box).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: i * 90, fill: 'backwards' }));
+    T.say(`${$('p', box).textContent}. ${$$('li', box).map((li) => [...li.children].map((e) => e.textContent).join(': ')).join('. ')}.`);
+  }, 0));
+  under(false);
+  const put = (id, t) => { $(id).textContent = t; };
+
   /* ---------- the signature ---------- */
   const by = () => signer ? `Signed by ${signer}` : 'Signed by you';
   const sign = (on) => {
@@ -53,7 +65,8 @@
     signBtn.textContent = on ? 'Remove the signature' : 'Sign the launch';
     signBtn.classList.toggle('line', on);
     name.readOnly = on;
-    $('#hw-log-by').textContent = by();
+    $('#hw-log-by').textContent = by(); put('#hw-u-ok', on ? 'given' : 'waiting');
+    put('#hw-u-diff', '+$0.62'); put('#hw-u-range', '+$0.20 to +$1.04'); put('#hw-u-zero', 'no');
     report.innerHTML = finished; day.set(on ? 5 : 14); locks();
   };
   T.press(signBtn, () => { sign(!signed); T.say(signed ? `${by()}. The test can start.` : 'Signature removed. Nothing runs.'); });
@@ -65,7 +78,7 @@
   const day = T.range(dayIn, { text: (v) => `Day ${v} of 14`, on: (v) => {
     [...days.children].forEach((d, i) => d.classList.toggle('off', i >= v));
     $('#hw-day-say').textContent = stopped ? `You stopped it on day ${stopped}. Nobody else gets the offer.` : `Day ${v} of 14, checked.`;
-    dayIn.disabled = !!stopped;
+    dayIn.disabled = !!stopped; put('#hw-u-paid', T.usd(Math.round(4310 * v / 14)));
     stopBtn.textContent = stopped ? 'Go back to the signature' : 'Stop the test';
     const over = v >= 14 && !stopped; stopBtn.hidden = over; done.hidden = !over;   /* nothing is left to stop on the last day */
   } });
@@ -74,10 +87,16 @@
     if (stopped) { sign(false); show('sign'); $('#hw-sign-h').focus({ preventScroll: true }); return; }
     stopped = day.value; day.set(stopped);
     report.innerHTML = T.piece.report({ title: `Three-day mission, stopped on day ${stopped}`, money: '', word: 'No verdict.', text: `You stopped the test before its 14 days were over, so there is no fair answer about the money. A new start needs a new signature.` });
+    put('#hw-u-diff', 'no verdict'); put('#hw-u-range', 'too early'); put('#hw-u-zero', 'not read');
     T.say(`You stopped the test on day ${stopped}. Nobody else gets the offer. A new start needs a new signature.`);
   });
 
   sign(false); show('gap', true);
+
+  /* On phones the bar floats over the panel: it comes when the panel is well in view and has a line only while it floats, none where it rests at the end. */
+  const end = document.createElement('i'); end.className = 'hw-desk-end'; $('#hw-desk').append(end);
+  new IntersectionObserver(([e]) => $('#hw-nav').classList.toggle('floats', !e.isIntersecting && e.boundingClientRect.top > 0)).observe(end);
+  new IntersectionObserver(([e]) => $('#hw-nav').classList.toggle('away', T.phone.matches && !e.isIntersecting && e.boundingClientRect.top > 0), { rootMargin: '0px 0px -200px 0px' }).observe($('#hw-desk'));
 
   /* The row of campaign pieces scrolls sideways on phones, so the keyboard must reach it there. */
   const row = $('.hw-p-campaign'), reach = () => { if (T.phone.matches) { row.tabIndex = 0; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Campaign pieces: phone, two emails and a banner'); } else ['tabindex', 'role', 'aria-label'].forEach((a) => row.removeAttribute(a)); };

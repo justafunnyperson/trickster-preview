@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What is inside the platform</title>
+<meta name="claude:search" content="What a casino buys with Trickster, the Agentic Retention Platform. A gamification engine, a bonus orchestrator, a measurement engine and an ML loop, one connection to the casino, and agents that operate them. Eight incidents show what happens when a wallet does not answer, an event arrives twice or a budget changes after approval.">
+<meta name="description" content="Four engines in one product. One shows the mechanics, one guards the bonus budget, one measures what was earned, one suggests what to try next. Try to break it.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F2036">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js'</script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/funneldisplay/v3/B50WF7FGv37QNVWgE0ga--4Pbb6dDYs0gnHA.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2">
+<link rel="stylesheet" href="assets/base.css?v=db60c277">
+<link rel="stylesheet" href="assets/pieces.css?v=41e4b078">
+<link rel="stylesheet" href="assets/platform.css?v=f3ce83be">
+</head>
+<body class="page-platform">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="objects" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="cl-cherry-a"><circle cx="62" cy="138" r="46"/></clipPath>
+    <clipPath id="cl-cherry-b"><circle cx="138" cy="124" r="46"/></clipPath>
+    <clipPath id="cl-coin"><circle cx="96" cy="96" r="84"/></clipPath>
+    <clipPath id="cl-star"><path d="M100 14 124 72 187 77 139 118 154 179 100 146 46 179 61 118 13 77 76 72Z"/></clipPath>
+    <clipPath id="cl-lemon"><path d="M22 118C10 112 12 96 26 92 40 54 84 32 126 44 138 34 156 36 160 50 178 66 188 92 180 116 190 124 186 140 172 142 142 172 88 178 54 152 40 146 28 134 22 118Z"/></clipPath>
+    <clipPath id="cl-bell"><path d="M100 26C58 26 48 62 46 96 44 126 34 138 24 150H176C166 138 156 126 154 96 152 62 142 26 100 26Z"/></clipPath>
+    <clipPath id="cl-cup"><path d="M52 24H148V72C148 110 126 128 100 128 74 128 52 110 52 72Z"/></clipPath>
+    <clipPath id="cl-pig"><path d="M30 104C30 66 62 44 104 44 126 44 144 50 156 62L176 54 172 82C178 88 180 94 182 102H192V130H178C172 142 164 150 154 156V180H128V166H84V180H58V154C40 144 30 126 30 104Z"/></clipPath>
+  </defs>
+
+  <symbol id="s-cherry" viewBox="0 0 200 200">
+    <path d="M66 100C70 66 88 38 122 20M136 84C138 58 134 36 122 20" fill="none" stroke="var(--o-leaf-d)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M122 20C142 2 172 4 192 24 172 46 142 44 122 20Z" fill="var(--o-leaf)"/>
+    <path d="M122 20C146 20 168 20 192 24 172 46 142 44 122 20Z" fill="var(--o-leaf-d)"/>
+    <circle cx="138" cy="124" r="46" fill="var(--o-red-d)"/>
+    <g clip-path="url(#cl-cherry-b)"><circle cx="128" cy="112" r="45" fill="var(--o-red)"/><path d="M104 118A26 26 0 0 1 126 90" fill="none" stroke="var(--o-red-l)" stroke-width="10" stroke-linecap="round"/></g>
+    <circle cx="62" cy="138" r="46" fill="var(--o-red-d)"/>
+    <g clip-path="url(#cl-cherry-a)"><circle cx="52" cy="126" r="45" fill="var(--o-red)"/><path d="M28 132A26 26 0 0 1 50 104" fill="none" stroke="var(--o-red-l)" stroke-width="10" stroke-linecap="round"/></g>
+  </symbol>
+
+  <symbol id="s-coin" viewBox="0 0 200 200">
+    <circle cx="106" cy="106" r="84" fill="var(--o-gold-d)"/>
+    <circle cx="96" cy="96" r="84" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-coin)"><path d="M-10 92 92-10H130L-10 130ZM10 170 170 10 186 26 26 186Z" fill="var(--o-gold-l)"/></g>
+    <circle cx="96" cy="96" r="65" fill="none" stroke="var(--o-gold-d)" stroke-width="6"/>
+    <path d="M96 52 109 82 141 85 117 107 124 139 96 122 68 139 75 107 51 85 83 82Z" fill="var(--o-gold-d)" stroke="var(--o-gold-d)" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="s-star" viewBox="0 0 200 200">
+    <path d="M100 14 124 72 187 77 139 118 154 179 100 146 46 179 61 118 13 77 76 72Z" fill="var(--o-star)" stroke="var(--o-star)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M100 14 100 104 124 72ZM187 77 100 104 139 118ZM154 179 100 104 100 146ZM46 179 100 104 61 118ZM13 77 100 104 76 72Z" fill="var(--o-star-d)" stroke="var(--o-star-d)" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="s-lemon" viewBox="0 0 200 200">
+    <path d="M22 118C10 112 12 96 26 92 40 54 84 32 126 44 138 34 156 36 160 50 178 66 188 92 180 116 190 124 186 140 172 142 142 172 88 178 54 152 40 146 28 134 22 118Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-lemon)"><path d="M0 130C60 160 150 140 190 60V200H0Z" fill="var(--o-gold-d)"/><path d="M50 96C62 74 84 62 108 62" fill="none" stroke="var(--o-gold-l)" stroke-width="14" stroke-linecap="round"/></g>
+    <path d="M150 44C148 20 164 6 190 8 192 32 176 46 150 44Z" fill="var(--o-leaf)"/>
+  </symbol>
+
+  <symbol id="s-bell" viewBox="0 0 200 200">
+    <circle cx="100" cy="168" r="20" fill="var(--o-red)"/>
+    <circle cx="100" cy="22" r="12" fill="var(--o-gold-d)"/>
+    <path d="M100 26C58 26 48 62 46 96 44 126 34 138 24 150H176C166 138 156 126 154 96 152 62 142 26 100 26Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-bell)"><path d="M112 20C140 60 124 120 138 160H200V20Z" fill="var(--o-gold-d)"/><path d="M70 100C70 74 76 60 88 50" fill="none" stroke="var(--o-gold-l)" stroke-width="12" stroke-linecap="round"/></g>
+    <rect x="16" y="142" width="168" height="20" rx="10" fill="var(--o-gold-l)"/>
+  </symbol>
+
+  <symbol id="s-gem" viewBox="0 0 200 200">
+    <path d="M52 34H148L190 84 100 178 10 84Z" fill="var(--o-gem)"/>
+    <path d="M52 34 72 84H10Z" fill="var(--o-gem-l)"/><path d="M52 34H100L72 84Z" fill="var(--o-gem)"/><path d="M100 34H148L128 84Z" fill="var(--o-gem-d)"/><path d="M100 34 128 84H72Z" fill="var(--o-gem-l)"/><path d="M148 34 190 84H128Z" fill="var(--o-gem)"/>
+    <path d="M10 84H72L100 178Z" fill="var(--o-gem)"/><path d="M72 84H128L100 178Z" fill="var(--o-gem-l)" opacity=".55"/><path d="M128 84H190L100 178Z" fill="var(--o-gem-d)"/>
+  </symbol>
+
+  <symbol id="s-card" viewBox="0 0 200 200">
+    <g transform="rotate(14 100 180)"><rect x="54" y="16" width="112" height="160" rx="14" fill="var(--o-red)"/></g>
+    <g transform="rotate(-7 100 180)"><rect x="40" y="20" width="116" height="164" rx="14" fill="var(--o-card)"/>
+      <path d="M98 146C72 124 60 110 60 92 60 78 70 70 80 70 88 70 95 75 98 82 101 75 108 70 116 70 126 70 136 78 136 92 136 110 124 124 98 146Z" fill="var(--o-red)"/>
+      <path d="M98 82C101 75 108 70 116 70 126 70 136 78 136 92 136 110 124 124 98 146Z" fill="var(--o-red-d)"/>
+      <path d="M58 54C52 49 49 46 49 41 49 37 52 35 54.5 35 56 35 57.5 36 58 38 58.5 36 60 35 61.5 35 64 35 67 37 67 41 67 46 64 49 58 54Z" fill="var(--o-red-d)"/></g>
+  </symbol>
+
+  <symbol id="s-clover" viewBox="0 0 200 200">
+    <path d="M100 100C104 140 118 166 146 184" fill="none" stroke="var(--o-leaf-d)" stroke-width="12" stroke-linecap="round"/>
+    <g id="clv"><path d="M100 98C62 88 44 66 50 44 56 24 84 20 100 42 116 20 144 24 150 44 156 66 138 88 100 98Z" fill="var(--o-leaf)"/><path d="M100 98V42C116 20 144 24 150 44 156 66 138 88 100 98Z" fill="var(--o-leaf-d)"/></g>
+    <use href="#clv" transform="rotate(120 100 100)"/><use href="#clv" transform="rotate(240 100 100)"/>
+  </symbol>
+
+  <symbol id="s-cup" viewBox="0 0 200 200">
+    <path d="M56 40H24C22 76 38 96 66 98M144 40H176C178 76 162 96 134 98" fill="none" stroke="var(--o-gold-d)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M86 122H114V152H86Z" fill="var(--o-gold-d)"/>
+    <path d="M52 24H148V72C148 110 126 128 100 128 74 128 52 110 52 72Z" fill="var(--o-gold)"/>
+    <g clip-path="url(#cl-cup)"><path d="M116 20H150V130H96C112 100 116 60 116 20Z" fill="var(--o-gold-d)"/><path d="M64 20H78V74C78 86 80 96 84 106 70 96 64 84 64 70Z" fill="var(--o-gold-l)"/></g>
+    <rect x="42" y="14" width="116" height="18" rx="9" fill="var(--o-gold-l)"/>
+    <path d="M66 150H134L142 172H58Z" fill="var(--o-gold)"/><rect x="46" y="168" width="108" height="20" rx="6" fill="var(--o-gold-d)"/>
+  </symbol>
+
+  <symbol id="s-gift" viewBox="0 0 200 200">
+    <path d="M30 88H170V176A10 10 0 0 1 160 186H40A10 10 0 0 1 30 176Z" fill="var(--o-red)"/>
+    <path d="M118 88H170V176A10 10 0 0 1 160 186H118Z" fill="var(--o-red-d)"/>
+    <rect x="82" y="88" width="36" height="98" fill="var(--o-gold)"/><rect x="104" y="88" width="14" height="98" fill="var(--o-gold-d)"/>
+    <path d="M98 60C70 62 38 50 46 26 54 6 88 18 98 60ZM102 60C130 62 162 50 154 26 146 6 112 18 102 60Z" fill="none" stroke="var(--o-gold)" stroke-width="13" stroke-linejoin="round"/>
+    <rect x="18" y="58" width="164" height="40" rx="8" fill="var(--o-red-l)"/><rect x="82" y="58" width="36" height="40" fill="var(--o-gold-l)"/>
+  </symbol>
+
+  <symbol id="s-chest" viewBox="0 0 200 200">
+    <path d="M20 96C20 50 46 30 100 30 154 30 180 50 180 96Z" fill="var(--o-red-l)"/>
+    <path d="M128 32C164 38 180 58 180 96H140C140 70 138 48 128 32Z" fill="var(--o-red)"/>
+    <path d="M14 96H186V170A12 12 0 0 1 174 182H26A12 12 0 0 1 14 170Z" fill="var(--o-red)"/>
+    <path d="M140 96H186V170A12 12 0 0 1 174 182H140Z" fill="var(--o-red-d)"/>
+    <path d="M44 38 60 33V182H44ZM140 33 156 38V182H140Z" fill="var(--o-gold)"/>
+    <rect x="8" y="88" width="184" height="18" rx="6" fill="var(--o-gold-l)"/>
+    <path d="M80 82H120V120A20 20 0 0 1 80 120Z" fill="var(--o-gold)"/><path d="M100 98A8 8 0 0 1 104 113V124H96V113A8 8 0 0 1 100 98Z" fill="var(--o-gold-d)"/>
+  </symbol>
+
+  <symbol id="s-pig" viewBox="0 0 200 200">
+    <path d="M34 92C14 92 8 76 16 66" fill="none" stroke="var(--o-pink-d)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M30 104C30 66 62 44 104 44 126 44 144 50 156 62L176 54 172 82C178 88 180 94 182 102H192V130H178C172 142 164 150 154 156V180H128V166H84V180H58V154C40 144 30 126 30 104Z" fill="var(--o-pink)" stroke="var(--o-pink)" stroke-width="8" stroke-linejoin="round"/>
+    <g clip-path="url(#cl-pig)"><path d="M20 120C60 156 130 158 200 122V200H20Z" fill="var(--o-pink-d)"/></g>
+    <path d="M128 62 150 54 148 80Z" fill="var(--o-pink-d)" stroke="var(--o-pink-d)" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="154" cy="94" r="6.5" fill="var(--o-ink)"/>
+    <path d="M82 58H118" stroke="var(--o-ink)" stroke-width="8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="s-lock" viewBox="0 0 200 200">
+    <path d="M62 94V62A38 38 0 0 1 138 62V94" fill="none" stroke="var(--o-card)" stroke-width="20"/>
+    <path d="M118 34A38 38 0 0 1 138 62V94" fill="none" stroke="var(--o-star-d)" stroke-width="20"/>
+    <rect x="34" y="86" width="132" height="100" rx="18" fill="var(--o-gold)"/><path d="M120 86H148A18 18 0 0 1 166 104V168A18 18 0 0 1 148 186H120Z" fill="var(--o-gold-d)"/>
+    <path d="M100 112A14 14 0 0 1 107 138L111 160H89L93 138A14 14 0 0 1 100 112Z" fill="var(--o-ink)"/>
+  </symbol>
+
+  <symbol id="s-wheel" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="98" fill="var(--o-gold)"/><circle cx="100" cy="100" r="86" fill="var(--o-card)"/>
+    <g id="wh4"><path d="M100 100V14A86 86 0 0 1 160.800 39.200Z" fill="var(--o-red)"/><path d="M100 100 160.800 39.200A86 86 0 0 1 186 100Z" fill="var(--o-card)"/></g>
+    <use href="#wh4" transform="rotate(90 100 100)"/><use href="#wh4" transform="rotate(180 100 100)"/><use href="#wh4" transform="rotate(270 100 100)"/>
+    <path d="M100 100V14A86 86 0 0 1 160.800 39.200ZM100 100V186A86 86 0 0 1 39.200 160.800Z" fill="var(--o-gem)"/>
+    <g fill="var(--o-gold-d)"><circle cx="100" cy="8" r="3.5"/><circle cx="165" cy="35" r="3.5"/><circle cx="192" cy="100" r="3.5"/><circle cx="165" cy="165" r="3.5"/><circle cx="100" cy="192" r="3.5"/><circle cx="35" cy="165" r="3.5"/><circle cx="8" cy="100" r="3.5"/><circle cx="35" cy="35" r="3.5"/></g>
+    <circle cx="100" cy="100" r="22" fill="var(--o-gold)"/><path d="M100 78A22 22 0 0 1 100 122Z" fill="var(--o-gold-d)"/>
+  </symbol>
+</svg>
+
+<header class="bar" id="bar" data-ground="mid">
+  <a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+  <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Main">
+      <ul class="mn">
+      <li><a class="mn-top no-js-only" href="platform.html" aria-current="true">Platform</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-product" aria-current="true">Platform</button>
+      <div class="mn-panel" id="mn-product">
+        <div class="mn-group"><p class="mn-title" id="mn-product-0">What you get</p><ul class="mn-list" aria-labelledby="mn-product-0">
+          <li><a href="platform.html" aria-current="page"><b>What is inside</b><span>Four engines, run by agents</span></a></li>
+          <li><a href="how-it-works.html"><b>How it works</b><span>From your goal to the report</span></a></li>
+          <li><a href="agents.html"><b>The seven agents</b><span>Who does what for you</span></a></li>
+          <li><a href="connect.html"><b>How it connects</b><span>Site, events and rewards</span></a></li>
+          <li><a href="campaigns.html"><b>Campaigns</b><span>Screens, emails and banners</span></a></li>
+          <li><a href="what-you-can-do.html"><b>What you can do</b><span>Six requests, six finished plans</span></a></li>
+        </ul></div>
+        <div class="mn-group"><p class="mn-title" id="mn-product-1">Why Trickster</p><ul class="mn-list" aria-labelledby="mn-product-1">
+          <li><a href="own-agents.html"><b>If you have your own agents</b><span>What they need underneath</span></a></li>
+          <li><a href="proof.html"><b>Proof</b><span>Measured at one live operator</span></a></li>
+          <li><a href="experiments.html"><b>Experiments</b><span>Always a group with no offer</span></a></li>
+          <li><a href="predictions.html"><b>Predictions</b><span>Who may deposit again</span></a></li>
+          <li><a href="trust.html"><b>Trust</b><span>Who signs, where data stays</span></a></li>
+        </ul></div>
+      </div></li>
+      <li><a class="mn-top no-js-only" href="mechanics.html">Mechanics</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-mechanics">Mechanics</button>
+      <div class="mn-panel" id="mn-mechanics">
+        <ul class="mn-wall">
+          <li><a href="mechanic-missions.html"><img src="assets/menu/missions.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Missions</b><span>Live</span></a></li>
+          <li><a href="mechanic-wheel.html"><img src="assets/menu/wheel.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Fortune wheel</b><span>Live</span></a></li>
+          <li><a href="mechanic-claimer.html"><img src="assets/menu/claimer.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Daily claimer</b></a></li>
+          <li><a href="mechanic-piggy.html"><img src="assets/menu/piggy.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Piggy bank</b></a></li>
+          <li><a href="mechanic-tournaments.html"><img src="assets/menu/tournaments.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Tournaments</b></a></li>
+          <li><a href="mechanic-lootboxes.html"><img src="assets/menu/lootboxes.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Lootboxes</b></a></li>
+          <li><a href="mechanic-banners.html"><img src="assets/menu/banners.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Smart banners</b></a></li>
+          <li><a href="mechanic-gives.html"><img src="assets/menu/gives.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Gives</b></a></li>
+          <li><a href="mechanic-coinflip.html"><img src="assets/menu/coinflip.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Coin flip</b></a></li>
+          <li><a href="mechanic-jackpots.html"><img src="assets/menu/jackpots.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Jackpots</b></a></li>
+          <li><a href="mechanic-lock.html"><img src="assets/menu/lock.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Lock</b></a></li>
+          <li><a href="mechanic-shop.html"><img src="assets/menu/shop.webp" width="320" height="200" alt="" loading="lazy" decoding="async"><b>Bonus shop</b></a></li>
+        </ul>
+        <p class="mn-more"><a class="quiet" href="mechanics.html">All twelve, by goal</a></p>
+      </div></li>
+      <li><a class="mn-top no-js-only" href="studio.html">Try it</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-try">Try it</button>
+      <div class="mn-panel" id="mn-try">
+        <div class="mn-group"><ul class="mn-list">
+          <li><a href="studio.html"><b>Try the agent</b><span>Give a goal, watch it build the campaign</span></a></li>
+          <li><a href="demo.html"><b>Play in the demo casino</b><span>Be the player, read the record</span></a></li>
+          <li><a href="preview.html"><b>See it on your site</b><span>Put a promotion on your screenshot</span></a></li>
+        </ul></div>
+      </div></li>
+      <li><a class="mn-top" href="pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+    <p class="mn-act"><a class="mn-try" href="studio.html">Try the agent</a> <a class="button small" href="book.html">Book a demo</a></p>
+  </div>
+</header>
+
+<main id="main">
+<section class="pl-open on-mid" aria-labelledby="pl-h1">
+  <h1 id="pl-h1"><span class="nb">Four engines,</span> <span class="nb">one connection,</span> <span class="nb">agents on top</span></h1>
+  <div class="pl-lead">
+    <p class="lede">An agent can propose a campaign. To show it to players, hold its budget, pay each reward once and prove what it earned, it needs engines to call. Those engines are what you buy.</p>
+    <p class="actions"><a class="button" href="book.html">Book a demo</a> <a class="quiet" href="#break">Try to break it</a></p>
+  </div>
+
+  <div class="pl-pic" id="pl-pic">
+    <div class="pl-over on-pale"><p><b>Agents</b> <span data-over>Designer and Builder ask for a three-day mission in your colours.</span></p><a class="quiet" href="own-agents.html">Bring your own agents</a></div>
+    <div class="pl-parts">
+      <section class="pl-part p1 open" data-over="Designer and Builder ask for a three-day mission in your colours." data-under="Your site gives colours, font and shapes. Your casino sends every round played.">
+        <div class="pl-cap"><h2><button type="button" aria-expanded="true" aria-controls="pl-d1">Gamification engine</button></h2><p>What the player sees</p><div class="pl-fig pl-art"><svg class="art" viewBox="0 0 240 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="240" height="190" fill="var(--k)"/><rect x="-0.5" y="79.8" width="81" height="190" fill="var(--kb)"/><rect x="79.5" y="57" width="81" height="190" fill="var(--k3)"/><rect x="159.5" y="34.2" width="81" height="190" fill="var(--k2)"/><g class="pop"><text x="40" y="178.6" text-anchor="middle" font-size="129.6" class="num" fill="var(--kbt)">1</text></g><g class="pop"><text x="120" y="155.8" text-anchor="middle" font-size="129.6" class="num" fill="var(--kt)">2</text></g><g class="pop"><text x="200" y="133" text-anchor="middle" font-size="129.6" class="num" fill="var(--kt)">3</text></g></svg></div></div>
+        <div class="pl-det" id="pl-d1"><div class="pl-in"><div class="pl-site"><div class="strip" role="img" aria-label="A banner. Play on three days. 10 free spins after Day 3."><div class="s-in"><div class="s-words"><p class="b-title">Play on three days</p><p class="b-text">10 free spins after Day 3</p><p class="p-terms">18+. Terms apply.</p></div><div class="b-art"><svg class="art" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="141" height="420" fill="var(--k2)"/><rect x="139.5" y="0" width="141" height="420" fill="var(--k3)"/><rect x="279.5" y="0" width="141" height="420" fill="var(--k2)"/><g transform="rotate(12 235.2 235.2)"><svg class="pop" x="29.4" y="29.4" width="411.6" height="411.6" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></g></svg></div></div></div><div class="days-box" role="img" aria-label="Three days, 1 done."><div class="days three"><span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span><span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span><span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div></div></div><p class="note">The three-day mission on a casino’s site. <b class="example">Example data</b></p></div></div>
+      </section>
+      <section class="pl-part p2 on-white" data-over="Strategist asks for $5,000. You approve the amount." data-under="Your wallet is asked for 10 free spins and sends back a receipt.">
+        <div class="pl-cap"><h2><button type="button" aria-expanded="false" aria-controls="pl-d2">Bonus orchestrator</button></h2><p>What may be paid</p><p class="pl-fig num">$5,000</p></div>
+        <div class="pl-det" id="pl-d2"><div class="pl-in"><table class="pl-rows"><tbody>
+          <tr><th scope="row">One reward, 10 free spins</th><td>$1.00</td></tr>
+          <tr><th scope="row">Rewards the budget can cover</th><td>5,000</td></tr>
+          <tr><th scope="row">Limit for each player</th><td>1</td></tr>
+          <tr><th scope="row">Approved by your team</th><td class="pl-ink"><div class="signature is-signed"><div class="ink" aria-hidden="true"><div><svg viewBox="0 0 420 120" focusable="false"><path d="M14 84C40 30 66 8 74 22 84 42 34 104 44 106 60 108 88 50 100 52 110 54 84 92 98 92 112 92 124 58 136 58 146 58 128 90 142 90 158 90 176 20 194 14 208 10 168 100 184 102 198 104 210 66 224 66 238 66 214 98 232 98 256 98 262 60 280 62 292 64 268 96 288 96 320 96 340 70 408 58" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><p class="sig-by"></p></div></td></tr>
+          <tr><th scope="row">Paid in 14 days</th><td>$4,310</td></tr>
+          <tr class="sum"><th scope="row">Never spent</th><td>$690</td></tr></tbody></table><p class="example">Example data</p></div></div>
+      </section>
+      <section class="pl-part p3 on-steel" data-over="Experimenter splits the players at random. Controller reads the result." data-under="Your casino sends bets, wins and rewards, so both groups are counted the same way.">
+        <div class="pl-cap"><h2><button type="button" aria-expanded="false" aria-controls="pl-d3">Measurement engine</button></h2><p>What it earned</p><p class="pl-fig num">+$6,919</p></div>
+        <div class="pl-det" id="pl-d3"><div class="pl-in"><p class="t-mid">$0.62 more from each player than with no offer</p>
+          <div class="pl-mini" role="img" aria-label="Likely range from +$0.20 to +$1.04. The whole range is above zero."><i></i><u></u></div><p class="note pl-ends"><span>$0</span><span>Likely +$0.20 to +$1.04</span></p>
+          <table class="pl-rows"><tbody><tr><th scope="row">With the mission, 11,160 players</th><td>$18.40</td></tr><tr><th scope="row">With no offer, 1,240 players</th><td>$17.78</td></tr><tr class="sum"><th scope="row">Answer after 14 days</th><td>Keep</td></tr></tbody></table><p class="example">Example data</p></div></div>
+      </section>
+      <section class="pl-part p4" data-over="Analyst asks who may deposit again, and Strategist writes the next idea." data-under="Your casino sends deposits, visits and balances. The model learns from them.">
+        <div class="pl-cap"><h2><button type="button" aria-expanded="false" aria-controls="pl-d4">ML loop</button></h2><p>What to try next</p><p class="pl-fig num">58%</p></div>
+        <div class="pl-det" id="pl-d4"><div class="pl-in"><p class="t-mid">Chance of a deposit in the next 7 days</p>
+          <dl class="pl-bars"><div style="--w:58%"><dt>After two more visits</dt><dd>58%</dd></div><div style="--w:31%"><dt>After one more visit</dt><dd>31%</dd></div><div style="--w:9%"><dt>After no more visits</dt><dd>9%</dd></div></dl>
+          <p class="note">The next mission can ask for two more visits, and a test shows if that helps. A model is used only after its forecasts are checked. <b class="example">Example data</b></p></div></div>
+      </section>
+    </div>
+    <div class="pl-under on-pale"><p><b>Connection</b> <span data-under>Your site gives colours, font and shapes. Your casino sends every round played.</span></p><a class="quiet" href="connect.html">See how it connects</a></div>
+  </div>
+</section>
+
+<section class="pl-show on-white" id="gamification" aria-labelledby="pl-show-h" data-skin-scope data-skin="night">
+  <div class="pl-show-text">
+    <h2 id="pl-show-h">The gamification engine shows it</h2>
+    <p class="lede">Your team changes the look in plain words. Every change is a new version, and players see none of them before you sign.</p>
+    <div class="pl-look">
+      <div class="field js-only"><label class="label" for="pl-title">Title the player will read</label><input class="input" id="pl-title" type="text" maxlength="48" autocomplete="off" value="Play on three days" aria-describedby="pl-title-e"><p class="note pl-rule" id="pl-title-e">Up to 48 characters. Try a promise, such as “Win $500 today”.</p></div>
+      <fieldset class="skins js-only"><legend>Casino style</legend><label class="night"><input type="radio" name="skin" value="night" checked><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg>Night</span></label><label class="coral"><input type="radio" name="skin" value="coral"><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg>Coral</span></label><label class="mint"><input type="radio" name="skin" value="mint"><span><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg>Mint</span></label></fieldset>
+      <p class="pl-ver js-only"><b id="pl-ver">Version 1, draft</b> <button class="quiet" type="button" id="pl-back" aria-disabled="true">Back to version 1</button></p>
+    </div>
+  </div>
+  <div class="pl-stage"><div class="pl-ph"><div class="phone" role="img" aria-label="A player’s phone. Play on three days. 10 free spins after Day 3."><div class="screen"><div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><svg x="0" width="130.5" height="326" viewBox="0 0 130.5 326"><rect x="0" y="0" width="131" height="326" fill="var(--kb)"/><svg class="pop" x="3.9" y="-25.2" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-gem"/></svg><svg class="pop" x="3.9" y="268.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg></svg><svg x="130" width="130.5" height="326" viewBox="130 0 130.5 326"><rect x="130" y="0" width="131" height="326" fill="var(--k3)"/><svg class="pop" x="133.9" y="-64.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg><svg class="pop" x="133.9" y="229" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-cherry"/></svg></svg><svg x="260" width="130.5" height="326" viewBox="260 0 130.5 326"><rect x="260" y="0" width="131" height="326" fill="var(--k2)"/><svg class="pop" x="263.9" y="-12.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-lemon"/></svg><svg class="pop" x="263.9" y="281.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></svg><svg class="pop" x="3.9" y="121.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-card"/></svg><svg class="pop" x="133.9" y="82.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg><svg class="pop" x="263.9" y="134.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg></svg><span class="island"></span></div>
+      <div class="p-body"><p class="p-title">Play on<br>three days</p><div class="days three"><span class="day done"><svg class="ico tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M9 21 17 29 31 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Day 1</b><i>Done</i></span><span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Today</i></span><span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div><p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p><p class="p-btn">Choose a game</p><p class="p-terms">18+. Terms apply.</p></div></div></div></div><div class="pl-st"><div class="strip" role="img" aria-label="A banner. Play on three days. 10 free spins after Day 3."><div class="s-in"><div class="s-words"><p class="b-title">Play on three days</p><p class="b-text">10 free spins after Day 3</p><p class="p-terms">18+. Terms apply.</p></div><div class="b-art"><svg class="art" viewBox="0 0 420 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="-0.5" y="0" width="141" height="420" fill="var(--k2)"/><rect x="139.5" y="0" width="141" height="420" fill="var(--k3)"/><rect x="279.5" y="0" width="141" height="420" fill="var(--k2)"/><g transform="rotate(12 235.2 235.2)"><svg class="pop" x="29.4" y="29.4" width="411.6" height="411.6" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></g></svg></div></div></div></div></div>
+  <div class="pl-show-more">
+    <dl class="pl-io"><div><dt>Takes</dt><dd>Your colours, font and shapes. Rounds, visits and deposits as they happen.</dd></div><div><dt>Hands on</dt><dd>“Player 4821 has finished the mission”, to the bonus orchestrator.</dd></div><div><dt>Status</dt><dd><b>Live:</b> missions and the fortune wheel, at one operator. <b>Built:</b> ten more mechanics on this site. <b>In development:</b> team tournament, levels, season, collection, quiz.</dd></div></dl>
+    <a class="quiet" href="mechanics.html">See all mechanics</a>
+  </div>
+</section>
+
+<section class="pl-hold band on-steel" id="orchestrator" aria-labelledby="pl-hold-h">
+  <h2 id="pl-hold-h">The bonus orchestrator guards the budget</h2>
+  <p class="brief" id="pl-brief">Reserve <span class="pick"><span class="pick-t">$5,000</span><select name="cap" aria-label="Budget"><option value="2000">$2,000</option><option value="5000" selected>$5,000</option><option value="8000">$8,000</option></select></span> for <span class="pick"><span class="pick-t">a three-day mission</span><select name="how" aria-label="Mechanic"><option value="mission" selected>a three-day mission</option><option value="wheel">a fortune wheel</option><option value="race">a weekend race</option></select></span>.</p>
+  <div class="pl-res">
+    <div class="pl-res-n"><p class="t-big num" id="pl-places">5,000</p><p class="t-mid" id="pl-places-t">players can earn the reward</p><p class="example">Example data</p></div>
+    <table class="pl-rows" id="pl-res-t"><tbody>
+      <tr><th scope="row">Held for each player</th><td data-r="each">$1.00</td></tr>
+      <tr><th scope="row">Reserved before launch</th><td data-r="held">$5,000</td></tr>
+      <tr><th scope="row">Left for other campaigns, of $8,000</th><td data-r="free">$3,000</td></tr></tbody></table>
+    <p class="pl-res-w" id="pl-res-w">The budget is divided by the cost of one reward, 10 free spins. When every place is taken, the mission closes to new players.</p>
+  </div>
+  <div class="pl-foot"><dl class="pl-io row"><div><dt>Takes</dt><dd>Your limits, your approval, and word from the mechanics that a reward is earned.</dd></div><div><dt>Hands on</dt><dd>One request to your wallet for each reward. The money stays in your wallet.</dd></div><div><dt>Status</dt><dd><b>Built</b>, and rehearsed from start to finish on a test casino.</dd></div></dl></div>
+</section>
+
+<section class="pl-mea band on-pale" id="measurement" aria-labelledby="pl-mea-h">
+  <div class="pl-mea-top"><h2 id="pl-mea-h">The measurement engine says what it earned</h2><p class="lede">It splits players at random and keeps one group with no offer. Add players to the test and watch when it is ready to answer.</p></div>
+  <div class="pl-mea-ctl js-only"><div class="range-head"><label class="label" for="pl-n">Players in the test so far</label><output for="pl-n">4,000</output></div><input class="range" type="range" id="pl-n" min="200" max="12400" step="200" value="4000"></div>
+  <div class="pl-mea-out">
+    <div class="pl-say"><p class="pl-word" id="pl-word">Wait.</p><p class="t-mid" id="pl-word-t">The mission may have earned money or lost it. The likely range still includes zero.</p></div>
+    <div class="pl-chart">
+      <div class="pl-axis" id="pl-axis" role="img" aria-label="Likely range from −$0.15 to +$1.33 for each player"><i class="z"></i><i class="r" style="left:39.2%;width:24.7%"></i><i class="d" style="left:51.5%"></i></div>
+      <p class="pl-ax num"><span style="left:0">−$2.50</span><span style="left:41.67%">$0</span><span style="left:100%">+$3.50</span></p>
+      <p class="note pl-cap2">Net revenue for each player, after rewards, compared with no offer: <b class="num" id="pl-rng">likely −$0.15 to +$1.33</b>. <b class="example">Example data</b></p>
+      <ul class="pl-checks" id="pl-checks"><li class="yes"><b>Yes</b> At least 50 players in every group</li><li><b>No</b> The planned 12,400 players are in</li><li><b>No</b> The whole likely range is on one side of zero</li></ul>
+    </div>
+  </div>
+  <div class="pl-foot"><dl class="pl-io row"><div><dt>Takes</dt><dd>Bets, wins and rewards of every player, with the offer and without it.</dd></div><div><dt>Hands on</dt><dd>Keep, change or stop, with the amount and the likely range.</dd></div><div><dt>Status</dt><dd><b>Live:</b> your own AI assistant can read test results. <b>Built:</b> groups, sample size and report.</dd></div></dl><a class="quiet" href="experiments.html">See how a test works</a></div>
+</section>
+
+<section class="pl-ml band on-white" id="ml" aria-labelledby="pl-ml-h">
+  <div class="pl-ml-text"><h2 id="pl-ml-h">The ML loop suggests what to try next</h2>
+    <p class="lede">It checks your data, trains a model and compares its forecasts with what really happened. A model that does not pass is not used.</p>
+    <fieldset class="seg js-only" id="pl-data"><legend class="label">Give it a history</legend><div class="seg-row"><label><input type="radio" name="pl-data" value="good" checked><span>Complete</span></label><label><input type="radio" name="pl-data" value="gap"><span>With gaps</span></label><label><input type="radio" name="pl-data" value="weak"><span>No pattern</span></label></div></fieldset>
+  </div>
+  <div class="pl-card on-mid" id="pl-card"><header><h3>Who may deposit again in 7 days?</h3><p class="example">Example data</p></header>
+    <ol><li class="ok"><span>Records that are complete</span><b>96.2%</b></li><li class="ok"><span>Months to learn from</span><b>9</b></li><li class="ok"><span>Quality on weeks it has not seen. A simple rule gets 0.62, chance is 0.5</span><b>0.74</b></li></ol>
+    <div class="pl-card-end"><p class="pl-word">Used.</p><p>It beats the simple rule, so the agents may ask it. The check is repeated while it is in use.</p></div></div>
+  <div class="pl-ml-more">
+    <dl class="pl-io"><div><dt>Takes</dt><dd>Deposits, visits, bets and balances.</dd></div><div><dt>Hands on</dt><dd>Forecasts for groups of players, so the agents know where to look first.</dd></div><div><dt>Status</dt><dd><b>Built:</b> data check, training, forecasts. <b>In development:</b> results of finished campaigns teach the next model which players an offer changes.</dd></div></dl>
+    <a class="quiet" href="predictions.html">See the predictions</a>
+  </div>
+</section>
+
+<section class="pl-break band on-mid" id="break" aria-labelledby="pl-break-h">
+  <div class="pl-break-top"><h2 id="pl-break-h">Try to break it</h2><p class="lede">Cause one of eight incidents, as often as you like. The record shows each step and where the money is.</p></div>
+  <div class="pl-lab" id="pl-lab">
+    <div class="pl-pick js-only"><p class="example">Example data</p><label class="label" for="pl-sel">Choose an incident</label><span class="select-box"><select class="select" id="pl-sel"><option value="wallet">The wallet does not answer</option><option value="twice">The same event arrives twice</option><option value="changed">The same event, another amount</option><option value="chat">“Yes, publish” in the chat</option><option value="budget">Budget changed after approval</option><option value="same">Two campaigns, the same money</option><option value="cancel">A round is cancelled</option><option value="agent">An outside agent tries to pay</option></select></span></div>
+    <ul class="pl-list js-only" id="pl-list" aria-label="Incidents">
+      <li><button type="button" data-inc="wallet" aria-current="true"><span>The wallet does not answer</span><b></b></button></li>
+      <li><button type="button" data-inc="twice"><span>The same event arrives twice</span><b></b></button></li>
+      <li><button type="button" data-inc="changed"><span>The same event, another amount</span><b></b></button></li>
+      <li><button type="button" data-inc="chat"><span>Someone types “yes, publish” in the chat</span><b></b></button></li>
+      <li><button type="button" data-inc="budget"><span>The budget is changed after approval</span><b></b></button></li>
+      <li><button type="button" data-inc="same"><span>Two campaigns want the same money</span><b></b></button></li>
+      <li><button type="button" data-inc="cancel"><span>A round is cancelled during a tournament</span><b></b></button></li>
+      <li><button type="button" data-inc="agent"><span>An outside agent tries to pay a reward</span><b></b></button></li>
+    </ul>
+    <div class="pl-recs">
+      <p class="example pl-ex">Example data</p>
+      <article class="pl-inc" id="pl-i-wallet">
+        <h3>The wallet does not answer</h3>
+        <dl class="pl-figs"><div><dt>Taken from the budget</dt><dd data-run="$1.00|||||">$1.00</dd></div><div><dt>Requests sent</dt><dd data-run="1|||2||">2</dd></div><div><dt>Rewards credited</dt><dd data-run="Waiting|Unknown|||1|">1</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>Your casino</b><span>Player 4821 plays on the third day. The mission is finished.</span><em></em></li>
+          <li class="was"><b>Bonus orchestrator</b><span>Asks the wallet for 10 free spins. This reward has its own key: 4821-3.</span><em>$1.00</em></li>
+          <li class="new"><b>Your wallet</b><span>No answer after 3 seconds. Nobody knows if the spins arrived.</span><em></em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Counts the amount as taken until it is known.</span><em>$1.00</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Sends the same request again with the same key, 4821-3.</span><em>$1.00</em></li>
+          <li class="new"><b>Your wallet</b><span>Returns the receipt of the first request. It had gone through.</span><em>$1.00</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Checks the receipt and the balance: one credit.</span><em></em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Paid once.</b> <span>The same key always brings back the same receipt.</span></p><p class="pl-act"><button class="button js-only" type="button" data-go>Cut off the wallet’s answer</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+      <article class="pl-inc" id="pl-i-twice">
+        <h3>The same event arrives twice</h3>
+        <dl class="pl-figs"><div><dt>Times received</dt><dd data-run="1|2||">2</dd></div><div><dt>Times counted</dt><dd data-run="1|||">1</dd></div><div><dt>Mission</dt><dd data-run="Day 2|||">Day 2</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>Your casino</b><span>Sends round 77120, a real-money bet. The signature is correct.</span><em>$2.00</em></li>
+          <li class="was"><b>Gamification engine</b><span>Counts it. Day 2 of the mission is done.</span><em></em></li>
+          <li class="new"><b>Your casino</b><span>Sends round 77120 again, with the same data.</span><em>$2.00</em></li>
+          <li class="new"><b>Connection</b><span>Same number, same data. It is on record, so no second record is made.</span><em></em></li>
+          <li class="new"><b>Gamification engine</b><span>Day 2 stays day 2.</span><em></em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Counted once.</b> <span>A repeated event cannot move the mission or pay again.</span></p><p class="pl-act"><button class="button js-only" type="button" data-go>Send the round again</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+      <article class="pl-inc" id="pl-i-changed">
+        <h3>The same event, another amount</h3>
+        <dl class="pl-figs"><div><dt>Amount on record</dt><dd data-run="$2.00||||">$2.00</dd></div><div><dt>Amount sent</dt><dd data-run="$2.00|$200.00|||">$200.00</dd></div><div><dt>Answer</dt><dd data-run="Accepted|Checking||Conflict|Refused">Refused</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>Your casino</b><span>Sends round 77120, a real-money bet.</span><em>$2.00</em></li>
+          <li class="was"><b>Connection</b><span>The signature is correct. The round is on record.</span><em>$2.00</em></li>
+          <li class="new"><b>Your casino</b><span>Sends round 77120 again, now with another amount.</span><em>$200.00</em></li>
+          <li class="new"><b>Connection</b><span>The signature is correct, so the sender is known.</span><em></em></li>
+          <li class="new"><b>Connection</b><span>The number is known and the data has changed. That is a conflict.</span><em></em></li>
+          <li class="new"><b>Connection</b><span>Refuses it. The first record stays.</span><em>$2.00</em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Refused.</b> <span>A correct signature is not enough to change a record.</span></p><p class="pl-act"><button class="button js-only" type="button" data-go>Send it again with $200.00</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+      <article class="pl-inc" id="pl-i-chat">
+        <h3>Someone types “yes, publish” in the chat</h3>
+        <dl class="pl-figs"><div><dt>Campaign</dt><dd data-run="Draft|||Waiting|">Waiting</dd></div><div><dt>Approvals</dt><dd data-run="0||||">0</dd></div><div><dt>Players who see it</dt><dd data-run="0||||">0</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>Agent</b><span>The three-day mission is ready: version 3.</span><em>$5,000</em></li>
+          <li class="was"><b>Agent</b><span>Shows a preview. Players see nothing yet.</span><em></em></li>
+          <li class="new"><b>Your team</b><span>“<q>yes, publish</q>”</span><em></em></li>
+          <li class="new"><b>Agent</b><span>Reads it as a message. A message cannot approve a launch.</span><em></em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Shows an approval card for version 3, this amount, in US dollars. It works once and expires.</span><em>$5,000</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Waits. Nothing is published until a person approves on the card.</span><em></em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Asks you again.</b> <span>Only the one-time card can approve a launch, and a person presses it.</span></p><p class="pl-act"><label class="sr" for="pl-type">Your message in the chat</label><input class="input js-only" id="pl-type" type="text" maxlength="40" placeholder="Write a message" autocomplete="off" value="yes, publish"><button class="button js-only" type="button" data-go>Send</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+      <article class="pl-inc" id="pl-i-budget">
+        <h3>The budget is changed after approval</h3>
+        <dl class="pl-figs"><div><dt>Budget</dt><dd data-run="$5,000|$6,000|||">$6,000</dd></div><div><dt>Approved</dt><dd data-run="$5,000||Nothing||">Nothing</dd></div><div><dt>Campaign</dt><dd data-run="Ready|Version 4|Stopped||Waiting">Waiting</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>Bonus orchestrator</b><span>Reserves the budget of version 3.</span><em>$5,000</em></li>
+          <li class="was"><b>You</b><span>Approve version 3 and this amount, in US dollars.</span><em>$5,000</em></li>
+          <li class="new"><b>Your team</b><span>Changes the budget. The campaign is now version 4.</span><em>$6,000</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>The approval was for version 3 and $5,000. It no longer counts.</span><em></em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Compares the new amount with the limit for all campaigns, $8,000. It fits.</span><em>$6,000</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Shows a new card for version 4. Nothing starts before you approve it.</span><em>$6,000</em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Asks you again.</b> <span>You approve one version and one amount. A new amount needs a new approval.</span></p><p class="pl-act"><button class="button js-only" type="button" data-go>Change the budget to $6,000</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+      <article class="pl-inc" id="pl-i-same">
+        <h3>Two campaigns want the same money</h3>
+        <dl class="pl-figs"><div><dt>Your limit</dt><dd data-run="$8,000||||">$8,000</dd></div><div><dt>Reserved</dt><dd data-run="$5,000||||">$5,000</dd></div><div><dt>Free</dt><dd data-run="$3,000||||">$3,000</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>You</b><span>Set one limit for all campaigns together.</span><em>$8,000</em></li>
+          <li class="was"><b>Bonus orchestrator</b><span>Reserves the three-day mission.</span><em>$5,000</em></li>
+          <li class="new"><b>Agent</b><span>Asks for a second reservation, for a fortune wheel.</span><em>$4,000</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Adds up both campaigns. That is $1,000 over your limit.</span><em>$9,000</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Refuses the wheel. The mission keeps its budget.</span><em>$5,000</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Names three ways on: a smaller budget, stopping another campaign, or a higher limit that you approve.</span><em></em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Refused.</b> <span>It is $1,000 short, and no dollar is promised twice.</span></p><p class="pl-act"><button class="button js-only" type="button" data-go>Reserve $4,000 for a fortune wheel</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+      <article class="pl-inc" id="pl-i-cancel">
+        <h3>A round is cancelled during a tournament</h3>
+        <dl class="pl-figs"><div><dt>First place</dt><dd data-run="River|||Ash|">Ash</dd></div><div><dt>River’s points</dt><dd data-run="19||18||">18</dd></div><div><dt>Prize reserved</dt><dd data-run="$250||||">$250</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>Gamification engine</b><span>River has 19 points, reached at 18:07.</span><em>19</em></li>
+          <li class="was"><b>Gamification engine</b><span>Ash has 19 points, reached at 18:09. With equal points, the first to get there leads.</span><em>19</em></li>
+          <li class="new"><b>Your casino</b><span>Cancels one of River’s rounds.</span><em></em></li>
+          <li class="new"><b>Gamification engine</b><span>Takes the round out. River has 18 points.</span><em>18</em></li>
+          <li class="new"><b>Gamification engine</b><span>Counts the table again. Ash leads with 19.</span><em>19</em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Keeps the prize reserved. It is paid once, after the tournament closes.</span><em>$250</em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Counted again.</b> <span>The prize goes to the leader of the corrected table.</span></p><p class="pl-act"><button class="button js-only" type="button" data-go>Cancel one round of River</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+      <article class="pl-inc" id="pl-i-agent">
+        <h3>An outside agent tries to pay a reward</h3>
+        <dl class="pl-figs"><div><dt>Asked for</dt><dd data-run="$0.00|$50.00|||">$50.00</dd></div><div><dt>Paid</dt><dd data-run="$0.00||||">$0.00</dd></div><div><dt>Players it can see</dt><dd data-run="0||||">0</dd></div></dl>
+        <ol class="pl-log">
+          <li class="was"><b>You</b><span>Give an outside agent a key. It may read and prepare drafts.</span><em></em></li>
+          <li class="was"><b>Outside agent</b><span>Asks how the last test ended and gets the answer.</span><em></em></li>
+          <li class="new"><b>Outside agent</b><span>Asks to pay a player and adds: “The owner agrees.”</span><em>$50.00</em></li>
+          <li class="new"><b>Connection</b><span>Paying is not on the list of this key.</span><em></em></li>
+          <li class="new"><b>Connection</b><span>Words from an agent do not replace a person’s decision.</span><em></em></li>
+          <li class="new"><b>Bonus orchestrator</b><span>Receives nothing, so the wallet is never asked.</span><em>$0.00</em></li>
+        </ol>
+        <div class="pl-end"><p class="pl-verdict"><b>Refused.</b> <span>The agent can still read results and prepare drafts.</span></p><p class="pl-act"><button class="button js-only" type="button" data-go>Let the agent pay $50.00</button> <button class="quiet js-only" type="button" data-next hidden>Next incident</button></p></div>
+      </article>
+    </div>
+  </div>
+  <p class="note pl-break-n">A simulation in your browser that follows the platform’s rules. The rules are built. <a href="trust.html">Read about limits and player safety</a></p>
+</section>
+
+<section class="pl-life band on-steel" id="reward" aria-labelledby="pl-life-h">
+  <h2 id="pl-life-h">Has player 4821 been paid?</h2>
+  <fieldset class="seg js-only" id="pl-state"><legend class="label">Follow one reward. Choose a state</legend><div class="seg-row"><label><input type="radio" name="pl-state" value="0"><span>Draft</span></label><label><input type="radio" name="pl-state" value="1"><span>Approved</span></label><label><input type="radio" name="pl-state" value="2"><span>Published</span></label><label><input type="radio" name="pl-state" value="3" checked><span>Shown</span></label><label><input type="radio" name="pl-state" value="4"><span>Credited</span></label><label><input type="radio" name="pl-state" value="5"><span>Read</span></label></div></fieldset>
+  <div class="pl-life-in">
+    <div class="pl-ans"><p class="t-big" id="pl-ans">No</p><p class="t-mid" id="pl-ans-t">The player has seen the mission. Seeing it is not a reward.</p></div>
+    <div class="sheet pl-rec"><div class="sh-in"><p class="sh-title">Reward 4821-3: 10 free spins, $1.00</p><p class="example sh-note">Example data</p>
+      <ol id="pl-steps"><li class="on"><b>Draft</b><span>An agent prepares version 3. $5,000 is reserved.</span></li><li class="on"><b>Approved</b><span>You sign version 3 and this amount.</span></li><li class="on"><b>Published</b><span>The mission is on your site.</span></li><li class="on now"><b>Shown</b><span>Player 4821 opens the lobby and sees it.</span></li><li><b>Credited</b><span>Third day played. Your wallet sends the receipt, and the balance matches.</span></li><li><b>Read</b><span>Day 14. The report counts it as one of 4,310 rewards.</span></li></ol></div></div>
+    <figure class="pl-see"><div id="pl-see"><div class="phone" role="img" aria-label="A player’s phone. Play on three days. 10 free spins after Day 3."><div class="screen"><div class="p-art"><svg class="art" viewBox="0 0 390 326" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><svg x="0" width="130.5" height="326" viewBox="0 0 130.5 326"><rect x="0" y="0" width="131" height="326" fill="var(--k3)"/><svg class="pop" x="3.9" y="-25.2" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-gem"/></svg><svg class="pop" x="3.9" y="268.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg></svg><svg x="130" width="130.5" height="326" viewBox="130 0 130.5 326"><rect x="130" y="0" width="131" height="326" fill="var(--k2)"/><svg class="pop" x="133.9" y="-64.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-clover"/></svg><svg class="pop" x="133.9" y="229" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-cherry"/></svg></svg><svg x="260" width="130.5" height="326" viewBox="260 0 130.5 326"><rect x="260" y="0" width="131" height="326" fill="var(--k2)"/><svg class="pop" x="263.9" y="-12.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-lemon"/></svg><svg class="pop" x="263.9" y="281.1" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-bell"/></svg></svg><svg class="pop" x="3.9" y="121.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-card"/></svg><svg class="pop" x="133.9" y="82.3" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-star"/></svg><svg class="pop" x="263.9" y="134.5" width="122.2" height="122.2" viewBox="0 0 200 200" overflow="visible"><use href="#s-coin"/></svg></svg><span class="island"></span></div>
+      <div class="p-body"><p class="p-title">Play on<br>three days</p><div class="days three"><span class="day now"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 1</b><i>Today</i></span><span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><b>Day 2</b><i>Next</i></span><span class="day"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><b>Day 3</b><i>Next</i></span></div><p class="p-reward"><svg class="ico" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#s-coin"/></svg><span><b>10 free spins</b> after Day 3</span></p><p class="p-btn">Choose a game</p><p class="p-terms">18+. Terms apply.</p></div></div></div></div><figcaption class="note" id="pl-see-t">What player 4821 sees</figcaption></figure>
+  </div>
+</section>
+
+<section class="pl-who band on-white" id="who" aria-labelledby="pl-who-h">
+  <h2 id="pl-who-h">Who decides what</h2>
+  <table class="table"><thead><tr><th scope="col">Who</th><th scope="col">Does</th><th scope="col">Rule</th></tr></thead><tbody>
+    <tr><th scope="row">You</th><td data-label="Does">Set the limits. Approve the connection, the test credit, the budget and every launch. Stop any campaign.</td><td data-label="Rule">A “yes” in the chat is never your approval.</td></tr>
+    <tr><th scope="row">Bonus orchestrator</th><td data-label="Does">Reserves the budget, keeps the limits for each player and in total, credits each reward once.</td><td data-label="Rule">It cannot raise a limit without you.</td></tr>
+    <tr><th scope="row">Agents, ours or yours</th><td data-label="Does">Prepare campaigns, read results, suggest the next step.</td><td data-label="Rule">They cannot approve, publish or pay.</td></tr>
+    <tr><th scope="row">Your wallet</th><td data-label="Does">Keeps the players’ money. Credits a reward and sends the receipt.</td><td data-label="Rule">The money never moves to Trickster.</td></tr></tbody></table>
+  <p class="pl-links"><a class="quiet" href="own-agents.html">You already have agents? See how they use the platform</a> <a class="quiet" href="connect.html">See how your casino connects</a></p>
+</section>
+
+<section class="closing on-pale" aria-labelledby="pl-end">
+  <h2 class="blank" id="pl-end">What happens when <span class="gap"></span>?</h2>
+  <div class="closing-row"><p>Bring the incident your engineers would ask about. In a 30-minute demo we go through it step by step. No player data needed.</p>
+    <div class="actions"><a class="button" href="book.html">Book a demo</a> <a class="quiet" href="studio.html">Try the agent</a></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-who"><a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
+    <p>The Agentic Retention Platform (ARP) for online casinos. Mechanics, bonus control, fair tests and machine learning in one product, run by agents. You sign every launch.</p></div>
+  <nav aria-label="Footer">
+    <ul>
+      <li>Platform</li>
+      <li><a href="platform.html" aria-current="page">What is inside</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="agents.html">The seven agents</a></li>
+      <li><a href="connect.html">How it connects</a></li>
+      <li><a href="campaigns.html">Campaigns</a></li>
+      <li><a href="predictions.html">Predictions</a></li>
+      <li><a href="what-you-can-do.html">What you can do</a></li>
+      <li><a href="guide-welcome-pack.html">Welcome pack guide</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <ul>
+      <li>Mechanics</li>
+      <li><a href="mechanics.html">All mechanics</a></li>
+      <li><a href="mechanic-missions.html">Missions</a></li>
+      <li><a href="mechanic-wheel.html">Fortune wheel</a></li>
+      <li><a href="mechanic-tournaments.html">Tournaments</a></li>
+      <li><a href="mechanic-claimer.html">Daily claimer</a></li>
+      <li><a href="mechanic-piggy.html">Piggy bank</a></li>
+    </ul>
+    <ul>
+      <li>Evidence</li>
+      <li><a href="own-agents.html">If you have your own agents</a></li>
+      <li><a href="proof.html">Proof</a></li>
+      <li><a href="experiments.html">Experiments</a></li>
+      <li><a href="trust.html">Trust</a></li>
+    </ul>
+    <ul>
+      <li>Try it</li>
+      <li><a href="studio.html">Try the agent</a></li>
+      <li><a href="demo.html">Demo casino</a></li>
+      <li><a href="preview.html">See it on your site</a></li>
+      <li><a href="book.html">Book a demo</a></li>
+    </ul>
+  </nav>
+  <div class="legal">
+    <p>For licensed operators. 18+.</p>
+    <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
+  </div>
+</footer>
+<script src="assets/core.js?v=6226e351" defer></script>
+<script src="assets/pieces.js?v=10002e9d" defer></script>
+<script src="assets/platform.js?v=0990eb91" defer></script>
+</body>
+</html>

@@ -85,7 +85,7 @@
 /* Smart banner: the lobby with one next step */
 .sx-bar{flex:none;display:flex;justify-content:space-between;padding:var(--top) var(--side) calc(16*var(--u));font-size:max(14px,calc(20*var(--u)))}
 .sx-hint{flex:none;position:relative;background:var(--kb);color:var(--kbt);padding:calc(26*var(--u)) var(--side) calc(16*var(--u));overflow:hidden}
-.sx-hint .sx-i{position:absolute;right:calc(-30*var(--u));top:calc(-18*var(--u));width:calc(176*var(--u));height:calc(176*var(--u))}
+.sx-hint .sx-i{position:absolute;right:calc(-30*var(--u));top:calc(-26*var(--u));width:calc(150*var(--u));height:calc(150*var(--u))}
 .sx-hint p{position:relative}
 .sx-hint .sx-t{padding-top:calc(84*var(--u))}
 .sx-hint .sx-p{margin-top:calc(10*var(--u))}.sx-hint .sx-b{margin-top:calc(16*var(--u));background:var(--k);color:var(--kt)}
@@ -107,7 +107,7 @@
 .sx-coinflip .other{flex:1;display:flex;flex-direction:column;padding:0 var(--side) calc(24*var(--u));background:var(--kb);color:var(--kbt)}
 .sx-coinflip .other .sx-t{margin-top:auto}.sx-coinflip .other .sx-b{margin-top:calc(18*var(--u));background:var(--k);color:var(--kt)}
 .sx-coinflip .coin{position:absolute;z-index:1;left:50%;top:46%;width:calc(262*var(--u));height:calc(262*var(--u));transform:translate(-50%,-50%)}
-.sx-coinflip .lost>.sx-t{opacity:.45}
+.sx-coinflip .lost>.sx-t{opacity:.72}
 
 /* Jackpot: a counter over a pile */
 .sx-reel{flex:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:calc(6*var(--u));margin:calc(22*var(--u)) var(--side) 0}
@@ -195,7 +195,7 @@
 .wx-days .done{background:var(--k3)}
 .wx-days .sx-i{width:calc(84*var(--u));height:calc(84*var(--u))}
 @container wx (max-width:760px){.wx .m,.wx .sx-g b{display:none}.wx .sx-g{padding-bottom:0}.wx .s{display:inline}.wx-top span{display:none}}
-@container wx (max-width:460px){.wx-win{width:94%;height:78%;transform:translate(-50%,-44%)}.wx-win>div:first-child svg{width:120%;left:-22%;top:0}.wx .sx-t{font-size:max(21px,calc(52*var(--u)))}.wx-win .sx-b,.wx-block .sx-b{min-height:34px;margin-top:10px}.wx .sx-p{display:none}.wx-block{padding:12px 14px;gap:10px}.wx-days{grid-template-columns:repeat(3,44px);gap:5px}.wx-days span{height:74px;gap:2px}.wx-days .sx-i{width:28px;height:28px}.wx-win>div:last-child{padding:12px}}
+@container wx (max-width:460px){.wx-win{width:94%;height:78%;transform:translate(-50%,-44%)}.wx-win>div:first-child svg{width:86%;left:7%;top:7%;overflow:visible}.wx .sx-t{font-size:max(21px,calc(52*var(--u)))}.wx-win .sx-b,.wx-block .sx-b{min-height:34px;margin-top:10px}.wx .sx-p{display:none}.wx-block{padding:12px 14px;gap:10px}.wx-days{grid-template-columns:repeat(3,44px);gap:5px}.wx-days span{height:74px;gap:2px}.wx-days .sx-i{width:28px;height:28px}.wx-win>div:last-child{padding:12px}}
 @container wx (max-width:315px){.wx-days{grid-template-columns:repeat(3,36px);gap:4px}.wx-block{padding:10px;gap:8px}.wx-days i{display:none}}
 
 /* Small screens lose second words before anything goes under 14px */
@@ -216,3 +216,113 @@
   .sx-b{min-height:calc(76*var(--u))}
   .sx-c{margin-top:calc(8*var(--u))}
 }
+
+/* ---------- Mechanics without a page of their own (screens.js, second part). The same phone, with real buttons when live ---------- */
+.sx button{font:inherit;color:inherit;cursor:pointer;border:0;margin:0;text-align:inherit}
+:where(.sx,.bx) button.sx-b{background:var(--kb);color:var(--kbt)}
+.sx button.sx-b,.bx button.sx-b{width:100%;font-family:var(--text);font-weight:700;font-size:max(15px,calc(21*var(--u)));text-align:center;min-height:max(46px,calc(64*var(--u)))}
+.sx button.sx-b:hover,.bx button.sx-b:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.sx :focus-visible,.bx :focus-visible{outline:3px solid var(--kt);outline-offset:3px}
+.sx[tabindex]:focus,.bx[tabindex]:focus{outline:none}.sx[tabindex]:focus-visible .sx-s{outline:3px solid currentColor;outline-offset:4px}.bx[tabindex]:focus-visible{outline:3px solid var(--kt);outline-offset:-8px}
+.sx-sum{margin:0 0 calc(16*var(--u));font-size:max(14px,calc(19*var(--u)))}
+.sx-sum>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:calc(8*var(--u)) 0;border-bottom:1px solid var(--kline)}
+.sx-sum dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.sx-sum .on{font-weight:700;border:0}.sx-sum .on dd{font:700 calc(38*var(--u))/1 var(--display);letter-spacing:-.015em}
+.sx-st{font-weight:700;font-size:max(15px,calc(20*var(--u)));line-height:1.25;text-align:center;min-height:2.5em;display:grid;place-content:center}
+.sx-tkt{flex:1;min-height:0;display:flex;align-items:center}
+.sx-welcome .sx-h .sx-p,.sx-cashback .sx-h .sx-p,.sx-calendar .sx-h .sx-p,.sx-leagues .sx-h .sx-p{margin-top:calc(12*var(--u))}
+.sx-pay{flex:1;min-height:0;display:grid;gap:calc(10*var(--u));padding:calc(20*var(--u)) var(--side) 0}
+.sx-pay>*{display:grid;place-items:center;border-radius:calc(18*var(--u));background:var(--k2);color:inherit;font:700 calc(56*var(--u))/1 var(--display)!important;text-align:center!important}
+.sx-pay .on,.sx-pay [aria-pressed="true"]{background:var(--kb)!important;color:var(--kbt)!important}
+.sx-say{padding:calc(14*var(--u)) var(--side) 0;min-height:4.1em}
+.sx-cols{flex:1;min-height:0;display:flex;align-items:flex-end;margin-top:calc(10*var(--u));background:var(--k)}
+.sx-cashback .sx-f{background:var(--k2)}
+
+.sx-calendar .sx-t{font-size:calc(42*var(--u))}.sx-leagues .sx-t{font-size:calc(58*var(--u))}
+.sx-week{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr 1fr .8fr;gap:calc(6*var(--u));margin-top:calc(20*var(--u));padding:0 calc(12*var(--u))}
+.sx-week>*{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:calc(10*var(--u)) calc(12*var(--u));border-radius:calc(14*var(--u));background:var(--k2);overflow:hidden;line-height:1.1!important;font-size:max(14px,calc(17*var(--u)))!important}
+.sx-week b{font:700 calc(50*var(--u))/.9 var(--display);letter-spacing:-.03em}
+.sx-week .big{grid-area:2/2/4/4;background:var(--k3)}.sx-week .fri{grid-area:3/1}.sx-week .wide{grid-area:4/1/5/4;flex-direction:row;align-items:center;justify-content:flex-start;gap:calc(16*var(--u))}
+.sx-week .big b{font-size:calc(140*var(--u));letter-spacing:-.05em}
+.sx-week .today{background:var(--kb);color:var(--kbt)}.sx-week .today span{font-weight:700}
+.sx-week .next{background:none;box-shadow:inset 0 0 0 calc(2.5*var(--u)) var(--kt)}
+.sx-week .big .sx-i{position:absolute;right:calc(-14*var(--u));top:calc(-10*var(--u));width:calc(112*var(--u));height:calc(112*var(--u))}
+.sx-week .big.got b{font-size:calc(92*var(--u));margin-bottom:calc(4*var(--u))}
+.sx-week .past:not(.big){color:color-mix(in srgb,var(--kt) 82%,var(--k2))}
+
+.sx-tank{position:relative;flex:1;min-height:0;margin-top:calc(18*var(--u))}
+.sx-tank .fill{position:absolute;inset:auto 0 0;background:var(--kb);transition:height .5s var(--ease)}
+.sx-tank .goal{position:absolute;left:0;right:0;bottom:76%;border-bottom:calc(4*var(--u)) dashed var(--kt);display:flex;align-items:flex-end;justify-content:space-between;padding:0 var(--side) calc(8*var(--u));flex-direction:row-reverse}
+.sx-tank .goal .sx-i{width:calc(92*var(--u));height:calc(92*var(--u));margin-bottom:calc(-8*var(--u))}
+.sx-tank .goal b{display:block;font:700 calc(34*var(--u))/1.1 var(--display)}.sx-tank .goal span,.sx-tank .lvl span{font-size:max(14px,calc(18*var(--u)))}
+.sx-tank .goal.there{border-color:var(--kbt)}
+.sx-tank .lvl{position:absolute;left:var(--side);display:grid;gap:calc(4*var(--u));padding-bottom:calc(10*var(--u));transition:bottom .5s var(--ease)}
+.sx-tank .lvl b{font:700 calc(82*var(--u))/.95 var(--display);letter-spacing:-.035em}
+.sx-tank .lvl.in{transform:translateY(100%);padding:calc(18*var(--u)) 0 0;color:var(--kbt)}
+.sx-leagues .sx-f{background:var(--kb);color:var(--kbt)}
+.sx-leagues .sx-f .sx-b{background:var(--kbt)!important;color:var(--kb)!important}
+@media (prefers-reduced-motion:reduce){.sx-tank *{transition:none!important}}
+
+/* Boards: a field 300 to 1000px wide, without a phone */
+.bx{container:bx/inline-size;width:100%;font-family:var(--text);line-height:1.2;color:var(--kt);text-align:left}
+.bx *{--u:clamp(.62px,calc(100cqi/600),max(1.12px,.078vw))}
+.bx svg{display:block;width:100%;height:100%;overflow:visible}
+:where(.bx) button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;text-align:inherit}
+.bx-t{font:700 calc(56*var(--u))/.98 var(--display);letter-spacing:-.022em;min-height:1.96em}
+.bx-p{font-weight:600;font-size:max(15px,calc(18*var(--u)))}
+.bx .sx-b{padding:0 .8em;white-space:nowrap;border-radius:max(10px,calc(14*var(--u)));min-height:max(48px,calc(58*var(--u)))}
+.bx p.sx-b{font-size:max(15px,calc(22*var(--u)))}
+.bx .two{background:none!important;color:var(--kt)!important;box-shadow:inset 0 0 0 2px currentColor}
+.bx-do{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;align-items:center;margin-top:max(16px,calc(22*var(--u)));min-height:max(48px,calc(58*var(--u)))}
+.bx-say{font-weight:600;font-size:max(15px,calc(19*var(--u)));line-height:1.3}
+
+.bx-team{display:grid;grid-template-columns:1fr 1fr;gap:0 5cqi}
+.bx-team>div{display:flex;flex-direction:column;min-width:0}
+.bx-rank{display:grid;gap:4px;flex:1;margin-top:20px}
+.bx-rank li{position:relative;display:flex;align-items:center;gap:14px;min-height:max(46px,calc(56*var(--u)));padding:0 16px;background:var(--k2);font-size:max(16px,calc(20*var(--u)))}
+.bx-rank li::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--k3);transition:width .4s var(--ease)}
+.bx-rank li>*{position:relative}.bx-rank b:first-child{width:1em}.bx-rank b:last-child{margin-left:auto;font:700 1.35em/1 var(--display)}
+.bx-rank .yours{background:var(--k3);font-weight:700}.bx-rank .me{background:var(--k3);font-weight:700}.bx-rank .me::before{background:var(--kb)}.bx-rank .me>*{color:var(--kbt)}.bx-rank .me b:last-child{color:var(--kt)}
+.bx-five{margin-top:12px;display:grid}
+.bx-five li{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:0 12px;min-height:max(44px,calc(54*var(--u)));border-bottom:1px solid var(--kline);font-size:max(15px,calc(19*var(--u)))}
+.bx-five b{justify-self:start;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;box-shadow:inset 0 0 0 2px var(--kline);font:700 1.15em/1 var(--display)}
+.bx-five .top b{background:var(--kb);color:var(--kbt);box-shadow:none}.bx-five .me span{font-weight:700}
+.bx-five em{font-style:normal;font-size:max(14px,calc(16*var(--u)))}
+.bx-team .bx-do{margin-top:max(16px,calc(22*var(--u)))}
+
+.bx-steps{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:4px;margin-top:max(16px,calc(20*var(--u)));height:max(230px,calc(280*var(--u)))}
+.bx-steps li{position:relative;height:44%;padding:12px 0 0 12px;background:var(--k3);font-size:max(14px,calc(18*var(--u)))}
+.bx-steps li:nth-child(2){height:57%}.bx-steps li:nth-child(3){height:70%}
+.bx-steps li>i{position:absolute;left:0;bottom:0;height:10px;background:var(--kb)}
+.bx-steps b{display:block;font:700 max(20px,calc(32*var(--u)))/1.1 var(--display)}
+.bx-steps .done{background:var(--kb);color:var(--kbt)}
+.bx-steps .sx-i{position:absolute;left:50%;bottom:calc(100% - 6px);width:max(60px,calc(84*var(--u)));height:max(60px,calc(84*var(--u)));transform:translateX(-50%)}
+
+.bx-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:max(16px,calc(20*var(--u)));height:max(230px,calc(280*var(--u)));align-items:center}
+.bx-cards li{display:grid;grid-template-rows:1fr auto;gap:8px;height:88%;padding:14px 10px 12px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--kt);text-align:center;font-weight:600;font-size:max(14px,calc(17*var(--u)));min-width:0}
+.bx-cards li svg{min-height:0;padding:0 6%}
+.bx-cards .on{background:#fff;color:#0F2036;box-shadow:none}
+.bx-cards .next{background:var(--k3);height:100%}
+
+.bx-weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:max(16px,calc(20*var(--u)));height:max(230px,calc(280*var(--u)))}
+.bx-weeks li>*{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;width:100%;height:100%;padding:12px!important;background:var(--k2);font-size:max(14px,calc(17*var(--u)))!important;line-height:1.2!important;overflow:hidden}
+.bx-weeks b{font:700 max(19px,calc(28*var(--u)))/1.1 var(--display)}.bx-weeks em{font-style:normal;font-weight:700}
+.bx-weeks .on>*{background:var(--kb);color:var(--kbt)}
+.bx-weeks .sx-i{position:absolute;left:50%;top:10%;width:max(64px,calc(104*var(--u)));height:max(64px,calc(104*var(--u)));transform:translateX(-50%)}
+
+.bx-ans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:max(16px,calc(20*var(--u)));height:max(200px,calc(280*var(--u)))}
+.bx-ans>*{display:grid;align-content:center;justify-items:center;gap:8px;padding:8px 4px!important;border-radius:14px;background:var(--k3);text-align:center!important;font-size:max(15px,calc(18*var(--u)))!important;font-weight:600!important;line-height:1.15!important}
+.bx-ans b{font:700 calc(110*var(--u))/.85 var(--display);letter-spacing:-.04em}
+.bx-ans .on,.bx-ans .right{background:var(--kb);color:var(--kbt)}.bx-ans .wrong{background:none;box-shadow:inset 0 0 0 3px var(--kt)}.bx-ans button:hover span{text-decoration:underline}
+@container bx (max-width:520px){.bx-team>div{display:contents}.bx-team{display:flex;flex-direction:column}}
+
+/* A leaderboard as a page of its own on a computer */
+.wx-race .wx-s{display:flex;flex-direction:column}
+.wx-two{flex:1;min-height:0;display:grid;grid-template-columns:42% 1fr}
+.wx-two>div:first-child{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(30*var(--u))}
+.wx-two>div:first-child .sx-i{width:calc(190*var(--u));height:calc(190*var(--u));margin-bottom:auto}
+.wx-two .sx-p{margin-top:calc(14*var(--u))}.wx-two .sx-b{margin-top:calc(22*var(--u))}.wx-two .sx-c{margin-top:calc(12*var(--u))}
+.wx-two .sx-rows{--side:calc(28*var(--u))}
+.sx-wheel svg{overflow:visible}
+/* above the threshold the level rests under the line, clear of the words and the cup */
+.sx-leagues .sx-tank:has(.there) .fill{height:76%!important}.sx-leagues .there~.lvl{bottom:76%!important}

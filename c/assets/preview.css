@@ -1,10 +1,10 @@
 /* See it on your site. Prefix pv-. A calm lobby in one ink fills the page from edge to edge; only the promotion has colour. */
 /* the tool fills the window: what the words leave free belongs to the preview */
 .pv-tool { display: flex; flex-direction: column; min-height: min(100svh, 78vw); }
-.pv-top { padding: clamp(84px, 5.4vw, 160px) var(--pad) clamp(16px, 1.4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) clamp(430px, 32.5vw, 860px); gap: clamp(12px, 1.2vw, 44px) 24px; align-items: end; }
+.pv-top { padding: clamp(92px, 7.2vw, 200px) var(--pad) clamp(16px, 1.4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) clamp(430px, 32.5vw, 860px); gap: clamp(12px, 1.2vw, 44px) 24px; align-items: end; }
 .pv-top h1 { font-size: clamp(38px, 3.7vw, 104px); letter-spacing: -.03em; } .pv-head .lede { margin-top: clamp(8px, .7vw, 22px); }
-.pv-say { grid-column: 1 / -1; padding-right: 24vw; } .pv-aux { grid-column: 2; grid-row: 2; min-height: 48px; }
-.pv-get .actions { justify-content: flex-end; } .pv-line { display: grid; margin-top: 10px; min-height: 64px; align-items: start; } .pv-line > * { grid-area: 1 / 1; text-align: right; } .pv-line .off { visibility: hidden; } .pv-line .error { justify-self: end; text-align: left; padding: 8px 14px 9px; border-left: 5px solid var(--ink); background: var(--steel); } @media (hover: none) { .pv-mouse { display: none; } } .pv-get .no-js-only { max-width: 28em; }
+.pv-say { grid-column: 1; grid-row: 2; } .pv-aux { grid-column: 2; grid-row: 2; min-height: 48px; }
+.pv-get .actions { justify-content: flex-end; } .pv-line { display: grid; margin-top: 10px; min-height: 64px; align-items: start; } .pv-line > * { grid-area: 1 / 1; text-align: right; text-wrap: balance; } .pv-line .off { visibility: hidden; } .pv-line .error { justify-self: end; text-align: left; padding: 8px 14px 9px; border-left: 5px solid var(--ink); background: var(--steel); } @media (hover: none) { .pv-mouse { display: none; } } .pv-get .no-js-only { max-width: 28em; }
 .pv-tool .pv-say { font-size: clamp(25px, 2.6vw, 74px); line-height: 1.32; max-width: none; text-wrap: wrap; min-height: 2.64em; }
 .pv-aux { display: flex; align-items: center; justify-content: flex-end; gap: 18px; min-height: 44px; }
 .pv-file { position: relative; overflow: hidden; } .pv-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 60px; } .pv-file:focus-within { outline: 3px solid var(--fg); outline-offset: 3px; }
@@ -26,6 +26,12 @@
 .beside :is(.pv-say, .pv-aux) { grid-column: 1; grid-row: auto; padding-right: 0; } .beside :is(.pv-get .actions, .pv-aux) { justify-content: flex-start; } .beside .pv-line > * { text-align: left; } .beside .pv-line .error { justify-self: start; }
 .beside > .pv-stage.phone { height: calc(100svh - clamp(68px, 5.3vw, 150px)); min-height: 570px; max-height: 1000px; padding: 20px 0; display: grid; align-items: center; } .beside > .phone > .pv-view { height: 100%; max-height: 830px; }
 
+/* the field of the phone reaches the top of the window, the menu ends before it */
+@media (min-width: 1200px) {
+  .pv-tool.beside { --head: clamp(68px, 5.3vw, 150px); padding-top: 0; } .beside .pv-top { padding-top: calc(var(--head) + clamp(18px, 2.4vw, 70px)); }
+  .beside > .pv-stage.phone { height: 100svh; min-height: calc(570px + var(--head)); max-height: calc(1000px + var(--head)); padding-top: calc(var(--head) + 8px); }
+}
+
 /* the sample lobby: one ink, so that the promotion is the only thing in colour */
 .pv-lobby { --kb: #b4c8db; --kbt: #26415e; --k: #c5d6e8; --k2: #b4c8db; --k3: #a3bcd5; --o-red: #6785a3; --o-red-d: #4d6b8a; --o-red-l: #8fa9c3; --o-gold: #dce7f1; --o-gold-d: #7f9cb9; --o-gold-l: #eff4f9; --o-star: #fff; --o-star-d: #dce7f1; --o-leaf: #54718f; --o-leaf-d: #3f5b78; --o-gem: #dce7f1; --o-gem-d: #6785a3; --o-gem-l: #fff; --o-card: #fff; --o-ink: #26415e; --o-pink: #fff; --o-pink-d: #b4c8db;
   min-height: 100%; background: #e6eef6; color: #26415e; padding: 0 clamp(16px, 2.5cqw, 64px) 40px; }
@@ -44,11 +50,13 @@
 .pv-tiles .now { box-shadow: inset 0 0 0 2.5px var(--kb); } .pv-tiles .on { background: var(--kb); color: var(--kbt); }
 .pv-go { min-height: 48px; margin-top: 14px; padding: 0 22px; border: 0; border-radius: 14px; background: var(--kb); color: var(--kbt); font-weight: 700; font-size: 17px; } .pv-go:hover { text-decoration: underline; text-underline-offset: .25em; } .pv-go[aria-disabled] { background: none; color: var(--kt); box-shadow: inset 0 0 0 2px currentColor; cursor: default; text-decoration: none; }
 .pv-body small { margin-top: 8px; font-size: 14px; text-align: center; }
-.pv-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--k); color: var(--kt); } .pv-x::before, .pv-x::after { content: ""; position: absolute; left: 13px; top: 20.5px; width: 18px; height: 3px; background: currentColor; rotate: 45deg; } .pv-x::after { rotate: -45deg; }
+/* the field to press is 44 px, the drawn square is 36: it leaves the coin free */
+.pv-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 4px solid transparent; padding: 0; border-radius: 12px; background: var(--k) padding-box; color: var(--kt); } .pv-x::before, .pv-x::after { content: ""; position: absolute; left: 9px; top: 16.5px; width: 18px; height: 3px; background: currentColor; rotate: 45deg; } .pv-x::after { rotate: -45deg; }
 .pv-promo :focus-visible { outline: 3px solid var(--kt); outline-offset: 2px; }
 .pv-show { position: absolute; z-index: 3; right: 24px; bottom: 24px; } .pv-show[hidden] { display: none; }
 
-[data-place="corner"] .pv-promo { right: 24px; bottom: 24px; width: 352px; } [data-place="corner"] .pv-pic { height: 140px; }
+[data-place="corner"] .pv-promo { right: 24px; bottom: 24px; width: 352px; } [data-place="corner"] .pv-pic { height: 140px; } [data-place="corner"] [data-m="mission"] .art > svg > .pop, .pv-hero .art > svg > .pop { display: none; } /* a low picture: three whole objects, no tips of others */
+@container view (min-width: 601px) { [data-place="corner"] .pv-bar .num { display: none; } }
 [data-place="window"]:not(.closed)::after { content: ""; position: absolute; z-index: 2; inset: 0; background: #0f2036a6; }
 [data-place="window"] .pv-promo { display: grid; grid-template-columns: 1fr 1.02fr; inset: 0; margin: auto; width: min(840px, 86cqw); height: 430px; } [data-place="window"] .pv-body { padding: 30px 30px 18px; justify-content: flex-end; } [data-place="window"] .pv-t { font-size: 50px; margin-bottom: auto; padding-top: 26px; } [data-place="window"] .pv-d { font-size: 18px; }
 
@@ -64,18 +72,20 @@
   [data-place="strip"] .pv-promo { grid-template-columns: 27cqw 1fr; } [data-place="strip"] .pv-tiles { display: none; } [data-place="strip"] .pv-body { padding: 16px 56px 12px 16px; } [data-place="strip"] .pv-t { font-size: 26px; } [data-place="strip"] small { text-align: left; }
 }
 @container view (max-width: 600px) {
-  .pv-hero > div { left: 48%; }
-  [data-place="corner"] .pv-promo { right: 10px; left: 10px; bottom: 10px; width: auto; } [data-place="corner"] .pv-pic { height: 118px; }
+  .pv-hero > div { left: auto; width: clamp(170px, 17cqw, 480px); } /* one whole picture, no slivers of its neighbours */
+  [data-place="strip"] [data-m="mission"] .pv-pic > * { transform: scale(1.24); }
+  [data-place="corner"]:not(.closed) .pv-games :is(li:nth-child(n+4), li > span:last-child) { visibility: hidden; } /* no halves of names or tiles round the card */
+  [data-place="corner"] .pv-promo { right: 16px; left: 16px; bottom: 24px; width: auto; } [data-place="corner"] .pv-pic { height: 118px; }
    [data-place="window"]:not(.closed)::after { background: #22344b; }
-  [data-place="window"] .pv-promo { display: flex; width: auto; height: auto; inset: 14px; margin: 0; } [data-place="window"] .pv-pic { flex: 1 1 0; min-height: 100px; } [data-place="window"] .pv-body { padding: 20px 20px 14px; } [data-place="window"] .pv-t { font-size: 42px; padding: 0; }
-  .pv-show { right: 10px; left: 10px; bottom: 10px; }
+  [data-place="window"] .pv-promo { display: flex; width: auto; height: auto; inset: 24px; margin: 0; } [data-place="window"] .pv-pic { flex: 1 1 0; min-height: 100px; } [data-place="window"] .pv-body { padding: 20px 20px 14px; } [data-place="window"] .pv-t { font-size: 42px; padding: 0; }
+  .pv-show { right: 16px; left: 16px; bottom: 24px; }
 }
 @media (min-width: 1001px) and (max-width: 1240px) {
   .pv-tool:not(.beside) .pv-top { grid-template-columns: minmax(0, 1fr) 470px; padding-top: 76px; padding-bottom: 12px; gap: 4px 24px; }
   .pv-tool:not(.beside) .pv-top h1 { font-size: 34px; } .pv-tool:not(.beside) .pv-get .actions { gap: 6px 18px; }
   .pv-tool:not(.beside) .pv-line { min-height: 50px; margin-top: 6px; } .pv-tool:not(.beside) .pv-say { font-size: 22px; }
 }
-@media (max-width: 1000px) { .pv-top { grid-template-columns: 1fr; } .pv-say { padding-right: 0; } .pv-aux { grid-column: 1; grid-row: auto; } .pv-get .actions, .pv-aux { justify-content: flex-start; } .pv-line > * { text-align: left; } .pv-line .error { justify-self: start; } .pv-stage.phone { height: clamp(560px, 100svh - 230px, 850px); } }
+@media (max-width: 1000px) { .pv-top { grid-template-columns: 1fr; } .pv-say, .pv-aux { grid-column: 1; grid-row: auto; } .pv-line { min-height: 44px; } .pv-get .actions, .pv-aux { justify-content: flex-start; } .pv-line > * { text-align: left; } .pv-line .error { justify-self: start; } .pv-stage.phone { height: clamp(560px, 100svh - 230px, 850px); } }
 @media (max-width: 800px) {
   .pv-top { padding: 84px var(--pad) 12px; gap: 14px; } .pv-top h1 { font-size: clamp(38px, 11.4vw, 80px); } .pv-file { width: 100%; }
   .pv-tool { min-height: 0; }
@@ -83,4 +93,17 @@
   .pv-stage { flex: none; height: 560px; }
   @media (max-width: 370px) { .pv-tool .pv-say { font-size: 21px; line-height: 1.7; } }
 }
-@media (max-width: 560px) { .pv-tool .pv-say { min-height: 6em; } .pv-stage.phone { padding: 0; height: 640px; } .phone > .pv-view { width: 100%; border: 0; border-radius: 0; } }
+/* a wide window ends inside the first row of games: pictures only, no halves of names */
+@media (min-width: 1001px) and (min-aspect-ratio: 148/100) { .pv-tool:not(.beside) .pv-games li > span:last-child { visibility: hidden; } }
+/* on a tablet the lobby ends after its first row of games, and the card leaves no pieces of the hero's star around it */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .pv-tool:not(.beside) { min-height: 0; } .pv-stage:not(.phone) { flex: none; min-height: 0; height: 484px; }
+  .pv-stage:not(.phone) .pv-games li:nth-child(n+7) { display: none; } .pv-tool:not(.beside) .pv-games li > span:last-child { visibility: visible; }
+}
+@media (min-width: 801px) and (max-width: 899px) { .pv-stage:not(.phone) { height: calc(29.2vw + 308px); } .pv-stage:not(.phone) .pv-games li:nth-child(n+4) { display: none; } }
+@container view (min-width: 601px) and (max-width: 1100px) { [data-place="corner"]:not(.closed) .pv-hero .art > .pop ~ .pop { visibility: hidden; }
+  .pv-stage [data-place="corner"]:not(.closed) .pv-games li:nth-child(6n+5) > span:last-child, .pv-stage [data-place="corner"]:not(.closed) .pv-games li:nth-child(6n) > span:last-child { visibility: hidden; } }
+@container view (min-width: 601px) and (max-width: 899px) { .pv-stage [data-place="corner"]:not(.closed) .pv-games li:nth-child(3n) > span:last-child { visibility: hidden; } }
+/* on a phone the card stands under the picture of the lobby; the games it lies on come back when it is closed */
+@media (max-width: 600px) { .pv-stage { height: 712px; } [data-place="corner"]:not(.closed) :is(.pv-pop, .pv-games) { visibility: hidden; } .pv-games li:nth-child(n+10) { display: none; } .pv-games li:nth-child(n+7) > span:last-child { visibility: hidden; } }
+@media (max-width: 560px) { .pv-tool .pv-say { min-height: 6em; } .pv-stage.phone { padding: 0; height: 712px; } .phone > .pv-view { width: 100%; border: 0; border-radius: 0; } }

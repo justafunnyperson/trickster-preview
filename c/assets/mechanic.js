@@ -136,7 +136,7 @@
           r.style.setProperty('--x', Math.min(1, Math.log1p(v) / Math.log1p(topValue)));
           $('.md-val', r).textContent = by === 'mult' ? 'x' + v : T.usd(v, true);
         });
-        $('.md-stk', you).textContent = `${T.usd(stake, true)} a round`;
+        $('.md-stk', you).textContent = `${T.usd(rounds ? staked / rounds : stake, true)} a round`;
         go.textContent = rounds < 5 ? `Play round ${rounds + 1} of 5` : 'Start again';
         /* the reading order follows the ranking once the rows rest; moving them earlier would cut the movement */
         clearTimeout(rest); rest = setTimeout(() => order.forEach((r) => r.parentNode.append(r)), 700);
@@ -240,7 +240,7 @@
         seat.forEach((s) => { s.small.textContent = 'The coin is in the air.'; s.half += 6; if (s.half % 2 !== side) s.half++; turn(s); });
         await wait(1100);
         busy = pick.disabled = false; done = true; off(go, false); go.textContent = 'Start again';
-        seat.forEach((s, k) => { const won = side === (k ? 1 - mine : mine); s.big.textContent = `${cap(SIDE[side])}. ${won ? 'You win' : 'The other player wins'}`; s.small.textContent = `You had ${SIDE[k ? 1 - mine : mine]}.`; s.rows.forEach((r, i) => { r.className = (i ? !won : won) ? 'won' : ''; }); });
+        seat.forEach((s, k) => { const won = side === (k ? 1 - mine : mine); s.big.textContent = `${cap(SIDE[side])}. ${won ? 'You\u00a0win' : 'You\u00a0lose'}`; s.small.textContent = `You had ${SIDE[k ? 1 - mine : mine]}.`; s.rows.forEach((r, i) => { r.className = (i ? !won : won) ? 'won' : ''; }); });
         T.say(`${cap(SIDE[side])}. ${side === mine ? 'You win this toss.' : 'The other player wins this toss.'}`);
       });
     },
@@ -324,6 +324,56 @@
     },
   };
   PLAY[open.dataset.play]();
+
+  /* ---------- under the screen: one player, state by state ---------- */
+  (() => {
+    const box = $('.md-u'); if (!box) return;
+    const layers = $$('.md-u-s', box), trays = $$('#md-u-trays li'), M = JSON.parse($('#md-u-trays').dataset.m), radios = $$('#md-u-pick input');
+    const cash = (v) => '$' + v.toLocaleString('en-US', v >= 100 || !v ? {} : { minimumFractionDigits: 2 });
+    let at = 0;
+    const show = (i, byUser) => {
+      const was = M[at], now = M[i], from = was.findIndex((v, k) => v > now[k] + .001); at = i;
+      layers.forEach((l) => l.classList.toggle('on', +l.dataset.s === i));
+      trays.forEach((t, k) => {
+        const chip = $('i', t); chip.textContent = cash(now[k]); t.classList.toggle('has', now[k] > 0);
+        /* the money comes from the box it was in */
+        if (byUser && !still() && from >= 0 && now[k] > was[k] + .001) chip.animate([{ transform: `translateX(${(from - k) * 104}%)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2, .9, .25, 1)' });
+      });
+      if (!byUser) return;
+      const text = (s) => $(`${s} .md-u-s.on`, box).textContent.replace(/\s+/g, ' ').trim();
+      T.say(`${$('.md-u-ev .on .t-mid', box).textContent}. ${$('.md-u-ct .on .md-u-n', box).textContent}. ${text('.md-u-bd')}`);
+    };
+    T.choice($('#md-u-pick'), (v, byUser) => show(+v, byUser));
+    /* the button on the phone is what the player presses. The next state has its own: the focus goes there */
+    $$('[data-go]', box).forEach((b) => T.press(b, () => {
+      const to = +b.dataset.go; radios[to].checked = true; show(to, true);
+      ($('.md-u-ph .on [data-go]', box) || radios[to]).focus({ preventScroll: true });
+    }));
+
+    /* the sentence for the agent and the places its budget gives. All sums in cents */
+    const D = JSON.parse(box.dataset.sum), line = $('#md-say2'), n = $('#md-n'), unit = $('#md-n-t'), why = $('#md-n-w'), copy = $('#md-copy');
+    T.brief(line, (w, _, byUser) => {
+      const b = +w.b * 100, c = Math.round(D.r[w.r] * 100), pot = D.sum === 'pot';
+      if (!c) { n.textContent = D.none[0]; unit.textContent = D.none[1]; why.textContent = D.none[2]; }
+      else {
+        const k = pot ? (b - c) / 100 : Math.floor(b / c), left = pot ? 0 : b - k * c;
+        n.textContent = T.num(k); unit.textContent = k === 1 && D.one || D.many;
+        why.textContent = D.why.replace('{B}', cash(b / 100)).replace('{C}', cash(c / 100)) + (left ? ` ${cash(left / 100)} is left over.` : '');
+      }
+      if (byUser) { copy.textContent = 'Copy the sentence'; T.say(`${n.textContent} ${unit.textContent}. ${why.textContent}`); }
+    });
+    const sentence = () => { const c = line.cloneNode(true); $$('select', c).forEach((s) => s.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+    T.press(copy, async () => {
+      const text = sentence(); let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch {
+        const a = document.createElement('textarea'); a.value = text; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
+        try { ok = document.execCommand('copy'); } catch {} a.remove(); copy.focus({ preventScroll: true });
+      }
+      if (!ok) getSelection().selectAllChildren(line);
+      copy.textContent = ok ? 'Copied' : 'Selected, now copy it'; T.say(ok ? 'The sentence is copied.' : 'The sentence is selected. Copy it with your keyboard.');
+      setTimeout(() => { copy.textContent = 'Copy the sentence'; }, 2600);
+    });
+  })();
 
   /* ---------- where it appears, and the casino style of every screen of this mechanic ---------- */
   const place = $('#md-place'), screen = $('#md-screen'), lines = $$('#md-place-t span');

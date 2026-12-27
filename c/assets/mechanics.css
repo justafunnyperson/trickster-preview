@@ -4,7 +4,7 @@
 .me-about dt,.me-judge-words dt,.me-keep dt{font-weight:700}
 
 /* ---------- The sentence and its screen ---------- */
-.me-open h1{font-size:clamp(40px,5.900vw,160px)}
+.me-open h1{font-size:clamp(40px,4.9vw,134px)}
 .me-open{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--gutter);padding:clamp(92px,7.6vw,200px) 0 clamp(48px,4vw,110px) var(--pad);overflow:hidden}
 .me-ask .lede{margin-top:clamp(18px,1.5vw,40px)}
 .me-ask .brief{margin-top:clamp(28px,2.7vw,74px);min-height:2.6em}
@@ -39,6 +39,7 @@
 .me-is-crop .sx{width:var(--w)}
 
 .me-new-top>p,.me-reg-top>p,.me-quiet-top>p{max-width:36em;margin-top:1em}
+.me-map a{font-weight:600;text-underline-offset:.2em}
 .me-new .example,.me-reg-top .example,.me-quiet-top .example{white-space:nowrap;margin-left:.3em}
 .me-new{position:relative;padding:var(--gap) var(--pad) var(--gap) calc(43vw + clamp(24px,2.6vw,68px))}
 .me-w1{display:grid;grid-template-columns:23vw 1fr;grid-template-rows:auto 1fr;gap:clamp(26px,2.4vw,64px) clamp(24px,2.6vw,68px);margin-top:clamp(28px,2.6vw,70px)}
@@ -49,6 +50,8 @@
 .me-w1 .me-wheel{grid-row:1/3}
 .me-is-small .me-pic{height:clamp(230px,18.4vw,520px);padding-top:clamp(18px,1.6vw,46px);overflow:hidden;background:var(--pale);border-radius:14px}
 .me-is-small .sx{width:clamp(200px,15.6vw,440px);margin:0 auto}
+/* the cut of the small banner falls on its ground, not through its button */
+@media (min-width:801px){.me-banners :is(.sx-p,.sx-b,.sx-c,.sx-g){visibility:hidden}}
 .me-none .p-title{font-size:max(15px,calc(40*var(--u)))}
 
 .me-regular{--a:34.5vw;--b:28.5vw;display:grid;grid-template-columns:var(--a) var(--b) 1fr;grid-template-rows:auto 1fr;gap:clamp(32px,3.2vw,86px) clamp(20px,2.4vw,64px);padding:var(--gap) var(--pad)}
@@ -57,42 +60,41 @@
 .me-regular ul{display:grid;align-content:space-between;gap:clamp(36px,3.6vw,96px)}
 .me-col-c{grid-column:3;grid-row:1/3}
 .me-col-a{--w:var(--a)}.me-col-b{--w:var(--b)}
-.me-tournaments{--crop:1.615}.me-lock{--crop:1.7}.me-shop{--crop:1.37}.me-jackpots{--crop:2.169}
+.me-tournaments{--crop:1.604}.me-lock{--crop:1.7}.me-shop{--crop:1.37}.me-jackpots{--crop:2.169}
 
 .me-quiet{padding:var(--gap) 0}
 .me-quiet-top{padding-inline:var(--pad)}
-.me-w3{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(32px,3vw,80px)}
+.me-w3{display:grid;grid-template-columns:40vw 1fr;margin-top:clamp(32px,3vw,80px)}
 .me-w3 .me-cap{padding-inline:var(--pad)}
-.me-w3 .me-claimer{--w:50vw;--crop:1.24}
-.me-w3 .me-gives .me-pic{height:62vw;overflow:hidden;background:var(--steel);display:grid;place-content:center}
-.me-w3 .me-gives .sx{width:26vw}
+.me-w3 .me-claimer{--w:40vw;--crop:1.24;padding-bottom:var(--gap)}
+@media (min-width:801px){.me-quiet{padding-bottom:0}.me-w3 .me-gives{display:grid;grid-template-columns:23vw 1fr;align-items:center;gap:0 2.6vw;padding:0 var(--pad) 0 7vw;background:var(--blue)}.me-w3 .me-gives .me-cap{padding:0}}
 
 /* ---------- One screen in three styles ---------- */
-.me-style{display:grid;grid-template-columns:1fr 66vw;align-items:center;padding-left:var(--pad);overflow:hidden}
-.me-style-words{padding:clamp(40px,3.4vw,90px) clamp(24px,2.6vw,70px) clamp(40px,3.4vw,90px) 0}
-.me-style .brief{font-size:clamp(24px,2.1vw,58px);line-height:1.4;margin-top:1em;min-height:4.2em}
-.me-keep{display:grid;gap:1em;margin:1.4em 0}
+/* one ground behind the words and the picture; heading, sentence and facts stand beside the titles, the picture and the table */
+.me-style{--bg:var(--blue);--fg:var(--ink);--soft:#1f3450;--accent:var(--ink);--on-accent:var(--white);--line:#5f7f9f;--mark:var(--white);color:var(--fg);background:var(--bg);display:grid;grid-template-columns:1fr 62vw;padding-left:var(--pad);overflow:hidden}
+.me-style-words{display:flex;flex-direction:column;padding:clamp(40px,3.4vw,90px) clamp(24px,2.6vw,70px) clamp(40px,3.4vw,90px) 0}
+.me-style .brief{font-size:clamp(24px,2.5vw,69px);line-height:1.4;margin-block:auto;padding-block:1em;min-height:4.2em}
+.me-keep{display:grid;gap:1em;margin:0 0 1.4em}
 .me-cuts{align-self:stretch;display:grid}.me-cuts .sx3,.me-cuts .sx3-in{height:100%}
 
-/* ---------- Chain ---------- */
-.me-chain{padding:var(--gap) 0}
-.me-chain h2,.me-chain-say{padding-inline:var(--pad)}
-.me-chain-say{margin-top:1em;font-size:clamp(18px,1.42vw,36px)}
-.me-chain-say .example{margin-left:.8em;white-space:nowrap}
-.me-steps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.32fr;gap:0 clamp(16px,1.7vw,44px);align-items:end;padding:0 var(--pad);margin-top:-3vw}
-.me-chain h2,.me-chain-say{max-width:72vw}
-.me-steps li{display:grid;grid-template-rows:auto auto minmax(6.200em,auto)}
-.me-steps h3{margin-top:.7em}.me-steps p{margin-top:.35em}
-
 /* ---------- Where it appears ---------- */
-.me-where{padding:var(--gap) var(--pad);display:grid;grid-template-columns:1.12fr 1fr 28vw;column-gap:clamp(24px,3vw,80px)}
-.me-where h2{grid-column:1/3;max-width:12em}
-.me-where h3{margin-top:.8em}.me-where h3+p{margin-top:.35em;max-width:30em}
-.me-window{grid-column:1/3;margin-top:clamp(32px,3vw,80px)}
-.me-block{grid-column:1/3;display:grid;grid-template-columns:1.7fr 1fr;column-gap:clamp(24px,3vw,80px);grid-template-rows:auto 1fr;margin-top:clamp(36px,3.6vw,96px)}
-.me-block>div{grid-row:1/3}.me-block h3{margin-top:0;align-self:end}
-.me-page{grid-column:3;grid-row:1/4;align-self:start}
-.me-where-go{grid-column:3;grid-row:3;align-self:end;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.me-where{padding:var(--gap) var(--pad);display:grid;grid-template-columns:62vw 1fr;grid-template-rows:auto auto 1fr;gap:0 clamp(24px,3vw,80px)}
+.me-where h2{grid-column:1/3;max-width:17em;margin-bottom:clamp(28px,2.8vw,76px)}
+.me-show{grid-column:1;grid-row:2/4}
+.me-ways{display:grid;align-content:start;gap:6px}
+.me-ways label{position:relative;display:block}
+.me-ways input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.me-ways label>span{display:block;padding:clamp(14px,1.25vw,34px) clamp(16px,1.4vw,38px);border-radius:14px;transition:background-color .18s,color .18s}
+.me-ways b{display:block;font:700 var(--big)/1.15 var(--display);letter-spacing:-.015em}
+.me-ways b+span{display:block;margin-top:.35em}
+.me-ways label:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.me-ways input:checked+span{background:var(--ink);color:var(--white)}.me-ways input:checked+span b{text-decoration:none}
+.me-ways input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+html:not(.js) .me-ways input{display:none}html:not(.js) .me-ways label>span{background:none!important;color:inherit!important;padding-left:0}html:not(.js) :is(.me-ways,.me-where-go){margin-inline:0!important}html:not(.js) .me-dev .me-screen{margin-top:18px}
+.me-where-go{margin:.6em 0 0 clamp(16px,1.4vw,38px);display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;align-self:end}
+/* behind the open window the games have no names; the popup shows the whole wheel, so no prize is cut by the edge */
+.me-show .wx-s>.wx-games .sx-g b{display:none}.me-show .wx .sx-g{padding-bottom:0}
+@media (min-width:801px){.me-show .wx-win>div:first-child svg{width:calc(270*var(--u));left:calc(39*var(--u));top:calc(72*var(--u));overflow:visible}}
 
 /* ---------- Did it work ---------- */
 .me-judge{padding:var(--gap) var(--pad) 0;display:grid;grid-template-columns:1fr 24vw 15.500vw;gap:0 clamp(24px,2.8vw,76px);overflow:hidden}
@@ -102,36 +104,98 @@
 .me-judge-words dl>div{display:grid;grid-template-columns:8em 1fr;gap:1em}
 .me-judge figure{display:flex;flex-direction:column;justify-content:flex-end}
 .me-judge figcaption{order:-1;font-weight:600;margin-bottom:1em;max-width:15em}
-.me-with>div{height:43vw;overflow:hidden}.me-none>div{height:29vw;overflow:hidden}
+.me-with>div{height:43.6vw;overflow:hidden}.me-none>div{height:26.15vw;overflow:hidden}/* the cut goes between two rows of games */
 
-/* ---------- Formats without a screen ---------- */
-.me-later{display:grid;grid-template-columns:1fr 1.35fr;gap:28px var(--gutter);align-items:start}
-.me-later-top p{margin-top:1.1em;max-width:25em}
-.me-later-list{display:grid;grid-template-columns:9em 1fr;gap:0 clamp(20px,2vw,56px)}
-.me-later-list h3{font:600 var(--t)/1.4 var(--text);letter-spacing:0;padding-top:1.35em;border-top:2px solid var(--ink)}
-.me-later-list h3:first-child{padding-top:1em}.me-later-list h3:first-child+dl{padding-top:0}
-.me-later-list dl{border-top:2px solid var(--ink)}
-.me-later-list dl>div{padding:.8em 0}
-.me-later-list dl>div+div{border-top:1px solid var(--line)}
-.me-later-list dt{font:700 var(--big)/1.15 var(--display);letter-spacing:-.015em}
-.me-later-list dd{margin-top:.25em}
-.me-later-list h3+dl{padding-bottom:clamp(18px,1.6vw,46px)}.me-later-list dl:last-child{padding-bottom:0}
+/* ---------- The engine: what arrives, what it answers, what the player sees ---------- */
+.me-engine{display:grid;grid-template-columns:1fr 1fr clamp(210px,21vw,580px);gap:0 var(--gutter);align-items:center}
+.me-eng-words>p:not(.example){margin-top:1em;max-width:27em}
+.me-eng-do{display:grid;gap:10px;justify-items:start;margin:clamp(22px,2vw,54px) 0 14px}
+.me-eng-do .button{min-width:15.5em}
+/* the hidden button keeps its place, so the others do not move under the pointer */
+.me-eng-do .button[hidden]{display:inline-flex!important;visibility:hidden}
+.me-log-head{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;padding-bottom:12px;border-bottom:2px solid currentColor;font-weight:600;font-size:var(--small)}
+#me-log{min-height:calc(4*(2.76em + 2*clamp(13px,1vw,28px) + 1px))}
+#me-log li{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;padding:clamp(13px,1vw,28px) 0;min-height:calc(2.76em + 2*clamp(13px,1vw,28px) + 1px);border-bottom:1px solid var(--line);line-height:1.38}
+#me-log li:not(:first-child){color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.js #me-log li:first-child{animation:me-in .35s var(--ease)}@keyframes me-in{from{opacity:0;transform:translateY(-14px)}}}
+.me-hand{margin-top:22px;min-height:4.4em}.me-hand b{display:block;font:700 var(--big)/1.2 var(--display)}
+
+/* ---------- Four that you can play here: two phones on the ground, two fields without a phone ---------- */
+.me-more-built{padding-top:var(--gap)}
+.me-more-top{padding-inline:var(--pad);display:grid;grid-template-columns:1.25fr 1fr;gap:0 var(--gutter);align-items:end}
+.me-more-top h2{max-width:10.5em}.me-more-top p{max-width:34em}
+.me-more-built{display:grid;grid-template-columns:1fr 1fr}.me-more-top{grid-column:1/3;margin-bottom:clamp(32px,3.2vw,86px)}
+.me-play{display:grid;grid-template-columns:auto 1fr;gap:0 clamp(22px,2.2vw,62px);min-width:0}
+.me-play .me-screen{width:22vw}
+.me-play-welcome,.me-play-cashback{padding-bottom:var(--gap)}
+.me-play-welcome{padding-left:var(--pad)}.me-play-cashback{padding-inline:clamp(12px,1.2vw,32px) var(--pad)}
+.me-play-calendar,.me-play-leagues{background:var(--pale);--bg:var(--pale)}
+.me-play-leagues{background:var(--blue);--bg:var(--blue);--mark:var(--white);--line:#5f7f9f}
+.me-play-calendar .me-words,.me-play-leagues .me-words{padding:clamp(28px,2.4vw,66px) clamp(20px,2.2vw,60px) clamp(28px,2.4vw,66px) 0}
+.me-play-calendar .me-screen,.me-play-leagues .me-screen{width:24vw}
+.me-play-calendar .sx,.me-play-calendar .sx-s,.me-play-leagues .sx,.me-play-leagues .sx-s{height:100%}
+.me-play-calendar .sx-s,.me-play-leagues .sx-s{border:0!important;border-radius:0!important;aspect-ratio:auto;min-height:calc(760*var(--u));--top:calc(30*var(--u))!important}
+.me-play-calendar .sx-s::after,.me-play-leagues .sx-s::after{display:none!important}
+/* above the threshold the level rests under the line, clear of the words and the cup */
+.me-play-leagues .sx-tank:has(.there) .fill{height:76%!important}.me-play-leagues .there~.lvl{bottom:76%!important}
+.me-words{align-self:start;min-width:0}
+.me-set summary{position:relative;display:flex;align-items:center;min-height:52px;margin-top:10px;padding-right:2em;border-block:1px solid var(--line);font-weight:700;cursor:pointer;list-style:none}.me-set summary::-webkit-details-marker{display:none}
+.me-set summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.me-set summary::after{content:"";position:absolute;right:4px;top:50%;width:18px;height:11px;margin-top:-5px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%)}.me-set[open] summary::after{transform:scaleY(-1)}
+.me-quote{margin-top:clamp(14px,1.1vw,30px)}
+.me-words h3{font-size:clamp(28px,2.7vw,74px)}
+.me-words h3+p{margin-top:.5em}
+.me-play .seg{margin-top:clamp(16px,1.3vw,36px)}
+.me-play .seg-row{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.me-play .seg span{width:100%;padding-inline:.8rem;justify-content:center;text-align:center}
+.me-range{margin-top:12px}.me-range .range-head output{font-size:max(20px,calc(var(--big)*.85))}.me-range .range{height:44px}
+.me-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,1.4vw,40px)}
+.me-does{margin-top:clamp(14px,1.1vw,30px);padding:clamp(12px,1vw,28px) 0;border-block:2px solid var(--ink);min-height:calc(6.9em + 2*clamp(12px,1vw,28px))}
+.me-does b,.me-quote b,.me-words dt{display:block;font-weight:700}
+.me-words dl{display:grid;gap:.75em;margin-top:clamp(14px,1.1vw,30px);font-size:max(16px,calc(var(--t)*.94));line-height:1.38}
+
+/* ---------- Five in development: one mosaic of boards ---------- */
+.me-later{padding-top:var(--gap)}
+.me-later-top{padding-inline:var(--pad);display:grid;grid-template-columns:1.35fr 1fr;gap:0 var(--gutter);align-items:end}
+.me-later-top h2{max-width:12em}.me-later-top p{max-width:28em}
+.me-mosaic{display:grid;grid-template-columns:repeat(60,1fr);margin-top:clamp(32px,3.2vw,86px)}
+.me-dev{--accent:var(--kb);--on-accent:var(--kbt);--mark:var(--k2);--fg:var(--kt);grid-column:span 19;display:flex;flex-direction:column;min-width:0;padding:clamp(22px,2vw,56px) clamp(20px,2.2vw,60px) clamp(24px,2.2vw,60px);background:var(--k);color:var(--kt)}
+.me-dev-team{grid-column:span 36;padding-left:var(--pad)}.me-dev-quiz{grid-column:span 24;padding-right:var(--pad)}
+.me-dev-levels{grid-column:span 19;padding-left:var(--pad)}.me-dev-collection{grid-column:span 20}.me-dev-season{grid-column:span 21;padding-right:var(--pad)}
+.me-dev-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}.me-dev-top p{font-weight:600;font-size:var(--small)}
+.me-dev .seg{margin:12px 0 clamp(20px,1.9vw,52px)}.me-dev .seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.me-dev .seg span{padding-inline:.85rem;font-size:max(15px,calc(var(--t)*.9))}
+.me-dev .me-screen{flex:1;display:flex}.me-dev .bx{display:flex;flex-direction:column}.me-dev .bx-team{display:grid}.me-dev-team .bx-t{font-size:calc(46*var(--u));white-space:nowrap}.me-dev .bx-ans{flex:1 1 auto;min-height:200px}.me-dev-quiz .bx-t{min-height:0}
+@media (min-width:801px){.me-dev-team .bx-do{min-height:calc(76*var(--u))}.me-dev-team .bx-t{font-size:min(calc(46*var(--u)),6.2cqi)}}
+.me-dev button.sx-b:not(.two){color:var(--kbt)}
+.me-dev .bx-do{margin-top:auto;padding-top:max(16px,1.4vw);box-sizing:content-box}
+.me-rule{margin-top:14px;font-size:max(15px,calc(var(--t)*.94));line-height:1.38}
+
+/* ---------- A mechanic of your own ---------- */
+.me-own-top{display:grid;grid-template-columns:1.35fr 1fr;gap:0 var(--gutter);align-items:end}.me-own-top h2{max-width:13em}.me-own-top p{max-width:26em}
+.me-own .brief{font-size:clamp(25px,3vw,82px);max-width:28em;margin-top:clamp(28px,2.8vw,76px);min-height:2.6em}
+.me-track{display:grid;grid-template-columns:repeat(calc(var(--n) - 1),1fr) 1.7fr;gap:6px;margin-top:clamp(24px,2.2vw,60px)}
+.me-track li{display:flex;flex-direction:column;justify-content:space-between;height:clamp(150px,12.5vw,350px);padding:clamp(10px,1vw,28px);background:var(--white);border-radius:12px;font-size:max(14px,var(--small));font-weight:600}
+.me-track b{font:700 clamp(34px,4.2vw,116px)/.9 var(--display);letter-spacing:-.035em}
+.me-track .done{background:var(--ink);color:var(--white)}.me-track .now{box-shadow:inset 0 0 0 3px var(--ink)}
+.me-track .gift{background:var(--steel)}.me-track .gift.done{background:var(--ink)}
+.me-own-do{display:flex;flex-wrap:wrap;align-items:center;gap:14px var(--gutter);margin-top:clamp(18px,1.6vw,44px)}
+.me-own-do>p:not(.example){flex:1;min-width:16em;min-height:2.9em;display:flex;align-items:center}
 
 /* ---------- Closing: the chosen screen stands on the edge of the page ---------- */
 .me-end{display:grid;grid-template-columns:1fr clamp(260px,25vw,680px);gap:0 var(--gutter);align-items:center;padding-block:0;overflow:hidden}
 .me-end>div:first-child{padding-block:var(--gap)}
 .me-end>div>p{font-size:clamp(18px,1.5vw,36px);max-width:27em;margin-top:clamp(24px,2.4vw,66px)}.me-end .actions{margin-top:clamp(22px,2vw,54px)}
-.me-end-pic{align-self:end;height:clamp(420px,39vw,1080px);overflow:hidden}
-.page-mechanics .closing{border-top:2px solid var(--ink)}
+.me-end-pic{align-self:end;margin-top:clamp(28px,2.4vw,64px);height:clamp(420px,39vw,1080px);overflow:hidden}
 .page-mechanics .closing .blank{font-size:clamp(40px,6.1vw,166px)}.page-mechanics .closing .gap{width:3.2em}
 
-@media (min-width:801px) and (max-width:1200px){.me-lock{--crop:1.82}}
+@media (min-width:801px) and (max-width:1200px){.me-lock{--crop:1.82}.me-with>div{height:42.9vw}}
 @media (min-width:801px) and (max-width:1000px){
   .me-open{grid-template-columns:1fr 38vw;padding-right:var(--pad)}
+  .me-with>div{height:42vw}
   .me-two{display:none}.me-main.one{padding:0}.me-one{flex-basis:38vw}
   .me-about dl{grid-template-columns:1fr;gap:.5em}.me-about dl>div{display:grid;grid-template-columns:4.8em 1fr}
-  .me-w1 .me-missions{width:36vw}.me-new{padding-left:39vw}.me-w1{grid-template-columns:1fr 1fr}.me-w1 .me-wheel{grid-row:auto;grid-column:1/3;max-width:260px}
-  .me-later{grid-template-columns:1fr}
+  .me-w1 .me-missions{width:36vw}.me-new{padding-left:39vw}.me-w1{grid-template-columns:1fr 1fr}.me-w1 .me-wheel{grid-row:auto;grid-column:1/3;display:grid;grid-template-columns:subgrid;align-items:end}
 }
 
 /* ---------- Phones: the control, then its screen, then the facts ---------- */
@@ -153,41 +217,35 @@
   .me-new,.me-regular{display:block;padding:0 0 var(--gap)}
   .me-new{padding-top:var(--gap)}
   .me-new-top,.me-reg-top{padding-inline:var(--pad)}
-  .me-w1,.me-regular ul{display:flex;flex-direction:column;gap:30px}
-  .me-w1{margin-top:26px}
+  .me-w1,.me-regular{display:grid;grid-template-columns:1fr 1fr;gap:32px 18px}
+  .me-regular ul{display:contents!important}.me-reg-top{grid-column:1/3}
+  .me-w1{margin-top:26px;padding-inline:var(--pad)}
   .me-regular{padding-top:var(--gap)}
-  .me-regular ul{margin-top:32px}
   .me-item{display:grid;grid-template-columns:min(42vw,250px) 1fr;gap:0 18px;align-items:start;padding-inline:var(--pad)}
+  .me-w1 .me-item,:is(.me-col-b,.me-col-c) .me-item{display:flex;flex-direction:column;gap:12px;padding:0}
+  :is(.me-col-b,.me-col-c) .me-item:nth-child(1){padding-left:var(--pad)}:is(.me-col-b,.me-col-c) .me-item:nth-child(2){padding-right:var(--pad)}
+  .me-w1 .me-pic,:is(.me-col-b,.me-col-c) .me-pic{width:100%}:is(.me-col-b,.me-col-c) .me-item,.me-w1 .me-item{--w:100%}
+  .me-tournaments,.me-lock{grid-column:1/3}
   .me-col-a,.me-col-b,.me-item{--w:min(42vw,250px)}
   .me-is-crop .me-pic{height:auto;border-radius:14px}
   .me-cap{margin-top:-8px}.me-for{margin-top:.5em}
   .me-none .p-title{font-size:max(15px,calc(40*var(--u)))}
   /* one screen of every group stays at full width; in the first one the two live mechanics are the largest */
-  .me-w1 .me-missions,.me-tournaments,.me-w3 .me-claimer{--w:100vw;position:static;width:auto;display:block;padding:0}
-  .me-w1 .me-missions .me-pic{height:158vw}.me-w1 .me-missions .sx-stairs>div{height:52%}.me-w1 .me-missions .sx-stairs>div:nth-child(2){height:62%}.me-w1 .me-missions .sx-stairs>div:nth-child(3){height:72%}
-  .me-w1 .me-wheel{grid-template-columns:min(56vw,320px) 1fr}
+  .me-w1 .me-missions{position:static;width:auto}.me-w1 .me-wheel{grid-row:auto}.me-w1 .me-missions .me-cap{padding:0}
+  .me-tournaments{--w:100vw;position:static;width:auto;display:block;padding:0}
+  .me-w1 .me-missions .me-pic{border-radius:14px;overflow:hidden}.me-w1 .me-missions .sx-s{aspect-ratio:390/846}
   .me-is-small .me-pic{height:auto;padding:0;background:none;border-radius:0}.me-is-small .sx{width:100%}
-  .me-tournaments .me-pic,.me-w3 .me-claimer .me-pic{height:calc(var(--w)*var(--crop));border-radius:0}
-  .me-w3 .me-claimer{--crop:1.26}
-  .me-w1 .me-missions .me-cap,.me-tournaments .me-cap,.me-w3 .me-claimer .me-cap{margin-top:12px;padding:0 var(--pad)}
-  .me-w3{display:flex;flex-direction:column;gap:36px}
+  .me-tournaments .me-pic{height:calc(var(--w)*var(--crop));border-radius:0}
+  .me-tournaments .me-cap{margin-top:12px;padding:0 var(--pad)}
+  .me-quiet .me-w3{grid-template-columns:1fr 1fr;gap:0 18px;padding-inline:var(--pad)}.me-w3 .me-item{display:flex;flex-direction:column;gap:12px;padding:0;--w:100%}.me-w3 .me-pic{width:100%;border-radius:14px}
   .me-w3 .me-cap{padding:0}
   .me-w3 .me-gives .me-pic{height:auto;background:none;display:block}.me-w3 .me-gives .sx{width:100%}
 
   .me-style{display:flex;flex-direction:column;align-items:stretch;padding:var(--gap) 0}
   .me-style-words{display:contents}
   .me-style-words>*{padding-inline:var(--pad)}
-  .me-style .brief{min-height:0;margin:14px 0 22px}
+  .me-style .brief{min-height:0;margin:14px 0 22px;padding-block:0}
   .me-keep,.me-style-words>.example{order:1}.me-keep{margin:26px 0 14px}
-
-  .me-chain h2,.me-chain-say{max-width:none}
-  .me-steps{display:flex;align-items:flex-start;gap:16px;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding-bottom:12px}
-  .me-steps li{flex:0 0 min(64vw,320px);display:block;scroll-snap-align:start}
-
-  .me-where{display:block}
-  .me-block{display:block}.me-block h3{margin-top:.8em}
-  .me-page{margin-top:36px}.me-page>div{width:min(64vw,340px)}
-  .me-where-go{margin-top:22px}
 
   .me-judge{grid-template-columns:1.25fr 1fr;gap:0 18px;padding-bottom:var(--gap)}
   .me-judge-words{display:contents}
@@ -196,16 +254,63 @@
   .me-judge figure{justify-content:flex-start}
   .me-judge figcaption{order:0;margin:12px 0 0}
   .me-with>div,.me-none>div{height:auto}
-  .me-judge-words dl,.me-judge-words .quiet{order:1}.me-judge-words dl{margin-top:26px}
+  .me-judge-words dl,.me-judge-words .me-more{order:1}.me-judge-words dl{margin-top:26px}
 
-  .me-later{display:block}
-  .me-later-list{display:block;margin-top:28px}.me-later-list h3,.me-later-list h3:first-child{padding:14px 0 0}.me-later-list dl{border:0}
-  .me-end{display:block;padding-top:0}.me-end>div:first-child{padding-bottom:34px}.me-end-pic{width:min(66vw,300px);height:330px;margin:0 auto}
+  .me-end{display:block;padding-top:0}.me-end>div:first-child{padding-bottom:34px}.me-end-pic{width:min(66vw,300px);height:min(103vw,468px);margin:0 auto}
 }
 @media (max-width:360px){
-  .me-item,.me-w1 .me-wheel{grid-template-columns:1fr;gap:14px}
-  .me-item:not(.me-tournaments,.me-missions,.me-claimer){--w:210px}
-  .me-item .me-pic{width:210px}
-  .me-w1 .me-missions .me-pic,.me-tournaments .me-pic,.me-w3 .me-claimer .me-pic{width:auto}
+  .me-engine{grid-template-columns:158px 1fr;column-gap:12px}
+  .me-w1,.me-regular,.me-quiet .me-w3{grid-template-columns:1fr;gap:32px 0}
+  .me-reg-top,.me-tournaments,.me-lock{grid-column:1}
+  .me-lock{grid-template-columns:1fr;gap:12px}
+  .me-item:not(.me-tournaments){--w:210px!important}
+  .me-item:not(.me-tournaments) .me-pic{width:210px!important}
+  :is(.me-col-b,.me-col-c) .me-item{padding-inline:var(--pad)!important}
   .me-cap{margin-top:0}
+}
+
+/* ---------- Playable parts between phones and wide screens ---------- */
+@media (min-width:801px) and (max-width:1180px){
+  .me-more-built{grid-template-columns:1fr}.me-more-top{grid-column:1}
+  .me-play{grid-template-columns:auto 1fr}.me-play .me-screen{width:36vw}
+  .me-play-welcome,.me-play-cashback{padding-inline:var(--pad)}.me-play-calendar .me-words,.me-play-leagues .me-words{padding-right:var(--pad)}
+  .me-does{min-height:0}
+  .me-play-calendar .me-screen,.me-play-leagues .me-screen{width:40vw}
+  .me-play .seg-row{grid-template-columns:1fr 1fr}
+  .me-dev-team{grid-column:1/-1}.me-dev-quiz{grid-column:span 30;order:1;padding-right:clamp(20px,2.2vw,60px);padding-left:var(--pad)}.me-dev-levels{grid-column:span 30;order:4;background:var(--k3)}.me-dev-levels .bx-steps li:not(.done){background:var(--k)}.me-dev-season .seg-row{display:grid;grid-template-columns:1fr 1fr;width:max-content}.me-dev-collection{order:2;grid-column:span 30}.me-dev-season{grid-column:span 30;order:3;padding-left:var(--pad);padding-right:clamp(20px,2.2vw,60px)}
+  .me-engine{grid-template-columns:1fr 30vw;gap:32px var(--gutter)}.me-eng-pic{grid-column:2;grid-row:1/3}
+  .me-eng-do{grid-template-columns:repeat(2,auto);justify-content:start}.me-eng-do .button{min-width:0;font-size:17px;padding-inline:1em}#me-log{min-height:0;height:236px;overflow:hidden}#me-log li:nth-child(n+4){display:none}
+}
+@media (min-width:801px) and (max-width:1000px){.me-where{grid-template-columns:1fr}.me-where h2,.me-show{grid-column:1;grid-row:auto}.me-ways{margin-top:20px}}
+@media (max-width:800px){
+  .me-more-top,.me-later-top,.me-own-top{display:block}.me-more-top p,.me-later-top p,.me-own-top p{margin-top:.8em}
+  .me-engine{grid-template-columns:min(40vw,240px) 1fr;gap:20px 16px;align-items:start}
+  .me-eng-words{grid-column:1/3}.me-log{grid-column:2;grid-row:2}.me-eng-pic{grid-column:1;grid-row:2}
+  .me-eng-do{margin:18px 0 10px;grid-template-columns:1fr 1fr;gap:8px;justify-items:stretch}.me-eng-do .button{min-width:0;padding-inline:.6em;font-size:17px}.me-eng-do .button:first-child{grid-column:1/3}
+  .me-log-head{grid-template-columns:1fr;gap:0}.me-log-head span:first-child{display:none}
+  #me-log{min-height:178px}#me-log li:nth-child(n+3){display:none}#me-log li{display:block;min-height:0;padding:9px 0}#me-log li b{display:block}
+  .me-hand{margin-top:12px;min-height:6.9em;font-size:16px}
+
+  .me-more-built{display:block}
+  .me-play{display:flex;flex-direction:column;padding:0 0 44px!important}
+  .me-words{display:contents}.me-words>*{margin-inline:var(--pad)}
+  .me-words h3{order:-5;padding-top:36px;font-size:30px}.me-words h3+p{order:-4;margin-top:.4em}.me-play .seg{order:-3;margin-block:16px 0}.me-range,.me-pair{order:-2}.me-pair .me-range{margin-inline:0}
+  .me-play .me-screen{width:max(280px,min(72vw,340px));margin:16px auto 0;order:-1}
+  .me-play-calendar .me-screen,.me-play-leagues .me-screen{width:min(100%,430px)}
+  .me-play-calendar .sx-s,.me-play-leagues .sx-s{min-height:0;height:min(168vw,722px)}
+  .me-does{min-height:0;margin-top:18px;border-bottom:0;padding-bottom:4px}
+  .me-quote{margin-top:8px}.me-play-calendar .past:not(.big) span:last-child{display:none}.me-play-calendar .big:not(.got) b{font-size:calc(116*var(--u))}
+  .me-play-cashback .me-range{margin-top:8px}
+
+  .me-mosaic{display:block}.me-dev{padding:30px var(--pad) 32px!important}.me-dev .me-screen{min-height:0}
+  .me-dev-levels{background:var(--k3)}.me-dev-levels .bx-steps li:not(.done){background:var(--k)}
+  .me-dev .seg-row{flex-wrap:wrap}:is(.me-dev-team,.me-dev-season) .seg-row{display:grid;grid-template-columns:1fr 1fr}:is(.me-dev-team,.me-dev-season) .seg span{width:100%;justify-content:center}
+  .me-dev .bx-team{display:flex}.bx-team .bx-rank{margin-top:16px}.bx-team .bx-r .bx-p{margin-top:22px}
+
+  .me-own .brief{min-height:0;font-size:26px}
+  .me-track{grid-template-columns:repeat(4,1fr)}.me-track li{height:96px}.me-track b{font-size:32px}.me-track .gift b{font-size:25px;line-height:1}
+  .me-own-do{display:block}.me-own-do .actions .button{width:100%}.me-own-do>p:not(.example){margin:14px 0 6px}
+
+  .me-where{display:block}.me-ways{margin-top:18px;margin-inline:-8px}.me-where-go{margin-left:8px}
+  .me-show .wx-win>div:first-child svg{width:86%;left:7%;top:7%;overflow:visible}
 }

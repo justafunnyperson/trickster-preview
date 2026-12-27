@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Experiments: ask if an offer works, read one answer</title>
-<meta name="claude:search" content="How Trickster tests a casino promotion: the rule in one sentence, random groups and a control group with no offer, how many players a fair A/B test needs (sample size calculator), what is recorded for each player, and the three answers a test can give: keep, change or stop.">
-<meta name="description" content="Write the offer as one sentence. The agent splits players at random, keeps a group with no offer and reports what the offer changed. With a calculator for the number of players a fair test needs.">
+<title>The measurement engine: did the offer earn more?</title>
+<meta name="claude:search" content="How the measurement engine of Trickster tests a casino promotion: the rule in one sentence, when a winner is named (at least 50 players in each group, the needed sample reached, ranges that do not overlap), random groups and a control group with no offer, how many players a fair A/B test needs (sample size calculator), what is recorded for each player, and the three answers a test can give: keep, change or stop.">
+<meta name="description" content="The part of Trickster that says what a promotion earned: random groups, a group with no offer, the number of players a fair test needs, and a clear rule for naming a winner.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#C5D6E8">
@@ -12,9 +12,9 @@
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/funneldisplay/v3/B50WF7FGv37QNVWgE0ga--4Pbb6dDYs0gnHA.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2">
-<link rel="stylesheet" href="assets/base.css?v=059feb7d">
-<link rel="stylesheet" href="assets/pieces.css?v=69a4699b">
-<link rel="stylesheet" href="assets/experiments.css?v=7d94a9d6">
+<link rel="stylesheet" href="assets/base.css?v=db60c277">
+<link rel="stylesheet" href="assets/pieces.css?v=41e4b078">
+<link rel="stylesheet" href="assets/experiments.css?v=6ebc036e">
 </head>
 <body class="page-experiments">
 <a class="skip" href="#main">Skip to content</a>
@@ -146,18 +146,21 @@
   <div class="menu" id="menu">
     <nav aria-label="Main">
       <ul class="mn">
-      <li><a class="mn-top no-js-only" href="how-it-works.html" aria-current="true">Product</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-product" aria-current="true">Product</button>
+      <li><a class="mn-top no-js-only" href="platform.html" aria-current="true">Platform</a><button class="mn-top js-only" type="button" aria-expanded="false" aria-controls="mn-product" aria-current="true">Platform</button>
       <div class="mn-panel" id="mn-product">
-        <div class="mn-group"><p class="mn-title" id="mn-product-0">The engine</p><ul class="mn-list" aria-labelledby="mn-product-0">
+        <div class="mn-group"><p class="mn-title" id="mn-product-0">What you get</p><ul class="mn-list" aria-labelledby="mn-product-0">
+          <li><a href="platform.html"><b>What is inside</b><span>Four engines, run by agents</span></a></li>
           <li><a href="how-it-works.html"><b>How it works</b><span>From your goal to the report</span></a></li>
           <li><a href="agents.html"><b>The seven agents</b><span>Who does what for you</span></a></li>
-          <li><a href="what-you-can-do.html"><b>What you can do</b><span>Six requests, six finished plans</span></a></li>
+          <li><a href="connect.html"><b>How it connects</b><span>Site, events and rewards</span></a></li>
           <li><a href="campaigns.html"><b>Campaigns</b><span>Screens, emails and banners</span></a></li>
-          <li><a href="predictions.html"><b>Predictions</b><span>Who may deposit again</span></a></li>
+          <li><a href="what-you-can-do.html"><b>What you can do</b><span>Six requests, six finished plans</span></a></li>
         </ul></div>
-        <div class="mn-group"><p class="mn-title" id="mn-product-1">Why trust it</p><ul class="mn-list" aria-labelledby="mn-product-1">
+        <div class="mn-group"><p class="mn-title" id="mn-product-1">Why Trickster</p><ul class="mn-list" aria-labelledby="mn-product-1">
+          <li><a href="own-agents.html"><b>If you have your own agents</b><span>What they need underneath</span></a></li>
           <li><a href="proof.html"><b>Proof</b><span>Measured at one live operator</span></a></li>
           <li><a href="experiments.html" aria-current="page"><b>Experiments</b><span>Always a group with no offer</span></a></li>
+          <li><a href="predictions.html"><b>Predictions</b><span>Who may deposit again</span></a></li>
           <li><a href="trust.html"><b>Trust</b><span>Who signs, where data stays</span></a></li>
         </ul></div>
       </div></li>
@@ -198,7 +201,7 @@
 <section class="ex-open on-steel" aria-labelledby="ex-h1">
   <div class="ex-open-words">
     <h1 id="ex-h1">Did the offer earn more than no&nbsp;offer?</h1>
-    <p class="lede">The agent shows the offer to most players and keeps a random group without it. After 14 days you read the difference on one page.</p>
+    <p class="lede">This is the measurement engine of the platform. It splits players at random, keeps a group with no offer and gives you one answer on one page.</p>
     <div class="actions"><a class="button" href="book.html">Book a demo</a> <a class="quiet" href="#answers">See the three answers</a></div>
   </div>
   <div class="ex-half" role="img" aria-label="One phone in two halves. The left half shows the three-day mission in colour, the right half the usual lobby in grey.">
@@ -214,7 +217,7 @@
   <div class="ex-rule-words">
     <h2 id="ex-h-rule">The whole offer is one sentence</h2>
     <p class="brief mid" id="ex-said">When <span class="pick"><span class="pick-t">a new player</span><select name="who" aria-label="Who gets the offer"><option value="new" selected>a new player</option><option value="regular">a regular player</option><option value="vip">a VIP player</option></select></span> <span class="nb"><span class="pick"><span class="pick-t">makes a first deposit</span><select name="when" aria-label="The moment of the offer"><option value="signup">signs up</option><option value="deposit" selected>makes a first deposit</option><option value="quiet">is quiet for 7 days</option></select></span>,</span> show <span class="pick"><span class="pick-t">a mission</span><select name="offer" aria-label="The offer"><option value="mission" selected>a mission</option><option value="wheel">a fortune wheel</option><option value="claim">a daily claim</option></select></span> with <span class="nb"><span class="pick"><span class="pick-t">10 free spins</span><select name="reward" aria-label="The reward"><option value="spins" selected>10 free spins</option><option value="bonus">a $5 bonus</option><option value="box">a mystery box</option></select></span>,</span> <span class="nb"><span class="pick"><span class="pick-t">once</span><select name="often" aria-label="How often"><option value="once" selected>once</option><option value="day">every day</option><option value="week">once a week</option></select></span>.</span></p>
-    <p class="note soft js-only" id="ex-rule-note">The agent writes it. Change any word and the player’s screen follows.</p>
+    <p class="note soft js-only" id="ex-rule-note">An agent writes it. Change any word and the player’s screen follows.</p>
     <dl class="ex-terms">
       <div><dt>Compared with</dt><dd id="ex-against">New depositors who get no offer</dd></div>
       <div><dt>Decided by</dt><dd>Net revenue per player after rewards, on day 14</dd></div>
@@ -239,12 +242,12 @@
   </div>
   <div class="ex-fair-say"><p class="t-mid" id="ex-verdict">The groups are alike. A gap after 14 days can be explained by the offer.</p><p class="example">Example data, average per player before the test</p></div>
   <div class="ex-checks">
-    <h3>The agent checks four things before you sign</h3>
+    <h3>The engine checks four things before you sign</h3>
     <ul>
       <li><b>Balance.</b> Similar players on both sides before the start.</li>
       <li><b>One money promotion at a time.</b> No other offer mixes into the result.</li>
       <li><b>Player safety.</b> Self&#8209;exclusion and cooling&#8209;off are applied first.</li>
-      <li><b>Stop rules, set in advance.</b> Safety, budget and harm to revenue.</li>
+      <li><b>Stop rules, set in advance.</b> The budget cap and the player-safety limits.</li>
     </ul>
     <p>A named person on your team signs the launch. From then on every player stays in the same group until the test ends.</p>
   </div>
@@ -252,21 +255,22 @@
 
 <section class="ex-calc on-white" id="players" aria-labelledby="ex-h-calc">
   <h2 id="ex-h-calc">How many players does a fair test need?</h2>
-  <p class="brief mid" id="ex-ask">Today <span class="nb"><span class="ex-in"><span class="no-js-only">30</span><input class="js-only" type="number" inputmode="decimal" id="ex-base" min="1" max="90" step="1" value="30" aria-label="Players who return today, in percent" aria-describedby="ex-base-e"><span class="error js-only" id="ex-base-e"></span></span>%</span> of new players return. I want to see a change of <span class="ex-in"><span class="no-js-only">5</span><input class="js-only" type="number" inputmode="decimal" id="ex-lift" min="0.5" max="9" step="0.5" value="5" aria-label="Smallest change worth seeing, in points" aria-describedby="ex-lift-e"><span class="error js-only" id="ex-lift-e"></span></span> points. <span class="nb"><span class="ex-in"><span class="no-js-only">10</span><input class="js-only" type="number" inputmode="numeric" id="ex-hold" min="5" max="50" step="5" value="10" aria-label="Players who get no offer, in percent" aria-describedby="ex-hold-e"><span class="error js-only" id="ex-hold-e"></span></span>%</span> of players get no offer, and <span class="ex-in w"><span class="no-js-only">1,000</span><input class="js-only" type="number" inputmode="numeric" id="ex-week" min="10" max="100000" step="100" value="1000" aria-label="New players a week" aria-describedby="ex-week-e"><span class="error js-only" id="ex-week-e"></span></span> new players arrive a week.</p>
+  <p class="brief mid" id="ex-ask">Today <span class="nb"><span class="ex-in"><span class="no-js-only">30</span><input class="js-only" type="number" inputmode="decimal" id="ex-base" min="1" max="90" step="1" value="30" aria-label="Players who return today, in percent" aria-describedby="ex-base-e"><span class="error js-only" id="ex-base-e"></span></span>%</span> of new players <span id="ex-verb">return</span>. I want to see a change of <span class="ex-in"><span class="no-js-only">5</span><input class="js-only" type="number" inputmode="decimal" id="ex-lift" min="0.5" max="9" step="0.5" value="5" aria-label="Smallest change worth seeing, in points" aria-describedby="ex-lift-e"><span class="error js-only" id="ex-lift-e"></span></span> points. <span class="nb"><span class="ex-in"><span class="no-js-only">10</span><input class="js-only" type="number" inputmode="numeric" id="ex-hold" min="5" max="50" step="5" value="10" aria-label="Players who get no offer, in percent" aria-describedby="ex-hold-e"><span class="error js-only" id="ex-hold-e"></span></span>%</span> of players get no offer, and <span class="ex-in w"><span class="no-js-only">1,000</span><input class="js-only" type="number" inputmode="numeric" id="ex-week" min="10" max="100000" step="100" value="1000" aria-label="New players a week" aria-describedby="ex-week-e"><span class="error js-only" id="ex-week-e"></span></span> new players arrive a week.</p>
+  <p class="ex-worked">To see deposits rise from 10% to 12%, two equal groups need about 3,841 players each. <button class="quiet js-only" type="button" id="ex-worked" aria-pressed="false">Try this example</button></p>
   <div class="ex-calc-out">
     <div class="ex-need"><p><b class="t-big num" id="ex-need">7,733</b></p><p class="t-mid" id="ex-each">players, 774 of them with no offer</p>
-      <p>This is for returns. A test on net revenue usually needs more players.</p>
+      <p>This is for a share of players. A test on net revenue usually needs more of them.</p>
       <p id="ex-plain">If the offer lifts returns from 30% to 35%, this test finds it 8 times in 10. If the offer changes nothing, it reports a difference 1 time in 20.</p></div>
     <div class="ex-year"><p class="t-mid" id="ex-weeks">You can read the answer after 10 weeks</p>
       <ol id="ex-cells" aria-hidden="true"><li class="fill">1</li><li class="fill">2</li><li class="fill">3</li><li class="fill">4</li><li class="fill">5</li><li class="fill">6</li><li class="fill">7</li><li class="fill">8</li><li class="follow">9</li><li class="follow">10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li><li>25</li><li>26</li><li>27</li><li>28</li><li>29</li><li>30</li><li>31</li><li>32</li><li>33</li><li>34</li><li>35</li><li>36</li><li>37</li><li>38</li><li>39</li><li>40</li><li>41</li><li>42</li><li>43</li><li>44</li><li>45</li><li>46</li><li>47</li><li>48</li><li>49</li><li>50</li><li>51</li><li>52</li></ol>
       <p class="ex-key note"><span><i class="fill"></i><span id="ex-k1">8 weeks to fill both groups</span></span><span><i class="follow"></i>2 weeks to follow the last players</span></p></div>
   </div>
-  <p class="note soft ex-how">How it is counted: two groups of the sizes you set, two&#8209;sided comparison of two shares, 80% power, 5% significance. The smaller the group with no offer, the more players you need in total.</p>
+  <p class="note soft ex-how">How it is counted: two groups of the sizes you set, two&#8209;sided comparison of two shares, 80% power, 5% significance. Equal groups need the fewest players. The smaller the group with no offer, the more you need in total.</p>
 </section>
 
 <section class="ex-answers on-steel" id="answers" data-hold-header aria-labelledby="ex-h-ans">
   <div class="ex-ans-top"><h2 id="ex-h-ans">A test ends with keep, change or stop</h2>
-    <p>Each page compares net revenue per player with the group that got no offer, after rewards. <b>Example data</b></p></div>
+    <p>A winner is named only when each group has at least 50 players, the planned sample is reached and the likely ranges of the groups do not overlap. <b>Example data</b></p></div>
   <div class="ex-dayset js-only"><div class="range-head"><label class="label" for="ex-day">Show the result on</label><output for="ex-day"></output></div>
     <input class="range" type="range" id="ex-day" min="3" max="14" value="14"></div>
   <div class="ex-pages" id="ex-pages">
@@ -274,7 +278,8 @@
       <h3 class="sh-title">A mission that earned more</h3><p class="r-money">+$0.62</p>
       <div class="ex-range" style="--lo:.2;--hi:1.04;--mid:.62"><i class="likely"></i><i class="zero"></i><i class="dot"></i></div><p class="r-ends num">Likely +$0.20 to +$1.04</p>
       <div class="r-body"><div><p class="r-word">Keep.</p><p class="r-text">The whole range is above zero. Widen the launch in steps and keep a small group with no offer.</p></div>
-        <table class="r-table"><caption>Net revenue per player, after rewards</caption><tbody><tr><th scope="row">With the mission</th><td>$18.40</td></tr><tr><th scope="row">Group with no offer</th><td>$17.78</td></tr><tr class="sum"><th scope="row">Across 11,160 players</th><td>+$6,919</td></tr></tbody></table></div>
+        <table class="r-table"><caption>Net revenue per player, after rewards</caption><tbody><tr><th scope="row">With the mission</th><td>$18.40</td></tr><tr><th scope="row">Group with no offer</th><td>$17.78</td></tr><tr class="sum"><th scope="row">Across 11,160 players</th><td>+$6,919</td></tr></tbody></table>
+        <dl class="ex-named js-only" id="ex-named" hidden><div><dt>50 players in each group</dt><dd>Yes</dd></div><div><dt>Planned sample, all 14 days</dt><dd id="ex-n-day">Not yet</dd></div><div><dt>Ranges of the groups</dt><dd id="ex-n-gap">Apart</dd></div></dl></div>
     </div></article>
     <article class="sheet" data-case="inc"><div class="sh-in">
       <h3 class="sh-title">A claim with no clear answer</h3><p class="r-money">+$0.31</p>
@@ -287,7 +292,7 @@
       <div class="r-body one"><div><p class="r-word">Stop.</p><p class="r-text">The whole range is below zero. The promotion cost more than it returned, and the record stays.</p></div></div>
     </div></article>
   </div>
-  <p class="note ex-ans-foot">The line across each page is the same scale, from <span class="nb">&minus;$2</span> to <span class="nb">+$2</span>. The upright mark is zero, no difference. Guardian checks a live test daily and can stop it early for safety, budget or harm to revenue.</p>
+  <p class="note ex-ans-foot">Each page shows the difference in net revenue per player against the group with no offer, after rewards. The line is the same scale on all three, from <span class="nb">&minus;$2</span> to <span class="nb">+$2</span>. The upright mark is zero, no difference. A live test is checked daily and can stop early at the budget cap or at a player-safety limit.</p>
 </section>
 
 <section class="ex-record on-pale" id="record" aria-labelledby="ex-h-record">
@@ -295,7 +300,7 @@
     <h2 id="ex-h-record">Every player has a record</h2>
     <p class="t-mid js-only" id="ex-open-rec">Open <span class="pick"><span class="pick-t">a player with the offer</span><select name="rec" aria-label="Whose record to open"><option value="offer" selected>a player with the offer</option><option value="none">a player with no offer</option><option value="gap">a player with missing data</option><option value="out">a player who said no</option></select></span></p>
     <p>Players who saw nothing or have missing data stay in the count. Dropping them would make a result look better than it is.</p>
-    <p class="note soft">Your reports show totals only, and groups under 50 players are hidden.</p>
+    <p class="note soft">Your AI assistant gets totals only, and groups under 50 players are hidden.</p>
   </div>
   <div class="ex-files" id="ex-files">
     <article class="sheet" data-rec="offer"><div class="ex-file"><div><h3 class="sh-title">A player with the offer</h3>
@@ -316,29 +321,31 @@
 </section>
 
 <section class="ex-after band on-white" aria-labelledby="ex-h-after">
-  <h2 id="ex-h-after">Then the answer goes to work</h2>
+  <h2 id="ex-h-after">Then the platform uses the answer</h2>
   <dl>
-    <div><dt>The next hypothesis starts from it.</dt><dd>The result stays on record, so a stopped promotion is not run again by mistake. <a href="agents.html">Meet the agents</a></dd></div>
-    <div><dt>Your CRM gets the version you keep.</dt><dd>The agent prepares it as a campaign, and you sign the wider launch. <a href="campaigns.html">See a campaign</a></dd></div>
-    <div><dt>Models will learn from it.</dt><dd>In development: models that learn from finished tests which players an offer changes. <a href="predictions.html">See predictions</a></dd></div>
+    <div><dt>The next hypothesis starts from it.</dt><dd>The result stays on record. The agents prepare the version you keep as a campaign, and you sign the wider launch. <a href="campaigns.html">See a campaign</a></dd></div>
+    <div><dt>Your own AI assistant can read it.</dt><dd>Live today, read only. Ask which tests are running, how one ended and whether you can trust it. <a href="own-agents.html">If you have your own agents</a></dd></div>
+    <div><dt>The ML loop will learn from it.</dt><dd>In development: finished campaigns teach the next model which players an offer changes. <a href="predictions.html">See the ML loop</a></dd></div>
   </dl>
 </section>
 
 <section class="closing on-steel" aria-labelledby="ex-h-end">
   <h2 class="blank" id="ex-h-end">Does <span class="gap"></span> earn more than no&nbsp;offer?</h2>
-  <div class="closing-row"><p>Name one promotion you doubt. In a 30-minute demo we show what it would take to find out, before you spend more on it. No player data needed.</p>
+  <div class="closing-row"><p>Name one promotion you doubt. In a 30&#8209;minute demo we show what it would take to find out, before you spend more on it. No player data needed.</p>
     <div class="actions"><a class="button" href="book.html">Book a demo</a> <a class="quiet" href="studio.html">Try the agent</a></div></div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="foot-who"><a class="logo" href="index.html" aria-label="Trickster, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 122" fill="currentColor"><circle cx="9" cy="42" r="7.5"/><circle cx="50" cy="8" r="7.5"/><circle cx="91" cy="42" r="7.5"/><path d="M50 18C44 28 41 36 40 45C33 32 24 27 11 32C21 37 26 46 27 58H73C74 46 79 37 89 32C76 27 67 32 60 45C59 36 56 28 50 18Z"/><path d="M12 64H88V82H60V118H40V82H12Z"/></svg><span>Trickster</span></a>
-    <p>The Agentic Retention Engine for online casinos. Agents do the work. You sign the launch.</p></div>
+    <p>The Agentic Retention Platform (ARP) for online casinos. Mechanics, bonus control, fair tests and machine learning in one product, run by agents. You sign every launch.</p></div>
   <nav aria-label="Footer">
     <ul>
-      <li>Product</li>
+      <li>Platform</li>
+      <li><a href="platform.html">What is inside</a></li>
       <li><a href="how-it-works.html">How it works</a></li>
       <li><a href="agents.html">The seven agents</a></li>
+      <li><a href="connect.html">How it connects</a></li>
       <li><a href="campaigns.html">Campaigns</a></li>
       <li><a href="predictions.html">Predictions</a></li>
       <li><a href="what-you-can-do.html">What you can do</a></li>
@@ -356,6 +363,7 @@
     </ul>
     <ul>
       <li>Evidence</li>
+      <li><a href="own-agents.html">If you have your own agents</a></li>
       <li><a href="proof.html">Proof</a></li>
       <li><a href="experiments.html" aria-current="page">Experiments</a></li>
       <li><a href="trust.html">Trust</a></li>
@@ -373,8 +381,8 @@
     <p>Example data is marked. Measured figures come from one live operator, autumn 2026.</p>
   </div>
 </footer>
-<script src="assets/core.js?v=93b7f973" defer></script>
+<script src="assets/core.js?v=6226e351" defer></script>
 <script src="assets/pieces.js?v=10002e9d" defer></script>
-<script src="assets/experiments.js?v=73d2f154" defer></script>
+<script src="assets/experiments.js?v=7151b142" defer></script>
 </body>
 </html>

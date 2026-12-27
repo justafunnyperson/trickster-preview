@@ -27,7 +27,7 @@
 .inkf{--k:#0F2036;--k2:#1B3352;--k3:#284769;--kt:#fff;--kb:#FFE08A;--kbt:#0F2036}
 .butter{--k:#FFE08A;--k2:#FFEDB8;--k3:#FFF6DA}
 /* A printed proof in one ink: the plan that was refused */
-.proof{--k:#DCE7F1;--k2:#DCE7F1;--k3:#B4C8DB;--kb:#8FA9C3;--kbt:#DCE7F1;--kt:#43617F;
+.proof{--o-leaf:#8fa9c3;--o-leaf-d:#6785a3;--o-star:#fff;--o-star-d:#b4c8db;--k:#DCE7F1;--k2:#DCE7F1;--k3:#B4C8DB;--kb:#8FA9C3;--kbt:#DCE7F1;--kt:#43617F;
   --o-red:#6785A3;--o-red-d:#43617F;--o-red-l:#8FA9C3;--o-gold:#B4C8DB;--o-gold-d:#6785A3;--o-gold-l:#DCE7F1;
   --o-gem:#B4C8DB;--o-gem-d:#6785A3;--o-gem-l:#DCE7F1;--o-card:#EFF4F9}
 

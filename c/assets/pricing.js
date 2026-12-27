@@ -14,28 +14,34 @@
     $('#pr-d-size').textContent = upper(size[words.size]);
     $('.pr-end-doc [data-word="what"]').textContent = upper(name[words.what]);
     $('.pr-end-doc [data-word="size"]').textContent = upper(size[words.size]);
+    const own = words.agents === 'own';
     for (const l of $$('.pr-lines')) l.classList.toggle('on', l.dataset.for === words.what);
+    $('#pr-d-agents').textContent = own ? 'Your own agents' : 'Trickster’s agents';
+    $('#pr-tell').textContent = !own ? 'The agents are one line of six in the quote.' : words.what === 'review' ? 'A data review is done by our Analyst. Your agents can join from the pilot on.' : 'One line of six changes. Your agents work with the other five.';
+    /* own agents change one line of six. A review has no engines to run yet, so it stays with our Analyst */
+    for (const l of $$('#pr-agents .pr-lines')) l.classList.toggle('on', l.dataset.for === (!own ? words.what : words.what === 'review' ? 'own-review' : 'own'));
     /* a data review runs no promotion, so it has no separate costs */
     $('#pr-own').hidden = words.what === 'review'; $('#pr-none').hidden = words.what !== 'review';
     /* the choice goes along to the form */
-    for (const a of $$('.pr-open a.button, .closing a.button')) a.href = `book.html?for=${words.what}&size=${words.size}#bk-price`;
+    for (const a of $$('.pr-open a.button, .closing a.button')) a.href = `book.html?for=${words.what}&size=${words.size}${own ? '&agents=own' : ''}#bk-price`;
     if (T.reduced.matches) return;
     /* the sheet takes the height of what is written on it */
     grow?.cancel();
     const now = doc.offsetHeight;
     if (now !== was) grow = doc.animate([{ height: was + 'px' }, { height: now + 'px' }], { duration: 320, easing: 'cubic-bezier(.2,.9,.25,1)' });
-    for (const el of changed === 'size' ? [$('#pr-d-size')] : $$('.pr-doc .pr-lines.on, #pr-none')) el.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 300 });
+    for (const el of changed === 'size' ? [$('#pr-d-size')] : changed === 'agents' ? $$('#pr-d-agents, #pr-tell, #pr-agents .on') : $$('.pr-doc .pr-lines.on, #pr-none')) el.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 300 });
   };
   /* the same two choices stand at the top and at the end of the page, and always agree */
   const pair = {};
   const say = (mine, other) => (words, changed, byUser) => {
     if (!byUser) return;
-    pair[other].set(changed, words[changed]);
+    if (changed !== 'agents') pair[other].set(changed, words[changed]);     /* who runs it is chosen at the top only */
+    words = { ...words, agents: pair.top.words.agents };
     const last = $('#pr-last'), at = last.getBoundingClientRect().top;
     write(words, changed);
     /* a change at the end must not move the page under the reader */
     if (mine === 'end') { grow?.finish(); scrollBy({ top: last.getBoundingClientRect().top - at, behavior: 'instant' }); }
-    T.say(`The quote is for ${name[words.what]}, ${size[words.size]} active players a month.`);
+    T.say(changed === 'agents' ? $('#pr-tell').textContent : `The quote is for ${name[words.what]}, ${size[words.size]} active players a month.`);
   };
   pair.top = T.brief($('#pr-brief'), say('top', 'end'));
   pair.end = T.brief($('#pr-last'), say('end', 'top'));

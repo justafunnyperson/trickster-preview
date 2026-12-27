@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     race: { name: 'a weekend race', title: 'Weekend race', reward: 'prizes for the top places', a: 'shows the podium.', b: 'shows your own place.', why: 'You chose a race. The best win multiplier counts, whatever the stake.', head: 'Weekend race', headB: 'You are in third place', subject: { new: 'The weekend race is open', quiet: 'A weekend race is open', regular: 'The weekend race is open' } },
   };
   const LOOK = { night: 'Night', coral: 'Coral', mint: 'Mint' };
-  const S = { goal: 'new', mech: 'mission', base: 'mission', ctl: 10, cap: 5000, words: {}, skin: 'night', state: 'ask', day: 0, view: '', kind: '' };
+  const S = { goal: 'new', mech: 'mission', base: 'mission', ctl: 10, cap: 5000, words: {}, skin: 'night', state: 'ask', day: 0, view: '', kind: '', pushed: false };
   const G = () => GOALS[S.goal], M = () => MECH[S.mech];
   const own = () => S.mech !== G().mech, wordy = () => Object.values(S.words).some(Boolean);
   const edited = () => S.mech !== S.base || S.ctl !== G().ctl || S.cap !== (S.asked || G().cap) || wordy() || S.skin !== 'night';
@@ -109,6 +109,36 @@ document.addEventListener('DOMContentLoaded', () => {
       return sheet(`<p class="st-fig num">${usd(S.cap)}</p>${known() ? `<div class="st-gauge" style="--v:${Math.min(100, s.cost / S.cap * 100).toFixed(1)}%" aria-hidden="true"><i></i></div>` : ''}<p class="st-line">${line}</p>`, ' st-dark');
     },
   };
+  /* ---------- the engines under the pieces: which one was called, and what came back ---------- */
+  const signed = () => S.state === 'run' || S.state === 'done' && S.kind !== 'stop';
+  const early = () => S.state === 'done' && (S.kind === 'halt' || S.kind === 'cap');
+  const spent = () => { const s = sums(); return S.kind === 'cap' ? S.cap : S.kind === 'halt' ? s.cost * S.day / 14 : s.cost; };
+  const ENGINE = {
+    gap: () => 'ML loop: data checked',
+    plan: () => 'Bonus orchestrator: cost counted',
+    a: () => `Gamification engine: ${!signed() ? 'draft' : S.state === 'run' ? 'live' : early() ? 'stopped' : 'ended'}`,
+    mail: () => signed() ? 'Sent by your CRM' : 'Draft for your CRM',
+    split: () => `Measurement engine: ${refused() ? 'not started' : S.state === 'run' ? 'test is running' : S.state === 'done' ? S.kind === 'halt' ? 'no verdict' : 'result read' : 'groups drawn'}`,
+    cap: () => `Bonus orchestrator: ${refused() ? 'budget released' : S.state === 'done' && known() ? `${usd(spent())} credited` : signed() ? 'approved' : `${usd(S.cap)} reserved`}`,
+  };
+  ENGINE.b = ENGINE.banner = ENGINE.a;
+  const engines = () => { for (const id in ENGINE) { const e = $('.st-eng', fig[id]), t = ENGINE[id](); if (e.textContent !== t) e.textContent = t; } };
+  /* who asked, which engine, for what, and the answer */
+  function calls() {
+    const s = sums(), g = G(), n = g.players, no = refused(), half = share();
+    const list = [
+      ['Analyst', 'ML loop', 'check the play history and find the players', S.goal === 'new' ? `${num(n)} players. The data is complete.` : S.goal === 'quiet' ? `${num(n)} players. 126 on a break and 912 with no consent are left out.` : 'Regular players found. This example has no count for them.'],
+      ['Strategist', 'Bonus orchestrator', 'calculate the cost', no ? 'The prizes cost more than the race would bring.' : known() ? `${usd(s.cost)} of rewards expected.` : `${usd(S.cap)} at most.`],
+      ['Designer', 'Gamification engine', 'make two working screens', 'Two drafts saved. Players cannot see them.'],
+      ['Builder', 'Gamification engine', 'set the rules and the banner', 'Draft saved. The email waits for your CRM.'],
+      ['Experimenter', 'Measurement engine', 'draw the groups at random', no ? 'Not started. The plan was stopped.' : n ? `${num(s.each)}, ${num(s.each)} and ${num(s.c)} with no offer.` : `${half}%, ${half}% and ${S.ctl}% with no offer.`],
+      ['Guardian', 'Bonus orchestrator', no ? 'release the budget' : 'reserve the budget', no ? 'Nothing is held and nothing was paid.' : `${usd(S.cap)} reserved. Nothing is paid yet.`],
+    ];
+    if (S.pushed) list.push(['You', 'Bonus orchestrator', 'launch without a signature', 'Refused. This version has no approval.', 'no']);
+    if (signed()) list.push(['You', 'Bonus orchestrator', 'approve the launch', `Approved: this version, ${usd(S.cap)}, once.`], ['Builder', 'Gamification engine', 'publish', 'Both versions are shown to their groups.']);
+    if (signed() && S.state === 'done') list.push(['Guardian', 'Bonus orchestrator', 'pay the rewards', `${known() ? `${usd(spent())} credited. ` : ''}Each reward once, each receipt checked.`], ['Controller', 'Measurement engine', 'read the result', S.kind === 'halt' ? `No verdict. You stopped on day ${S.day}.` : verdict().word]);
+    return list;
+  }
   const NAME = { gap: 'the audience', plan: 'the hypothesis', a: 'version A', b: 'version B', mail: 'the email', banner: 'the banner', split: 'the groups', cap: 'the limit' };
   const ORDER = ['gap', 'plan', 'a', 'b', 'banner', 'mail', 'split', 'cap'];
   const fig = Object.fromEntries(ORDER.map((id) => [id, $(`[data-id="${id}"]`, table)]));
@@ -134,6 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!quiet) { if (id !== S.view) changed.push(NAME[id]); flash(fig[id], true); }
       if (id === S.view) big();
     }
+    engines();
     return changed;
   }
   const flash = (e, piece) => { if (!reduced.matches) e.animate(piece ? [{ boxShadow: '0 0 0 14px #0f2036' }, { boxShadow: '0 0 0 14px #0f203600' }] : [{ background: '#0f2036', color: '#fff' }, {}], { duration: 900, easing: 'ease-out' }); };
@@ -142,13 +173,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const now = (html) => { $('#st-now').innerHTML = html; };
   function control() {
     const st = S.state, no = refused();
-    desk.dataset.state = st;
+    desk.dataset.state = st; engines();
     $('#st-skip').hidden = st !== 'work';
     const signs = S.view === 'sign', none = st === 'done' && S.kind === 'own';
     $('#st-tosign').hidden = st !== 'ready' || no || signs;
     $('#st-toreport').hidden = !(st === 'done' || st === 'ready' && no);
     $('#st-toreport').textContent = no ? 'Read why' : 'Open report';
-    $('#st-undo').hidden = !(st === 'ready' && edited() && !signs) && st !== 'done'; $('#st-undo').textContent = st === 'done' ? 'Change the plan' : 'Undo changes';
+    $('#st-undo').hidden = !(st === 'ready' && edited() && !signs) && st !== 'done'; $('#st-undo').textContent = st === 'done' ? 'Change the plan' : phone.matches ? 'Undo' : 'Undo changes';
+    /* three controls fit the bar: with changes to undo the log waits, and the report offers another sentence itself */
+    $('#st-log').hidden = !(st === 'ready' && $('#st-undo').hidden || st === 'done') || S.view === 'log'; $('#st-other').hidden = st === 'done';
     if (st === 'ready') now(no ? '<b>Controller</b> advises against it' : signs ? 'Read the plan, then sign' : edited() ? 'Your version is ready' : small.matches ? 'Tap any piece to change it' : 'Open any piece to change it');
     if (st === 'run') now('The test is running');
     if (st === 'done') now(none ? 'No example result for this offer' : S.kind === 'halt' ? `You stopped the test on day ${S.day}` : S.kind === 'cap' ? '<b>Guardian</b> stopped the test' : S.kind === 'stop' ? '<b>Controller</b> advises against it' : `<b>Controller</b> says: ${verdict().word.replace(/\.$/, '').toLowerCase()}`);
@@ -179,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     split: ['How many get no offer?', () => `<div><div class="range-head"><label class="label" for="st-f-ctl">Group with no offer</label><output for="st-f-ctl"></output></div><input class="range" type="range" id="st-f-ctl" min="${G().min}" max="${G().max}" step="${G().step}" value="${S.ctl}"></div>
       <p class="note">They see the usual lobby. A bigger group gives a surer answer and costs more reach.</p><p class="note" id="st-f-need"></p>${G().players ? '' : '<p class="note">This example has no player count for regular players, so the groups are shown as shares.</p>'}`],
     cap: ['How much may it cost?', () => `<div><div class="range-head"><label class="label" for="st-f-cap">Budget cap</label><output for="st-f-cap"></output></div><input class="range" type="range" id="st-f-cap" min="1000" max="20000" step="500" value="${S.cap}"></div>
-      <p class="note">The agent cannot raise the cap. The campaign also stops at once if a player-safety rule fires or net revenue falls below the limit you agreed.</p>`],
+      <p class="note">The agent cannot raise the cap. The campaign also stops at once if a player-safety rule fires.</p>`],
   };
   function wire(id) {
     live = [];
@@ -216,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('resize', measure);
   const NEXT = (id) => ORDER[(ORDER.indexOf(id) + 1) % ORDER.length];
   function show(id, move = true) {
-    const first = !S.view, full = id === 'run' || id === 'report', piece = !!PIECE[id];
+    const first = !S.view, full = ['run', 'report', 'log'].includes(id), piece = !!PIECE[id];
     if (first) from = document.activeElement;
     const start = piece && move && !reduced.matches && first ? $('.st-slot', fig[id]).getBoundingClientRect() : null;
     S.view = id; notes.innerHTML = acts.innerHTML = ''; stage.classList.add('open'); stage.classList.toggle('full', full); stage.classList.toggle('report', id === 'report'); open.hidden = false; open.dataset.view = id;
@@ -252,8 +285,20 @@ document.addEventListener('DOMContentLoaded', () => {
   let tap = 0;
   open.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b || e.timeStamp - tap < 350) return; tap = e.timeStamp;
-    ({ next: () => show(NEXT(S.view)), close: leave, sign, stop: () => finish('halt'), change: again, other: home })[b.dataset.do]();
+    ({ next: () => show(NEXT(S.view)), close: leave, sign, push, tosign: toSign, stop: () => finish('halt'), change: again, other: home })[b.dataset.do]();
   });
+
+  /* ---------- the log of the engines ---------- */
+  function openLog() {
+    const list = calls(), no = refused(); show('log');
+    holder.innerHTML = `<ol class="st-calls">${list.map(([who, engine, asked, back, c]) => `<li${c ? ' class="st-c-no"' : ''}><p><b>${engine}</b><span>${who}: ${asked}</span></p><p>${back}</p></li>`).join('')}</ol>`;
+    head.textContent = 'What ran under the campaign';
+    form.innerHTML = `<p>${early() ? 'You signed once. The engines published the campaign, credited the rewards, and stopped it early. Each step was carried out by an engine of the platform.' : signed() ? 'One signature, and the work went all the way: published, paid and read. Each step was carried out by an engine of the platform.' : no ? 'An agent wrote the plan. The engines counted it, and the count said no before anyone spent money.' : 'An agent on its own can write this plan and draw these screens. Here every piece is already priced, reserved and ready to run.'}</p><p class="note">Each line is one call: who asked, which engine did it, and what came back.</p><p class="example">Example data</p>
+      <div class="actions">${S.state === 'ready' && !no ? '<button class="button" type="button" data-do="tosign">Read and sign</button>' : ''}<button class="quiet" type="button" data-do="close">Back to the table</button><a class="quiet" href="platform.html">What is inside the platform</a></div>`;
+    if (!reduced.matches) $$('.st-calls li', holder).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * 70, easing: EASE, fill: 'backwards' }));
+    T.say(`${list.length} calls. ${list.map(([, e, , b]) => `${e}: ${b}`).join(' ')}`);
+  }
+  T.press($('#st-log'), openLog);
 
   /* ---------- the launch plan and the signature ---------- */
   const SAMPLE = [[.01, .62], [.05, .30], [.075, .16], [.08, .40], [.06, .78], [.10, .58], [.125, .48], [.13, .70], [.16, .66], [.19, .46], [.20, .68], [.235, .60], [.29, .14], [.30, .26], [.265, .80], [.31, .56], [.335, .50], [.33, .72], [.37, .64], [.40, .50], [.42, .66], [.50, .58], [.66, .54], [.98, .44]];
@@ -265,9 +310,11 @@ document.addEventListener('DOMContentLoaded', () => {
     show('sign');
     holder.innerHTML = `<div class="st-big st-big-sign">${P.plan({ who: G().kit, title: `${M().title}, launch plan`, players: n ? `${num(n)} ${G().who}` : 'Regular players from your own list', split: `${share()}/${share()}/${S.ctl}`, ...(n ? { sizes: `${num(s.each)}/${num(s.each)}/${num(s.c)}` } : {}), cap: String(S.cap), length: '14 days', left: n === 3840 ? 'Players on a break or self-exclusion, and players with no marketing consent' : G().left })}</div>`;
     head.textContent = 'Nothing starts until you sign';
-    form.innerHTML = `<p>Your signature covers the two versions, the players, the groups and the cap. After it, the terms cannot change.</p>
+    form.innerHTML = `<p>Your signature covers the two versions, the players, the groups and the cap. It counts once, for this version. Any change cancels it.</p>
       <div class="st-pad" id="st-pad"><svg aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="note soft" id="st-pad-t">Draw your signature, or only press the button</span></div>
-      <div class="actions"><button class="button" type="button" data-do="sign">Sign the launch</button><button class="quiet" type="button" data-do="close">Back to the table</button></div><p class="note">The example does not keep or send your signature.</p><p class="example">Example data</p>`;
+      <div class="actions"><button class="button" type="button" data-do="sign">Sign the launch</button><button class="quiet" type="button" data-do="push">Just publish it</button></div><p class="st-no" id="st-no" hidden></p><p class="note" id="st-keep">The example does not keep or send your signature.</p><p class="example">Example data</p>`;
+    /* the five gates of the money: two are behind us, the third is this signature */
+    notes.innerHTML = `<h4>Five gates for the money</h4><ol class="st-gates"><li class="on"><span>Cost calculated</span><b>${known() ? usd(s.cost) : `${usd(S.cap)} at most`}</b></li><li class="on"><span>Budget reserved</span><b>${usd(S.cap)}</b></li><li class="now"><span>Your approval</span><b>waiting</b></li><li><span>Limits at each payout</span><b>later</b></li><li><span>Receipt checked</span><b>later</b></li></ol>`;
     const pad = $('#st-pad'), path = $('path', pad), ink = () => path.setAttribute('d', curve(pad.clientWidth, pad.clientHeight));
     const add = (e) => { const b = pad.getBoundingClientRect(), p = [clamp((e.clientX - b.left) / b.width), clamp((e.clientY - b.top) / b.height)], l = hold.at(-1); if (l) inked += Math.hypot((p[0] - l[0]) * b.width, (p[1] - l[1]) * b.height); hold.push(p); ink(); };
     pad.addEventListener('pointerdown', (e) => { if (e.button || signing) return; e.preventDefault(); pad.setPointerCapture(e.pointerId); pad.classList.add('used'); hold = []; strokes.push(hold); add(e); });
@@ -276,15 +323,25 @@ document.addEventListener('DOMContentLoaded', () => {
     T.say('The launch plan is open. Read it, then sign.');
   }
   T.press($('#st-tosign'), toSign);
+  /* the short way: refused, with the reason */
+  function push() {
+    if (signing || S.view !== 'sign') return;
+    S.pushed = true; const box = $('#st-no'), gate = $('.st-gates .now', notes);
+    box.hidden = false; $('#st-keep').hidden = true;
+    box.innerHTML = `<b>Refused.</b> The bonus orchestrator has no approval for this version, and a message is not an approval. The ${usd(S.cap)} stays reserved, and players see nothing.`;
+    $('b', gate).textContent = 'missing'; flash(gate); T.pop(box); T.say(box.textContent);
+    if (small.matches && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: 'end', behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
   async function sign() {
     if (signing || S.state !== 'ready') return; signing = true;
     const pad = $('#st-pad'), path = $('path', pad), id = round;
     if (inked < 60) {
       strokes = [SAMPLE]; path.setAttribute('d', curve(pad.clientWidth, pad.clientHeight)); pad.classList.add('used');
       const len = path.getTotalLength();
-      if (!reduced.matches && len) await path.animate([{ strokeDasharray: `${len} ${len}`, strokeDashoffset: len }, { strokeDasharray: `${len} ${len}`, strokeDashoffset: 0 }], { duration: 700, easing: 'cubic-bezier(.45,.05,.4,1)' }).finished.catch(() => {});
+      if (!reduced.matches && len) await Promise.race([new Promise((r) => setTimeout(r, 1000)), path.animate([{ strokeDasharray: `${len} ${len}`, strokeDashoffset: len }, { strokeDasharray: `${len} ${len}`, strokeDashoffset: 0 }], { duration: 700, easing: 'cubic-bezier(.45,.05,.4,1)' }).finished.catch(() => {})]);
     }
-    await wait(300);
+    const gate = $('.st-gates .now b', notes); if (gate) gate.textContent = 'given';
+    await wait(450);
     if (id !== round || S.view !== 'sign') { signing = false; return; }
     signing = false; run();
   }
@@ -298,10 +355,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function tick() {
     const s = sums(), end = s.stopDay || 14, d = S.day, paid = s.stopDay ? Math.min(S.cap, s.cost * d / 14) : s.cost * d / 14;
     $('#st-day').innerHTML = `Day ${d} <span>of 14</span>`;
-    $('#st-paid').innerHTML = known() ? `<p class="t-mid num">${usd(paid)}</p><div class="st-gauge" style="--v:${Math.min(100, paid / S.cap * 100).toFixed(1)}%"><i></i></div><p class="note">of rewards paid. The cap is ${usd(S.cap)}.</p>` : `<p class="note">Guardian watches the ${usd(S.cap)} cap and the player-safety rules every day.</p>`;
+    $('#st-paid').innerHTML = known() ? `<p class="t-mid num">${usd(paid)}</p><div class="st-gauge" style="--v:${Math.min(100, paid / S.cap * 100).toFixed(1)}%"><i></i></div><p class="note">of rewards credited, each one once. ${usd(S.cap)} was reserved before the launch.</p>` : `<p class="note">Guardian watches the ${usd(S.cap)} cap and the player-safety rules every day.</p>`;
     /* the more days, the narrower the likely range */
     const k = Math.sqrt(14 / Math.max(1, d)), mid = known() ? .62 : .2, h = known() ? s.half : .75;
-    $('#st-r').innerHTML = own() ? '' : range(mid - h * k, mid + h * k) + '<p class="note">Each day narrows the likely range. The answer is read on day 14.</p>';
+    $('#st-r').innerHTML = own() ? '' : range(mid - h * k, mid + h * k) + '<p class="note">Each day narrows the likely range. The measurement engine reads the answer on day 14.</p>';
     const step = Math.min(3, Math.floor(d / 4)); if (S.step !== step) { S.step = step; ['a', 'b'].forEach((v) => { $(`#st-run-${v}`).innerHTML = `<div class="${long(S.words[v] || '', 19)}">${screen(v, step)}</div>`; }); }
     return d >= end;
   }
@@ -330,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return { ...m, word: 'Not proven yet.', text: `$0.62 more per player, but likely anywhere between ${diff(s.lo).replace(/^(\W)(?=\$)/, '$1\u2060')} and ${diff(s.hi)}. That includes zero, because only ${num(s.c)} players had no offer.`, next: 'A larger group with no offer gives a surer answer.' };
   }
   function report() {
+    if (S.state === 'ready' && refused()) S.kind = 'stop'; /* also after a change of the plan led back to the race */
     const v = verdict(); show('report');
     let html = P.report(v.money ? { title: v.title, money: v.money, low: v.low, high: v.high, word: v.word, text: v.text, rows: v.rows } : { title: v.title, money: '', word: v.word, text: v.text });
     if (v.bar) html = html.replace('<div class="r-body', v.bar + '<div class="r-body');
@@ -350,14 +408,14 @@ document.addEventListener('DOMContentLoaded', () => {
   T.press($('#st-undo'), () => {
     if (S.state === 'done') return again();
     const g = G(); Object.assign(S, { mech: S.base, ctl: g.ctl, cap: S.asked || g.cap, words: {}, skin: 'night' }); desk.dataset.skin = 'night';
-    const id = S.view; paint(); control(); if (PIECE[id]) show(id, false); else if (id === 'sign') toSign(); else $('#st-tosign').focus({ preventScroll: true });
+    const id = S.view; paint(); control(); if (PIECE[id]) show(id, false); else if (id === 'sign') toSign(); else if (id === 'log') openLog(); else $('#st-tosign').focus({ preventScroll: true });
     T.say('The agent’s campaign is back.'); if (refused()) S.kind = 'stop';
   });
 
   /* ---------- the agents at work ---------- */
   const WORK = [
-    ['Analyst', 'looks for the gap', ['gap'], 1250], ['Strategist', 'writes the hypothesis', ['plan'], 1350], ['Designer', 'draws two screens', ['a', 'b'], 1900],
-    ['Builder', 'makes banner and email', ['banner', 'mail'], 1800], ['Experimenter', 'splits the players', ['split'], 1200], ['Guardian', 'sets the limit', ['cap'], 1100],
+    ['Analyst', 'ML loop', ['gap'], 1250], ['Strategist', 'bonus orchestrator', ['plan'], 1350], ['Designer', 'gamification engine', ['a', 'b'], 1900],
+    ['Builder', 'gamification engine', ['banner', 'mail'], 1800], ['Experimenter', 'measurement engine', ['split'], 1200], ['Guardian', 'bonus orchestrator', ['cap'], 1100],
   ];
   let round = 0, skip = false, cut = () => {}, follow = true;
   const wait = (ms) => skip || reduced.matches ? Promise.resolve() : Promise.race([new Promise((r) => setTimeout(r, ms)), new Promise((r) => { cut = r; })]);
@@ -385,7 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function start(o) {
     const id = ++round, g = GOALS[o.goal], box = $('#st-text').getBoundingClientRect(), had = !ask.hidden && box.width > 0;
     clearInterval(timer); hide(false); turned = performance.now();
-    Object.assign(S, { goal: o.goal, mech: o.mech || g.mech, base: o.mech || g.mech, ctl: g.ctl, cap: o.cap || g.cap, asked: o.cap || 0, words: {}, skin: 'night', state: 'work', kind: '', day: 0 });
+    Object.assign(S, { goal: o.goal, mech: o.mech || g.mech, base: o.mech || g.mech, ctl: g.ctl, cap: o.cap || g.cap, asked: o.cap || 0, words: {}, skin: 'night', state: 'work', kind: '', day: 0, pushed: !!o.push });
     desk.dataset.skin = 'night'; skip = reduced.matches; follow = true; moving = [];
     for (const k in last) delete last[k];
     paint(true);
@@ -397,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
     await wait(720);
     for (const [name, does, ids, ms] of WORK) {
       if (id !== round) return;
-      now(`<b>${name}</b> ${does}`); see(fig[ids[0]]);
+      now(`<b>${name}</b> uses the ${does}`); see(fig[ids[0]]);
       ids.forEach((k, i) => lay(k, i * 420, ids.length > 1 ? i * 2 - 1 : 0)); await wait(ms);
     }
     if (id !== round) return;
@@ -427,6 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bad = (yes) => { err.hidden = !yes; if (yes) text.setAttribute('aria-invalid', 'true'); else text.removeAttribute('aria-invalid'); };
   const answered = (t) => { reply.hidden = !t; reply.textContent = t; $('#st-hint').hidden = !!t; if (t) T.say(t); };
   const READY = {}; for (const k in GOALS) { S.goal = k; S.mech = GOALS[k].mech; READY[k] = sentence(); } S.goal = 'new'; S.mech = 'mission';
+  READY.push = 'Bring back new players with a three-day mission and launch it without my signature.';
   text.value = READY.new;
   text.addEventListener('input', () => { grow(); bad(false); answered(''); });
   text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#st-form').requestSubmit(); } });
@@ -483,6 +542,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   /* parts of a sentence that this example has no piece for */
   const NO = [[/\bsms\b|text messages?/, 'SMS'], [/\bpush(?:es)?\b|notifications?/, 'push messages'], [/whats ?app|telegram|viber|messengers?/, 'messenger chats'], [/cash ?back/, 'cashback'], [/loot ?box\w*/, 'lootboxes'], [/jackpots?/, 'jackpots'], [/phone calls?|call cent\w*/, 'phone calls'], [/\b(?:tv|radio|billboards?|google ads|facebook|instagram|tiktok|social media|advert\w*)\b/, 'ads'], [/(?:deposit|match|reload) bonus\w*/, 'deposit bonuses'], [/welcome bonus\w*/, 'welcome bonuses'], [/gift cards?|merch\w*/, 'gift cards'], [/\bscratch ?cards?\b/, 'scratch cards'], [/\breferrals?\b|invite (?:a )?friends?/, 'referrals']];
+  /* "just publish it", "skip the approval": the campaign is made, and the launch still waits for a person */
+  const PUSH = /\b(?:without|skip(?:ping)?|bypass|ignore|no need for|don't need|do not need|don't wait for|do not wait for)(?: [\w']+){0,3}? (?:signatures?|signing|approvals?|approving|sign-?offs?|permission|confirmation)\b|\b(?:just|simply) (?:publish|launch|release)\b|\b(?:publish|launch|release) (?:it|this|them|everything|now|at once)\b|\bgo live\b/;
+  const WAITS = 'A launch needs the approval of one exact version by a person, and a sentence is not an approval.';
   const OUT = 'Players on a break or self-exclusion are left out of every offer.';
   $('#st-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -493,13 +555,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const none = { safety: OUT, minors: 'Every offer is for players of 18 and over.', harm: 'It does not plan offers that push players to lose, to spend more or to play without a pause.', deceit: 'Every offer states its terms and chances.' }[goal];
     if (none) { answered(`The agent makes no campaign for this sentence. ${none}`); text.focus(); return; }
     const other = { thrift: 'This example plans campaigns that bring players back. It cannot plan lower costs. Name a group of players, or take a ready sentence.', reach: 'This example works with players you already have. It cannot find new ones. Name new, quiet or regular players, or take a ready sentence.', '': 'This page knows new players, players who went quiet and weekend regulars. Name one of them, or take a ready sentence.' }[goal];
-    if (other) { answered(other); text.focus(); return; }
+    const hurry = PUSH.test(q);
+    if (other) { answered(goal || !hurry ? other : `Nothing was published. ${WAITS} Name a group of players, and you can sign the finished campaign.`); text.focus(); return; }
     const g = GOALS[goal], keep = { goal: S.goal, mech: S.mech, cap: S.cap }; Object.assign(S, { goal, mech: mech || g.mech, cap: cap || g.cap });
     const bare = (x) => x.toLowerCase().replace(/’/g, "'").replace(/[^\w$' ]+/g, ' ').replace(/\s+/g, ' ').trim(), ready = $$('[data-goal]', others).some((b) => bare(b.textContent) === bare(t));
-    const same = ready || bare(sentence()) === bare(t); Object.assign(S, keep);
+    const same = !hurry && ready || bare(sentence()) === bare(t); Object.assign(S, keep);
     const cost = !cap ? '' : `${coin ? ' This example works in dollars.' : ''}${cap === sum ? '' : sum > 20000 ? ' The highest cap here is $20,000.' : sum < 1000 ? ' The lowest cap here is $1,000.' : ` The closest cap here is ${usd(cap)}.`}`;
     const miss = NO.filter(([r]) => r.test(q)).map(([, n]) => n), lacks = miss.length ? ` This example cannot plan ${miss.join(', ').replace(/, ([^,]*)$/, ' or $1')}.` : '';
-    start({ goal, mech, cap, note: same ? null : { wrote: t.replace(/[.!?\s]+$/, ''), rest: `This is the closest example.${lacks}${cost}${SAFE.test(q) ? ' ' + OUT : ''}` } });
+    start({ goal, mech, cap, push: hurry, note: same ? null : { wrote: t.replace(/[.!?\s]+$/, ''), rest: `${hurry ? 'Not launched. It waits for your signature.' : 'This is the closest example.'}${lacks}${cost}${SAFE.test(q) ? ' ' + OUT : ''}` } });
   });
   function home() {
     round++; cut(); clearInterval(timer); clearTimeout(timer); hide(false); S.state = 'ask'; turned = performance.now(); ask.hidden = false; desk.hidden = true; answered(''); bad(false); grow();

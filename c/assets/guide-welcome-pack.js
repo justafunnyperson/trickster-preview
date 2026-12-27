@@ -9,8 +9,8 @@
   T.brief(calc, (w, changed, byUser) => {
     const cost = +w.cost, take = +w.take, rev = +w.rev, add = cost * take / 100, need = add / rev;
     const text = (need * 100).toFixed(need < 1 ? 1 : 0) + '%';
-    /* one scale for both parts; the usual revenue takes 80% of the width until there is no room left */
-    const wide = Math.min(.8, 1 / (1 + need));
+    /* one scale for both parts, and together they fill the bar */
+    const wide = 1 / (1 + need);
     b1.style.width = wide * 100 + '%'; b2.style.width = wide * need * 100 + '%';
     $('#gw-base').textContent = usd(rev, true); $('#gw-add').textContent = '+' + usd(add, true);
     $('#gw-pct').textContent = text; $('#gw-sum').textContent = `${usd(cost)} × ${take}% ÷ ${usd(rev)} = ${text}`;
@@ -29,7 +29,7 @@
     if (!all && signed) { signed = false; T.sign(ink, false, FIRST); }
     button.setAttribute('aria-disabled', String(!all));
     button.textContent = signed ? 'Remove the signature' : 'Sign the example';
-    count.textContent = signed ? 'Signed. In a real test, the launch can go ahead now and the terms cannot change.' : all ? 'All five checks are done. The plan is ready to sign.' : `Tick all five checks to sign. ${n} of ${boxes.length} done.`;
+    count.textContent = signed ? 'Signed. In a real test, the launch can go ahead now. A new budget or new terms would cancel this signature.' : all ? 'All five checks are done. The plan is ready to sign.' : `Tick all five checks to sign. ${n} of ${boxes.length} done.`;
     if (byUser) say(count.textContent);
   };
   boxes.forEach((b) => { b.checked = false; b.addEventListener('change', () => tally(true)); });

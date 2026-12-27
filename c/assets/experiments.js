@@ -71,6 +71,7 @@
   const limit = { base: [1, 90, 'Write 1 to 90'], lift: [.5, 9, 'Write 0.5 to 9'], hold: [5, 50, 'Write 5 to 50'], week: [10, 100000, 'Write 10 to 100,000'] };
   const field = Object.fromEntries(Object.keys(limit).map((k) => [k, $(`#ex-${k}`)]));
   const plural = (n, w) => `${T.num(n)} ${w}${n === 1 ? '' : 's'}`;
+  const act = { word: 'return', many: 'returns' };
   const count = (byUser) => {
     const v = {}; let wrong = '';
     for (const k in field) {
@@ -92,10 +93,18 @@
     const time = total > 52 ? 'This takes more than a year. Test a larger group of players or look for a larger change.' : `You can read the answer after ${total} weeks`;
     $('#ex-weeks').textContent = time;
     $('#ex-k1').textContent = `${plural(fill, 'week')} to fill both groups`;
-    $('#ex-plain').textContent = `If the offer lifts returns from ${v.base}% to ${to}%, this test finds it 8 times in 10. If the offer changes nothing, it reports a difference 1 time in 20.`;
+    $('#ex-plain').textContent = `If the offer lifts ${act.many} from ${v.base}% to ${to}%, this test finds it 8 times in 10. If the offer changes nothing, it reports a difference 1 time in 20.`;
     [...cells.children].forEach((x, i) => { x.className = i < fill ? 'fill' : i < total ? 'follow' : ''; });
     if (byUser) T.say(`${T.num(n)} players, ${T.num(none)} of them with no offer. ${time}`, 900);
   };
+  /* the worked example of the rules: 10% to 12%, equal groups. The same button brings the visitor's own numbers back */
+  const worked = $('#ex-worked'), example = { base: 10, lift: 2, hold: 50, week: 1000 };
+  let own = null;
+  const put = (v, word, many) => { for (const k in v) field[k].value = v[k]; act.word = word; act.many = many; $('#ex-verb').textContent = word; worked.textContent = own ? 'Back to my numbers' : 'Try this example'; worked.setAttribute('aria-pressed', !!own); count(true); };
+  T.press(worked, () => {
+    if (own) { const back = own; own = null; put(back, 'return', 'returns'); return; }
+    own = Object.fromEntries(Object.keys(field).map((k) => [k, field[k].value])); put(example, 'deposit', 'deposits');
+  });
   for (const k in field) { field[k].value = field[k].defaultValue; field[k].addEventListener('input', () => count(true)); }
   addEventListener('resize', () => { if (calc.classList.contains('wrong')) count(false); });
   count(false);
@@ -119,6 +128,10 @@
       $('.r-word', el).textContent = done ? word : 'Too early.';
       $('.r-text', el).textContent = done ? text : lo > 0 || hi < 0 ? `On day ${d} the range is clear of zero, and it may cross it again tomorrow. The plan says day 14.` : `On day ${d} the range still includes zero. The test goes on to day 14, as planned.`;
     }
+    /* the range of each group: 1,240 players with no offer are known less exactly than 11,160 with the mission */
+    const h = .42 * Math.sqrt(14 / d), diff = cents(.62 + wander[d - 1] * h * .6), apart = Math.abs(diff) > h * (Math.sqrt(.9) + Math.sqrt(.1));
+    $('#ex-n-gap').textContent = apart ? 'Apart today' : 'They overlap';
+    $('#ex-named').hidden = done;
     $('#ex-pages').classList.toggle('early', !done);
     if (byUser) T.say(done ? 'Day 14. One page says keep, one says not proven yet, one says stop.' : `Day ${d}. All three pages say too early.`);
   } });

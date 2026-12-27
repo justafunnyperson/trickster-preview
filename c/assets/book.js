@@ -4,8 +4,8 @@
   const value = (id) => $(id).value.trim(), price = () => topic.value === 'price';
 
   /* what we ask depends on the topic; a quote needs the platform and the number of players */
-  const ask = { promotion: 'Tell us about the promotion', review: 'What should the review look at?', pilot: 'What should the pilot test?', price: 'What would you like to switch on?', security: 'What would your team like to check?' };
-  const told = { promotion: 'About the promotion', review: 'The review should look at', pilot: 'The pilot should test', price: 'I would like to switch on', security: 'We would like to check' };
+  const ask = { promotion: 'Tell us about the promotion', agents: 'What do your agents do today?', review: 'What should the review look at?', pilot: 'What should the pilot test?', price: 'What would you like to switch on?', security: 'What would your team like to check?' };
+  const told = { promotion: 'About the promotion', agents: 'What our agents do today', review: 'The review should look at', pilot: 'The pilot should test', price: 'I would like to switch on', security: 'We would like to check' };
   const checks = [
     ['#bk-name', (v) => v.length > 0],
     ['#bk-company', (v) => v.length > 0],
@@ -29,15 +29,15 @@
   };
 
   /* A link such as book.html#bk-price arrives with its topic chosen. The pricing page also passes the two words of its
-     sentence: ?for=pilot&size=2. */
+     sentence: ?for=pilot&size=2, and &agents=own for a casino with its own agents. */
   const asked = new URLSearchParams(location.search);
-  const words = { review: 'A data review', pilot: 'A pilot', platform: 'The platform' }[asked.get('for')];
+  const words = { review: 'A data review', pilot: 'A pilot', platform: 'The platform' }[asked.get('for')], own = asked.get('agents') === 'own' ? ', run by our own agents' : '';
   if (/^[1-4]$/.test(asked.get('size'))) size.selectedIndex = +asked.get('size');
   /* trust.html passes what the compliance team wants to check: ?check=data */
   const check = { signatures: 'Signatures', exclusions: 'Player exclusions', data: 'Data access' }[asked.get('check')];
   /* and proof.html the promotion: ?promo=cash */
   const promo = { pack: 'Our welcome pack', cash: 'Our cashback', race: 'Our tournament', spins: 'Our free spins offer' }[asked.get('promo')];
-  if (words || check || promo) $('#bk-text').value = words || check || promo;
+  if (words || check || promo) $('#bk-text').value = words ? words + own : check || promo;
   let ready = false;
   const fromLink = () => {
     const o = location.hash && document.getElementById(location.hash.slice(1));
